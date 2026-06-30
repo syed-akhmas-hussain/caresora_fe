@@ -1,7 +1,29 @@
 # React Native Boilerplate Context
 
 I am building a production-ready React Native boilerplate from scratch using **React Native CLI**, **TypeScript**, and **Yarn**. This boilerplate will be the foundation for all of my future projects, beginning with a modern chat application.
-
+# Parts of BoilerPlate
+✅ Theme (done)
+Atoms
+    AppText
+    AppButton
+    AppInput
+    AppIcon
+    AppImage
+    PressableOpacity (optional)
+Molecules
+    SearchBar
+    Avatar
+    Badge
+    ChatTile
+    MessageBubble
+Organisms
+    ChatHeader
+    ChatInput
+    InboxList
+Navigation
+API layer
+Storage
+State management
 ## General Philosophy
 
 * Keep the architecture simple and maintainable.

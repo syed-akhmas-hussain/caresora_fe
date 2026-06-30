@@ -1,0 +1,174 @@
+import React, { forwardRef } from 'react';
+import {
+  ActivityIndicator,
+  StyleProp,
+  StyleSheet,
+  TextStyle,
+  View,
+} from 'react-native';
+
+import AppPressable, { AppPressableProps } from './AppPressable';
+import { Colors, scale, Sizes, verticalScale } from '@/theme';
+import { AppText } from './AppText';
+import { Button, ButtonVariant } from '@/theme/components';
+type LeftIconProps = {
+  leftIcon: React.ReactNode;
+  rightIcon?: never;
+};
+
+type RightIconProps = {
+  rightIcon: React.ReactNode;
+  leftIcon?: never;
+};
+
+type NoIconProps = {
+  leftIcon?: never;
+  rightIcon?: never;
+};
+
+type ButtonIconProps = LeftIconProps | RightIconProps | NoIconProps;
+export type AppButtonProps = Omit<AppPressableProps, 'children'> &
+  ButtonIconProps & {
+    title: string;
+
+    variant?: ButtonVariant;
+
+    loading?: boolean;
+    success?: boolean;
+    error?: boolean;
+
+    textStyle?: StyleProp<TextStyle>;
+  };
+
+export const AppButton = forwardRef<View, AppButtonProps>(
+  (
+    {
+      title,
+      variant = 'primary',
+
+      leftIcon,
+      rightIcon,
+
+      loading = false,
+      success = false,
+      error = false,
+
+      disabled = false,
+
+      style,
+      textStyle,
+
+      ...props
+    },
+    ref,
+  ) => {
+    const isDisabled = disabled || loading;
+    const isDisableInteraction = success || error || disabled || loading;
+
+    const colors = isDisabled ? Button.disabled : Button.variants[variant];
+
+    const spinnerColor =
+      variant === 'primary' || variant === 'secondary'
+        ? Button.spinner.light
+        : Button.spinner.dark;
+    return (
+      <View style={styles.wrapper}>
+        <AppPressable
+          ref={ref}
+          disabled={isDisableInteraction || isDisabled}
+          style={state => {
+            const baseStyle = [
+              styles.container,
+              {
+                backgroundColor: colors.background,
+                borderColor: colors.border,
+              },
+            ];
+
+            return typeof style === 'function'
+              ? [...baseStyle, style(state)]
+              : [...baseStyle, style];
+          }}
+          {...props}
+        >
+          <View style={styles.content}>
+            {leftIcon}
+
+            <AppText.Body
+              style={[
+                styles.text,
+                {
+                  color: colors.foreground,
+                },
+                textStyle,
+              ]}
+            >
+              {title}
+            </AppText.Body>
+
+            {rightIcon}
+            {loading ? (
+              <ActivityIndicator color={spinnerColor} />
+            ) : success ? (
+              <AppText.Body
+                style={[
+                  styles.text,
+                  {
+                    color: Button.success.color,
+                  },
+                  textStyle,
+                ]}
+              >
+                ✓
+              </AppText.Body>
+            ) : error ? (
+              <AppText.Body
+                style={[
+                  styles.text,
+                  {
+                    color: Button.error.color,
+                  },
+                  textStyle,
+                ]}
+              >
+                ✕
+              </AppText.Body>
+            ) : null}
+          </View>
+        </AppPressable>
+      </View>
+    );
+  },
+);
+
+AppButton.displayName = 'AppButton';
+
+const styles = StyleSheet.create({
+  wrapper: {
+    borderRadius: scale(Sizes.sm),
+    overflow: 'hidden',
+  },
+  container: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+
+    paddingHorizontal: scale(Sizes.md),
+    paddingVertical: verticalScale(Sizes.sm),
+
+    borderRadius: scale(Sizes.sm),
+    borderWidth: StyleSheet.hairlineWidth,
+  },
+
+  content: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+
+    gap: scale(Sizes.sm),
+  },
+
+  text: {
+    textAlign: 'center',
+  },
+});

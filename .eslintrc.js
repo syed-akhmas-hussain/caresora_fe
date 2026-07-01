@@ -26,6 +26,18 @@ module.exports = {
             group: ['@/theme/components/button'],
             message: 'Import Button from "@/theme" instead.',
           },
+          {
+            group: ['@/components/atoms/AppIcon'],
+            message: 'Import AppIcon from "@/components/atoms" instead.',
+          },
+          {
+            group: ['@/components/atoms/AppText'],
+            message: 'Import AppText from "@/components/atoms" instead.',
+          },
+          {
+            group: ['@/components/atoms/AppButton'],
+            message: 'Import AppButton from "@/components/atoms" instead.',
+          }
         ],
       },
     ],

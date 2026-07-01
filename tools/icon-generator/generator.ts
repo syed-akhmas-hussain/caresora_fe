@@ -2,8 +2,9 @@
 
 import { Icon } from './types';
 import {
-  createExports,
+  createIcon,
   createHeader,
+  createIconsObject,
   createIconType,
   createImports,
 } from './templates';
@@ -14,7 +15,9 @@ export function generate(icons: Icon[]): string {
     '',
     createImports(icons),
     '',
-    createExports(icons),
+    createIcon(icons),
+    '',
+    createIconsObject(icons),
     '',
     createIconType(icons),
     '',

@@ -8,9 +8,9 @@ import {
 } from 'react-native';
 
 import AppPressable, { AppPressableProps } from './AppPressable';
-import { Colors, scale, Sizes, verticalScale } from '@/theme';
-import { AppText } from './AppText';
+import { scale, Sizes, verticalScale } from '@/theme';
 import { Button, ButtonVariant } from '@/theme/components';
+import { AppIcon, AppText } from '.';
 type LeftIconProps = {
   leftIcon: React.ReactNode;
   rightIcon?: never;
@@ -119,7 +119,7 @@ export const AppButton = forwardRef<View, AppButtonProps>(
                   textStyle,
                 ]}
               >
-                ✓
+                <AppIcon name={'CircleCheck'} size={Sizes.xl} color={'green'} />
               </AppText.Body>
             ) : error ? (
               <AppText.Body
@@ -131,7 +131,7 @@ export const AppButton = forwardRef<View, AppButtonProps>(
                   textStyle,
                 ]}
               >
-                ✕
+                <AppIcon name={'X'} size={Sizes.xl} color={'red'} />
               </AppText.Body>
             ) : null}
           </View>

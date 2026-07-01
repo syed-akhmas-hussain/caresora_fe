@@ -19,11 +19,11 @@ export function createImports(icons: Icon[]): string {
 ${svgImports}`;
 }
 
-export function createExports(icons: Icon[]): string {
+export function createIcon(icons: Icon[]): string {
   return icons
     .map(
       icon =>
-        `export const ${icon.componentName} = createIcon(${icon.componentName}Svg);`,
+        `const ${icon.componentName} = createIcon(${icon.componentName}Svg);`,
     )
     .join('\n');
 }
@@ -35,4 +35,13 @@ export function createIconType(icons: Icon[]): string {
 
   return `export type IconName =
 ${icons.map(icon => `  | '${icon.componentName}'`).join('\n')};`;
+}
+export function createIconsObject(icons: Icon[]): string {
+  if (!icons.length) {
+    return `export const Icons = {} as const;`;
+  }
+
+  return `export const Icons = {
+${icons.map(icon => `  ${icon.componentName},`).join('\n')}
+} as const;`;
 }

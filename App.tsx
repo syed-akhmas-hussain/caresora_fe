@@ -5,7 +5,7 @@
  * @format
  */
 
-import { AppButton } from '@/components/atoms';
+import { AppButton, AppImage } from '@/components/atoms';
 import { NewAppScreen } from '@react-native/new-app-screen';
 import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
 import {
@@ -21,6 +21,7 @@ function App() {
       <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
       <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
         <AppButton title="My Buttonnnnnnnnnnnnnnnnn" success />
+        <AppImage />
       </View>
       {/* <AppContent /> */}
     </SafeAreaProvider>

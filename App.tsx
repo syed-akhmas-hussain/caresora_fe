@@ -6,6 +6,7 @@
  */
 
 import { AppButton, AppImage } from '@/components/atoms';
+import { Colors } from '@/theme';
 import { NewAppScreen } from '@react-native/new-app-screen';
 import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
 import {
@@ -19,9 +20,9 @@ function App() {
   return (
     <SafeAreaProvider>
       <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: "#ffffff" }}>
         <AppButton title="My Buttonnnnnnnnnnnnnnnnn" success />
-        <AppImage />
+        <AppImage style={{ borderColor: Colors.semantic.border, borderWidth: 1, width: "80%" }} />
       </View>
       {/* <AppContent /> */}
     </SafeAreaProvider>

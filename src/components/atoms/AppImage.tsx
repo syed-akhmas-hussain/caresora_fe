@@ -66,7 +66,7 @@ export const AppImage = forwardRef<Image, AppImageProps>(
         style={[
           {
             width: '100%',
-            height: verticalScale(Screen.height * 0.35),
+            height: verticalScale(Screen.height * 0.20),
             borderRadius: resolvedRadius,
           },
           style,

@@ -1,9 +1,8 @@
 import { ImagePlaceholder } from '@/assets/Icons/images';
-import { Colors, moderateScale, Screen, Sizes, verticalScale } from '@/theme';
+import { moderateScale, Screen, Sizes, verticalScale } from '@/theme';
 import { forwardRef, useCallback, useEffect, useRef, useState } from 'react';
 import { Animated, Image, ImageProps, ImageSourcePropType } from 'react-native';
-import { AppIcon } from './AppIcon';
-interface AppImageProps extends ImageProps {
+export interface AppImageProps extends ImageProps {
   radius?: Extract<keyof typeof Sizes, 'sm' | 'md' | 'lg' | 'xl'> | number;
   fallbackSource?: ImageSourcePropType;
   enableFade?: boolean;
@@ -23,17 +22,17 @@ export const AppImage = forwardRef<Image, AppImageProps>(
     ref,
   ) => {
     const [currentSource, setCurrentSource] = useState(
-      props.source ?? ImagePlaceholder,
+      props.source ?? fallbackSource,
     );
 
     useEffect(() => {
-      setCurrentSource(props.source ?? ImagePlaceholder);
+      setCurrentSource(props.source ?? fallbackSource);
     }, [props.source, fallbackSource]);
 
     const onError = useCallback<NonNullable<ImageProps['onError']>>(
       event => {
         if (currentSource !== fallbackSource) {
-          setCurrentSource(ImagePlaceholder);
+          setCurrentSource(fallbackSource);
         }
 
         props.onError?.(event);
@@ -42,7 +41,7 @@ export const AppImage = forwardRef<Image, AppImageProps>(
     );
 
     const resolvedRadius =
-      typeof radius === 'number' ? radius : moderateScale(Sizes[radius]);
+      typeof radius === 'number' ? moderateScale(radius) : moderateScale(Sizes[radius]);
     const opacity = useRef(new Animated.Value(enableFade ? 0 : 1)).current;
 
     const onLoad = useCallback<NonNullable<ImageProps['onLoad']>>(

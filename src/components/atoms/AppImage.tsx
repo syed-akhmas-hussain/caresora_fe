@@ -1,5 +1,5 @@
 import { ImagePlaceholder } from '@/assets/Icons/images';
-import { moderateScale, Screen, Sizes, verticalScale } from '@/theme';
+import { Colors, moderateScale, Screen, Sizes, verticalScale } from '@/theme';
 import { forwardRef, useCallback, useEffect, useRef, useState } from 'react';
 import { Animated, Image, ImageProps, ImageSourcePropType } from 'react-native';
 export interface AppImageProps extends ImageProps {
@@ -24,7 +24,7 @@ export const AppImage = forwardRef<Image, AppImageProps>(
     const [currentSource, setCurrentSource] = useState(
       props.source ?? fallbackSource,
     );
-
+    const { onError: propsOnError, onLoad: propsOnLoad } = props;
     useEffect(() => {
       setCurrentSource(props.source ?? fallbackSource);
     }, [props.source, fallbackSource]);
@@ -35,13 +35,15 @@ export const AppImage = forwardRef<Image, AppImageProps>(
           setCurrentSource(fallbackSource);
         }
 
-        props.onError?.(event);
+        propsOnError?.(event);
       },
-      [currentSource, fallbackSource, props.onError],
+      [currentSource, fallbackSource, propsOnError],
     );
 
     const resolvedRadius =
-      typeof radius === 'number' ? moderateScale(radius) : moderateScale(Sizes[radius]);
+      typeof radius === 'number'
+        ? moderateScale(radius)
+        : moderateScale(Sizes[radius]);
     const opacity = useRef(new Animated.Value(enableFade ? 0 : 1)).current;
 
     const onLoad = useCallback<NonNullable<ImageProps['onLoad']>>(
@@ -54,26 +56,29 @@ export const AppImage = forwardRef<Image, AppImageProps>(
           }).start();
         }
 
-        props.onLoad?.(event);
+        propsOnLoad?.(event);
       },
-      [opacity, props.onLoad, fadeDuration, enableFade],
+      [opacity, propsOnLoad, fadeDuration, enableFade],
     );
     return (
       <AnimatedImage
         ref={ref}
-        source={props.source ?? fallbackSource}
+        {...props}
+        source={currentSource}
         style={[
           {
             width: '100%',
-            height: verticalScale(Screen.height * 0.20),
+            height: verticalScale(Screen.height * 0.2),
             borderRadius: resolvedRadius,
+            borderColor: Colors.semantic.border,
+            borderWidth: 1,
+            paddingVertical: verticalScale(Sizes.md),
           },
           style,
           { opacity },
         ]}
         onLoad={onLoad}
         onError={onError}
-        {...props}
       />
     );
   },

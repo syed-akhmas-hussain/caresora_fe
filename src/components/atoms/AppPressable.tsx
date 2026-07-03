@@ -12,6 +12,7 @@ const AppPressable = forwardRef<View, AppPressableProps>(
     return (
       <Pressable
         ref={ref}
+        {...props}
         android_ripple={
           android_ripple ?? {
             color: Colors.gray.c300,
@@ -27,7 +28,6 @@ const AppPressable = forwardRef<View, AppPressableProps>(
 
           return [style, pressedStyle];
         }}
-        {...props}
       />
     );
   },

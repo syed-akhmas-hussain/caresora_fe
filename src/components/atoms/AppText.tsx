@@ -8,7 +8,7 @@ type AppTextVariantName = 'Body' | 'Title' | 'Heading' | 'Label' | 'Caption';
 
 const createTextComponent = (name: AppTextVariantName, preset: TextStyle) => {
   const Component = forwardRef<Text, TextProps>(({ style, ...props }, ref) => (
-    <Text ref={ref} style={[preset, style]} {...props} />
+    <Text ref={ref} {...props} style={[preset, style]} />
   ));
   Component.displayName = `AppText.${name}`;
   return Component;

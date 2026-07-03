@@ -26,10 +26,10 @@ type NoIconProps = {
   rightIcon?: never;
 };
 
-type ButtonIconProps = LeftIconProps | RightIconProps | NoIconProps;
+export type ButtonIconProps = LeftIconProps | RightIconProps | NoIconProps;
 export type AppButtonProps = Omit<AppPressableProps, 'children'> &
   ButtonIconProps & {
-    title: string;
+    title?: string;
 
     variant?: ButtonVariant;
 
@@ -43,7 +43,7 @@ export type AppButtonProps = Omit<AppPressableProps, 'children'> &
 export const AppButton = forwardRef<View, AppButtonProps>(
   (
     {
-      title,
+      title = '',
       variant = 'primary',
 
       leftIcon,
@@ -75,6 +75,7 @@ export const AppButton = forwardRef<View, AppButtonProps>(
       <View style={styles.wrapper}>
         <AppPressable
           ref={ref}
+          {...props}
           disabled={isDisableInteraction || isDisabled}
           style={state => {
             const baseStyle = [
@@ -89,7 +90,6 @@ export const AppButton = forwardRef<View, AppButtonProps>(
               ? [...baseStyle, style(state)]
               : [...baseStyle, style];
           }}
-          {...props}
         >
           <View style={styles.content}>
             {leftIcon}

@@ -1,6 +1,6 @@
 // scripts/icon-generator/validator.ts
 
-import { VALID_ICON_REGEX } from './constants';
+import iconConfig from './config';
 import { Icon } from './types';
 
 export function validate(icons: Icon[]): void {
@@ -10,7 +10,7 @@ export function validate(icons: Icon[]): void {
 
 function validateFileNames(icons: Icon[]): void {
   for (const icon of icons) {
-    if (!VALID_ICON_REGEX.test(icon.fileName)) {
+    if (!iconConfig.validIconRegex.test(icon.fileName)) {
       throw new Error(
         [
           '',

@@ -1,5 +1,6 @@
 export const ZIndex = {
   base: 0,
+  floatingIcon: 50,
   dropdown: 100,
   sticky: 200,
   overlay: 500,

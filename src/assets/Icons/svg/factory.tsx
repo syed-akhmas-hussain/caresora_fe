@@ -12,7 +12,7 @@ export const createIcon = (Svg: SvgComponent) => {
   const Icon = ({ size = Sizes.lg, ...props }: IconProps) => {
     const scaledSize = moderateScale(size);
 
-    return <Svg width={scaledSize} height={scaledSize} {...props} />;
+    return <Svg {...props} width={scaledSize} height={scaledSize} />;
   };
   Icon.displayName = `Icon(${Svg.displayName ?? Svg.name ?? 'Svg'})`;
   return Icon;

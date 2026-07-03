@@ -1,10 +1,12 @@
 import { Logger } from './core/Logger';
 import { BarrelGenerator } from './generators/barrel/BarrelGenerator';
+import { EslintGenerator } from './generators/eslint/EslintGenerator';
 import { IconGenerator } from './generators/icon-generator/IconGenerator';
 
 const generators = {
   barrel: new BarrelGenerator(),
   icons: new IconGenerator(),
+  eslint: new EslintGenerator(),
 };
 
 async function main() {

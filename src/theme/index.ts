@@ -1,3 +1,4 @@
+export * from './button';
 export * from './colors';
 export * from './responsive';
 export * from './shadow';

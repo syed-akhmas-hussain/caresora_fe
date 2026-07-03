@@ -9,8 +9,8 @@ import {
 
 import AppPressable, { AppPressableProps } from './AppPressable';
 import { scale, Sizes, verticalScale } from '@/theme';
-import { Button, ButtonVariant } from '@/theme/components';
 import { AppIcon, AppText } from '.';
+import { Button, ButtonVariant } from '@/theme';
 type LeftIconProps = {
   leftIcon: React.ReactNode;
   rightIcon?: never;

@@ -1,15 +1,25 @@
 import { Colors } from '@/theme';
 import { isIos } from '@/utils';
 import React, { forwardRef } from 'react';
-import { Pressable, PressableProps, View } from 'react-native';
+import {
+  Pressable,
+  PressableProps,
+  StyleProp,
+  View,
+  ViewStyle,
+} from 'react-native';
 
 export type AppPressableProps = PressableProps & {
   pressedOpacity?: number;
+  containerStyle?: StyleProp<ViewStyle>;
 };
 
 const AppPressable = forwardRef<View, AppPressableProps>(
-  ({ pressedOpacity = 0.8, style, android_ripple, ...props }, ref) => {
-    return (
+  (
+    { pressedOpacity = 0.8, style, android_ripple, containerStyle, ...props },
+    ref,
+  ) => {
+    const Component = (
       <Pressable
         ref={ref}
         {...props}
@@ -29,6 +39,11 @@ const AppPressable = forwardRef<View, AppPressableProps>(
           return [style, pressedStyle];
         }}
       />
+    );
+    return containerStyle ? (
+      <View style={containerStyle}>{Component}</View>
+    ) : (
+      Component
     );
   },
 );

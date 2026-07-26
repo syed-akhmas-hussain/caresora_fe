@@ -1,4 +1,4 @@
-import { Colors } from '@/theme';
+import { Colors } from './colors';
 
 export const Button = {
   variants: {

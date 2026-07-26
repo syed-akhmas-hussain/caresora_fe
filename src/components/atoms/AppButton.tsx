@@ -1,4 +1,4 @@
-import React, { forwardRef } from 'react';
+import { forwardRef, ReactNode } from 'react';
 import {
   ActivityIndicator,
   StyleProp,
@@ -12,12 +12,12 @@ import { scale, Sizes, verticalScale } from '@/theme';
 import { AppIcon, AppText } from '.';
 import { Button, ButtonVariant } from '@/theme';
 type LeftIconProps = {
-  leftIcon: React.ReactNode;
+  leftIcon: ReactNode;
   rightIcon?: never;
 };
 
 type RightIconProps = {
-  rightIcon: React.ReactNode;
+  rightIcon: ReactNode;
   leftIcon?: never;
 };
 
@@ -72,71 +72,70 @@ export const AppButton = forwardRef<View, AppButtonProps>(
         ? Button.spinner.light
         : Button.spinner.dark;
     return (
-      <View style={styles.wrapper}>
-        <AppPressable
-          ref={ref}
-          {...props}
-          disabled={isDisableInteraction || isDisabled}
-          style={state => {
-            const baseStyle = [
-              styles.container,
+      <AppPressable
+        ref={ref}
+        {...props}
+        disabled={isDisableInteraction || isDisabled}
+        containerStyle={styles.wrapper}
+        style={state => {
+          const baseStyle = [
+            styles.container,
+            {
+              backgroundColor: colors.background,
+              borderColor: colors.border,
+            },
+          ];
+
+          return typeof style === 'function'
+            ? [...baseStyle, style(state)]
+            : [...baseStyle, style];
+        }}
+      >
+        <View style={styles.content}>
+          {leftIcon}
+
+          <AppText.Body
+            style={[
+              styles.text,
               {
-                backgroundColor: colors.background,
-                borderColor: colors.border,
+                color: colors.foreground,
               },
-            ];
+              textStyle,
+            ]}
+          >
+            {title}
+          </AppText.Body>
 
-            return typeof style === 'function'
-              ? [...baseStyle, style(state)]
-              : [...baseStyle, style];
-          }}
-        >
-          <View style={styles.content}>
-            {leftIcon}
-
+          {rightIcon}
+          {loading ? (
+            <ActivityIndicator color={spinnerColor} />
+          ) : success ? (
             <AppText.Body
               style={[
                 styles.text,
                 {
-                  color: colors.foreground,
+                  color: Button.success.color,
                 },
                 textStyle,
               ]}
             >
-              {title}
+              <AppIcon name={'CircleCheck'} size={Sizes.xl} color={'green'} />
             </AppText.Body>
-
-            {rightIcon}
-            {loading ? (
-              <ActivityIndicator color={spinnerColor} />
-            ) : success ? (
-              <AppText.Body
-                style={[
-                  styles.text,
-                  {
-                    color: Button.success.color,
-                  },
-                  textStyle,
-                ]}
-              >
-                <AppIcon name={'CircleCheck'} size={Sizes.xl} color={'green'} />
-              </AppText.Body>
-            ) : error ? (
-              <AppText.Body
-                style={[
-                  styles.text,
-                  {
-                    color: Button.error.color,
-                  },
-                  textStyle,
-                ]}
-              >
-                <AppIcon name={'X'} size={Sizes.xl} color={'red'} />
-              </AppText.Body>
-            ) : null}
-          </View>
-        </AppPressable>
-      </View>
+          ) : error ? (
+            <AppText.Body
+              style={[
+                styles.text,
+                {
+                  color: Button.error.color,
+                },
+                textStyle,
+              ]}
+            >
+              <AppIcon name={'X'} size={Sizes.xl} color={'red'} />
+            </AppText.Body>
+          ) : null}
+        </View>
+      </AppPressable>
     );
   },
 );

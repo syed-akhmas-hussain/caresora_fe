@@ -1,27 +1,10 @@
+import {
+  ColorPalette,
+  ColorScale,
+  GenerateColorsOptions,
+} from '@/types/colors';
 import chroma from 'chroma-js';
-type Shades =
-  | 'c50'
-  | 'c100'
-  | 'c200'
-  | 'c300'
-  | 'c400'
-  | 'c500'
-  | 'c600'
-  | 'c700'
-  | 'c800'
-  | 'c900';
-type ColorScale = Record<Shades, string>;
-type ColorPalette = Record<
-  'primary' | 'secondary' | 'success' | 'warning' | 'error' | 'gray',
-  ColorScale
->;
-type GenerateColorsOptions = {
-  primary: string;
-  secondary: string;
-  success: string;
-  warning: string;
-  error: string;
-};
+
 const DEFAULT_COLOR_SCHEME = {
   primary: '#4F46E5',
   secondary: '#06B6D4',

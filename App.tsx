@@ -5,7 +5,7 @@
  * @format
  */
 
-import { AppAvatarUploader } from '@/components/molecules/AppAvatarUploader';
+import { AppButton, AppChip, AppText } from '@/components/atoms';
 import { NewAppScreen } from '@react-native/new-app-screen';
 import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
 import {
@@ -27,10 +27,16 @@ function App() {
           backgroundColor: '#ffffff',
         }}
       >
-        {/* <AppButton title="My Buttonnnnnnnnnnnnnnnnn" success />
-        <AppImage style={{ borderColor: Colors.semantic.border, borderWidth: 1, width: "80%" }} /> */}
-        <AppAvatarUploader />
+        <AppButton title="My Buttonnnnnnnnnnnnnnnnn" />
+        {/* <AppImage style={{ borderColor: Colors.semantic.border, borderWidth: 1, width: "80%" }} /> */}
+        {/* <AppAvatarUploader /> */}
         {/* <AppIconButton shape="circle" name="Camera" /> */}
+        {/* <AppDivider /> */}
+        {/* <AppLoader /> */}
+        {/* <AppBadge /> */}
+        <AppText.Body>Hello</AppText.Body>
+        {/* <AppBadge variant='soft' /> */}
+        <AppChip label="Cricket" variant="outline" />
       </View>
       {/* <AppContent /> */}
     </SafeAreaProvider>

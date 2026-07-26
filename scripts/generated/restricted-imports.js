@@ -9,8 +9,20 @@ module.exports = [
     message: 'Import AppAvatar from "@/components/atoms" instead.',
   },
   {
+    group: ['@/components/atoms/AppBadge'],
+    message: 'Import AppBadge from "@/components/atoms" instead.',
+  },
+  {
     group: ['@/components/atoms/AppButton'],
     message: 'Import AppButton from "@/components/atoms" instead.',
+  },
+  {
+    group: ['@/components/atoms/AppChip'],
+    message: 'Import AppChip from "@/components/atoms" instead.',
+  },
+  {
+    group: ['@/components/atoms/AppDivider'],
+    message: 'Import AppDivider from "@/components/atoms" instead.',
   },
   {
     group: ['@/components/atoms/AppIcon'],
@@ -25,8 +37,20 @@ module.exports = [
     message: 'Import AppImage from "@/components/atoms" instead.',
   },
   {
+    group: ['@/components/atoms/AppLoader'],
+    message: 'Import AppLoader from "@/components/atoms" instead.',
+  },
+  {
     group: ['@/components/atoms/AppPressable'],
     message: 'Import AppPressable from "@/components/atoms" instead.',
+  },
+  {
+    group: ['@/components/atoms/AppSpacer'],
+    message: 'Import AppSpacer from "@/components/atoms" instead.',
+  },
+  {
+    group: ['@/components/atoms/AppSwitch'],
+    message: 'Import AppSwitch from "@/components/atoms" instead.',
   },
   {
     group: ['@/components/atoms/AppText'],

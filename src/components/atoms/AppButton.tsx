@@ -29,7 +29,7 @@ type NoIconProps = {
 export type ButtonIconProps = LeftIconProps | RightIconProps | NoIconProps;
 export type AppButtonProps = Omit<AppPressableProps, 'children'> &
   ButtonIconProps & {
-    title?: string;
+    title: string;
 
     variant?: ButtonVariant;
 
@@ -43,7 +43,7 @@ export type AppButtonProps = Omit<AppPressableProps, 'children'> &
 export const AppButton = forwardRef<View, AppButtonProps>(
   (
     {
-      title = '',
+      title,
       variant = 'primary',
 
       leftIcon,

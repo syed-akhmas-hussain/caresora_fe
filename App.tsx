@@ -5,13 +5,15 @@
  * @format
  */
 
-import { AppButton, AppChip, AppText } from '@/components/atoms';
+import { AppButton, AppText } from '@/components/atoms';
+import { toastConfig, ToastTypes } from '@/configs/toast';
 import { NewAppScreen } from '@react-native/new-app-screen';
 import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
 import {
   SafeAreaProvider,
   useSafeAreaInsets,
 } from 'react-native-safe-area-context';
+import Toast from 'react-native-toast-message';
 
 function App() {
   const isDarkMode = useColorScheme() === 'dark';
@@ -36,7 +38,19 @@ function App() {
         {/* <AppBadge /> */}
         <AppText.Body>Hello</AppText.Body>
         {/* <AppBadge variant='soft' /> */}
-        <AppChip label="Cricket" variant="outline" />
+        {/* <AppChip label="Cricket" variant="outline" />
+        <AppSwitch /> */}
+        <AppButton
+          title="Show Toast"
+          onPress={() =>
+            Toast.show({
+              type: ToastTypes.INFO,
+              text1: 'h1',
+              text2: 'hllo',
+            })
+          }
+        />
+        <Toast config={toastConfig} />
       </View>
       {/* <AppContent /> */}
     </SafeAreaProvider>

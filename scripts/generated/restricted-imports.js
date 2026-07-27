@@ -57,6 +57,10 @@ module.exports = [
     message: 'Import AppText from "@/components/atoms" instead.',
   },
   {
+    group: ['@/components/atoms/AppToast'],
+    message: 'Import AppToast from "@/components/atoms" instead.',
+  },
+  {
     group: ['@/theme/button'],
     message: 'Import button from "@/theme" instead.',
   },

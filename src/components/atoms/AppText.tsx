@@ -24,7 +24,6 @@ const styles = StyleSheet.create({
     fontFamily: Typography.fontFamily.regular,
     fontWeight: Typography.fontWeight.regular,
     fontSize: moderateScale(Typography.fontSize.lg),
-    lineHeight: moderateScale(Typography.lineHeight.lg),
     letterSpacing: Typography.letterSpacing.normal,
   },
 
@@ -32,8 +31,7 @@ const styles = StyleSheet.create({
     ...baseStyle,
     fontFamily: Typography.fontFamily.bold,
     fontWeight: Typography.fontWeight.bold,
-    fontSize: moderateScale(Typography.fontSize._3xl),
-    lineHeight: moderateScale(Typography.lineHeight._3xl),
+    fontSize: moderateScale(Typography.fontSize.xl),
     letterSpacing: Typography.letterSpacing.tight,
   },
 
@@ -41,8 +39,7 @@ const styles = StyleSheet.create({
     ...baseStyle,
     fontFamily: Typography.fontFamily.extraBold,
     fontWeight: Typography.fontWeight.extraBold,
-    fontSize: moderateScale(Typography.fontSize._5xl),
-    lineHeight: moderateScale(Typography.lineHeight._4xl),
+    fontSize: moderateScale(Typography.fontSize._4xl),
     letterSpacing: Typography.letterSpacing.tight,
   },
 
@@ -51,7 +48,6 @@ const styles = StyleSheet.create({
     fontFamily: Typography.fontFamily.medium,
     fontWeight: Typography.fontWeight.medium,
     fontSize: moderateScale(Typography.fontSize.md),
-    lineHeight: moderateScale(Typography.lineHeight.md),
     letterSpacing: Typography.letterSpacing.normal,
   },
 
@@ -60,7 +56,6 @@ const styles = StyleSheet.create({
     fontFamily: Typography.fontFamily.regular,
     fontWeight: Typography.fontWeight.regular,
     fontSize: moderateScale(Typography.fontSize.sm),
-    lineHeight: moderateScale(Typography.lineHeight.sm),
     letterSpacing: Typography.letterSpacing.wide,
   },
 });

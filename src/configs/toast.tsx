@@ -1,23 +1,16 @@
-import { Colors } from '@/theme';
-import {
-  BaseToast,
-  type BaseToastProps,
-  ErrorToast,
-  InfoToast,
-  SuccessToast,
-} from 'react-native-toast-message';
+import { AppToast } from '@/components/atoms';
+import { type BaseToastProps } from 'react-native-toast-message';
 export const toastConfig = {
-  success: (props: BaseToastProps) => (
-    <SuccessToast
-      {...props}
-      text1Style={{
-        color: Colors.semantic.text,
-      }}
-    />
+  success: (props: BaseToastProps) => <AppToast {...props} />,
+  error: (props: BaseToastProps) => (
+    <AppToast {...props} toastType={ToastTypes.ERROR} />
   ),
-  error: (props: BaseToastProps) => <ErrorToast {...props} />,
-  info: (props: BaseToastProps) => <InfoToast {...props} />,
-  warning: (props: BaseToastProps) => <BaseToast {...props} />,
+  info: (props: BaseToastProps) => (
+    <AppToast {...props} toastType={ToastTypes.INFO} />
+  ),
+  warning: (props: BaseToastProps) => (
+    <AppToast {...props} toastType={ToastTypes.WARNING} />
+  ),
 };
 export enum ToastTypes {
   SUCCESS = 'success',

@@ -21,6 +21,7 @@
     ]
   },
   "dependencies": {
+    "@react-native-community/blur": "^4.4.1",
     "@react-native/new-app-screen": "0.86.0",
     "chroma-js": "^3.2.0",
     "lucide-react-native": "^1.22.0",

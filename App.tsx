@@ -5,7 +5,7 @@
  * @format
  */
 
-import { AppButton, AppText } from '@/components/atoms';
+import { AppButton } from '@/components/atoms';
 import { toastConfig, ToastTypes } from '@/configs/toast';
 import { NewAppScreen } from '@react-native/new-app-screen';
 import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
@@ -29,24 +29,25 @@ function App() {
           backgroundColor: '#ffffff',
         }}
       >
-        <AppButton title="My Buttonnnnnnnnnnnnnnnnn" />
+        {/* <AppButton title="My Buttonnnnnnnnnnnnnnnnn" /> */}
         {/* <AppImage style={{ borderColor: Colors.semantic.border, borderWidth: 1, width: "80%" }} /> */}
         {/* <AppAvatarUploader /> */}
         {/* <AppIconButton shape="circle" name="Camera" /> */}
         {/* <AppDivider /> */}
         {/* <AppLoader /> */}
         {/* <AppBadge /> */}
-        <AppText.Body>Hello</AppText.Body>
+        {/* <AppText.Body>Hello</AppText.Body> */}
         {/* <AppBadge variant='soft' /> */}
         {/* <AppChip label="Cricket" variant="outline" />
         <AppSwitch /> */}
+        {/* <AppToast toastType={ToastTypes.SUCCESS} /> */}
         <AppButton
           title="Show Toast"
           onPress={() =>
             Toast.show({
-              type: ToastTypes.INFO,
-              text1: 'h1',
-              text2: 'hllo',
+              type: ToastTypes.WARNING,
+              text1: 'h11111111111111111111',
+              text2: 'hlloooooooooooooooooooooooooooooooo',
             })
           }
         />

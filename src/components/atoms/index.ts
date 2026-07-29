@@ -1,5 +1,6 @@
 export * from './AppAvatar';
 export * from './AppBadge';
+export * from './AppBottomSheet';
 export * from './AppButton';
 export * from './AppChip';
 export * from './AppDivider';
@@ -7,6 +8,7 @@ export * from './AppIcon';
 export * from './AppIconButton';
 export * from './AppImage';
 export * from './AppLoader';
+export * from './AppModal';
 export * from './AppPressable';
 export * from './AppSpacer';
 export * from './AppSwitch';

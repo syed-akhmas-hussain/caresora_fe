@@ -13,6 +13,10 @@ module.exports = [
     message: 'Import AppBadge from "@/components/atoms" instead.',
   },
   {
+    group: ['@/components/atoms/AppBottomSheet'],
+    message: 'Import AppBottomSheet from "@/components/atoms" instead.',
+  },
+  {
     group: ['@/components/atoms/AppButton'],
     message: 'Import AppButton from "@/components/atoms" instead.',
   },
@@ -39,6 +43,10 @@ module.exports = [
   {
     group: ['@/components/atoms/AppLoader'],
     message: 'Import AppLoader from "@/components/atoms" instead.',
+  },
+  {
+    group: ['@/components/atoms/AppModal'],
+    message: 'Import AppModal from "@/components/atoms" instead.',
   },
   {
     group: ['@/components/atoms/AppPressable'],

@@ -7,7 +7,7 @@
 
 import { BottomSheetContent } from '@/bottom-sheets/SampleBottomSheet';
 import { AppButton } from '@/components/atoms';
-import { toastConfig, ToastTypes } from '@/configs/toast';
+import { toastConfig, ToastTypes } from '@/configs';
 import { useAppBottomSheet } from '@/hooks/useAppBottomSheet';
 import { NewAppScreen } from '@react-native/new-app-screen';
 import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';

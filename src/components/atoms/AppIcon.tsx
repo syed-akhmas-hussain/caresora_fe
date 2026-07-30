@@ -1,8 +1,8 @@
 import { IconName } from '@/assets/Icons/svg';
-import { Sizes } from '@/theme/sizes';
+import { Sizes } from '@/theme';
 import { StyleProp, ViewStyle } from 'react-native';
 import { Icons } from '@/assets/Icons/svg';
-type IconSize = Extract<keyof typeof Sizes, 'sm' | 'md' | 'lg' | 'xl'>;
+export type IconSize = Extract<keyof typeof Sizes, 'sm' | 'md' | 'lg' | 'xl'>;
 interface AppIconProps {
   name: IconName;
   size?: IconSize | number;

@@ -8,6 +8,7 @@ export const barrelConfig = {
     'screens',
     'hooks',
     'theme',
+    'configs',
     // 'utils',
     'services',
     'navigation',

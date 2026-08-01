@@ -25,6 +25,7 @@ export const AppBottomSheet = forwardRef<BottomSheet, AppBottomSheetProps>(
         ref={ref}
         snapPoints={snapPoints}
         index={index}
+        enablePanDownToClose={enablePanDownToClose}
         {...bottomSheetProps}
       >
         <BottomSheetView style={contentContainerStyle}>

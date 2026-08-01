@@ -20,6 +20,9 @@ import Toast from 'react-native-toast-message';
 
 function App() {
   const isDarkMode = useColorScheme() === 'dark';
+  if (__DEV__) {
+    require('./ReactotronConfig');
+  }
   const { BottomSheet, snapToIndex, closeBottomSheet } = useAppBottomSheet({
     children: <BottomSheetContent />,
   });
@@ -57,7 +60,10 @@ function App() {
               })
             }
           />
-          <AppButton title="Toggle Bottom Sheet" onPress={closeBottomSheet} />
+          <AppButton
+            title="Toggle Bottom Sheet"
+            onPress={() => snapToIndex(1)}
+          />
           <Toast config={toastConfig} />
           {BottomSheet}
         </View>

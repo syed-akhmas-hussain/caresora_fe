@@ -4,6 +4,6 @@ export const APP_CONFIG = {
   apiTimeout: 5000,
   pageSize: 10,
   cacheTime: 5 * 60 * 1000,
-  staleTime: 5 * 60 * 1000,
+  staleTime: 2 * 60 * 1000,
   animationDuration: 60 * 100,
 } as const;

@@ -1,8 +1,10 @@
-import { AxiosResponse, InternalAxiosRequestConfig } from 'axios';
+import { AxiosResponse, InternalAxiosRequestConfig, isAxiosError } from 'axios';
 import { apiClient } from './axios';
 import { apiConfig } from './api.config';
 import { HEADER_KEYS } from '@/constants/headers';
 import { setHeaders } from './helpers';
+import { getAccessToken } from './tokenStorage';
+import { refreshAccessToken } from './refreshToken';
 
 type OnRequest = (
   config: InternalAxiosRequestConfig,
@@ -24,19 +26,39 @@ type ResponseInterceptor = Pick<
   'onResponse' | 'onResponseError'
 >;
 
+const handleUnauthorized = async (
+  error: unknown,
+  onResponseError: OnError | undefined,
+) => {
+  if (
+    !isAxiosError(error) ||
+    !error.config ||
+    error.response?.status !== 401 ||
+    error.config?.skipRefresh ||
+    error.config?._retry
+  ) {
+    return Promise.reject(error);
+  }
+  error.config._retry = true;
+  try {
+    const token = await refreshAccessToken();
+    setHeaders(error.config, { [HEADER_KEYS.AUTHORIZATION]: token });
+    return await apiClient(error.config);
+  } catch (retryError) {
+    return onResponseError?.(retryError) ?? Promise.reject(retryError);
+  }
+};
 const registerRequestInterceptor = ({
   onRequest,
   onRequestError,
 }: RequestInterceptor) => {
   return apiClient.interceptors.request.use(
     config => {
-      const { getAccessToken, getAppVersion, getLanguage, getPlatform } =
-        apiConfig;
-      const accessToken = getAccessToken();
+      const { getAppVersion, getLanguage, getPlatform } = apiConfig;
       setHeaders(config, {
-        [HEADER_KEYS.AUTHORIZATION]: accessToken
-          ? `Bearer ${accessToken}`
-          : undefined,
+        ...(!config.skipAuth && {
+          [HEADER_KEYS.AUTHORIZATION]: getAccessToken(),
+        }),
         [HEADER_KEYS.ACCEPT_LANGUAGE]: getLanguage(),
         [HEADER_KEYS.APP_VERSION]: getAppVersion(),
         [HEADER_KEYS.PLATFORM]: getPlatform(),
@@ -54,24 +76,9 @@ const registerResponseInterceptor = ({
 }: ResponseInterceptor) => {
   return apiClient.interceptors.response.use(
     resp => {
-      /*
-      const { getRefreshToken } = apiConfig;
-      const refreshToken = getRefreshToken();
-      //request new access token by making a post call and sending refreshToken
-      //make this function reusabele when needed and remove it from here, shift it to helper/utils
-      const requestAccessToken = (refreshToken: string | undefined) => {
-        //make post call
-        //set access token in mmkv storage
-      };
-      if (resp.status === 401) {
-        requestAccessToken(refreshToken);
-      }
-        */
       return onResponse?.(resp) ?? resp;
     },
-    error => {
-      return onResponseError?.(error) ?? Promise.reject(error);
-    },
+    error => handleUnauthorized(error, onResponseError),
   );
 };
 export const configureInterceptors = ({

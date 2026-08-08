@@ -6,7 +6,7 @@
  */
 
 import { BottomSheetContent } from '@/bottom-sheets/SampleBottomSheet';
-import { AppButton } from '@/components/atoms';
+import { AppButton, AppText } from '@/components/atoms';
 import { toastConfig, ToastTypes } from '@/configs';
 import { useAppBottomSheet } from '@/hooks/useAppBottomSheet';
 import { queryClient } from '@/services/api/queryClient';
@@ -48,7 +48,7 @@ function App() {
             {/* <AppDivider /> */}
             {/* <AppLoader /> */}
             {/* <AppBadge /> */}
-            {/* <AppText.Body>Hello</AppText.Body> */}
+            <AppText.Body>Hello</AppText.Body>
             {/* <AppBadge variant='soft' /> */}
             {/* <AppChip label="Cricket" variant="outline" />
         <AppSwitch /> */}
@@ -67,6 +67,7 @@ function App() {
               title="Toggle Bottom Sheet"
               onPress={() => snapToIndex(1)}
             />
+            <AppButton title="hello g" />
             <Toast config={toastConfig} />
             {BottomSheet}
           </View>

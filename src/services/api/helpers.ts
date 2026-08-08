@@ -1,3 +1,4 @@
+import { HEADER_KEYS } from '@/constants';
 import { InternalAxiosRequestConfig } from 'axios';
 
 const setHeader = (
@@ -5,9 +6,16 @@ const setHeader = (
   key: string,
   value: string | undefined,
 ) => {
-  if (value !== undefined) {
-    config.headers.set(key, value);
+  if (value === undefined) return;
+  if (
+    key === HEADER_KEYS.AUTHORIZATION &&
+    !config.headers.has(HEADER_KEYS.AUTHORIZATION) &&
+    value !== undefined
+  ) {
+    config.headers.set(HEADER_KEYS.AUTHORIZATION, `Bearer ${value}`);
   }
+
+  config.headers.set(key, value);
 };
 export const setHeaders = (
   config: InternalAxiosRequestConfig,

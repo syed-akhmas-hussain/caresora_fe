@@ -22,6 +22,7 @@
   },
   "dependencies": {
     "@gorhom/bottom-sheet": "^5",
+    "@hookform/resolvers": "^5.7.1",
     "@react-native-community/blur": "^4.4.1",
     "@react-native-community/netinfo": "^12.0.1",
     "@react-native/new-app-screen": "0.86.0",
@@ -30,8 +31,10 @@
     "chroma-js": "^3.2.0",
     "lucide-react-native": "^1.22.0",
     "react": "19.2.3",
+    "react-hook-form": "^7.85.0",
     "react-native": "0.86.0",
     "react-native-gesture-handler": "^3.1.0",
+    "react-native-keyboard-controller": "^1.22.3",
     "react-native-mmkv": "^4.3.2",
     "react-native-nitro-modules": "^0.36.3",
     "react-native-reanimated": "^4.5.3",
@@ -40,7 +43,8 @@
     "react-native-tanstack-query-devtools-core": "^0.1.2",
     "react-native-toast-message": "^2.4.0",
     "react-native-vector-icons": "^10.3.0",
-    "react-native-worklets": "^0.11.3"
+    "react-native-worklets": "^0.11.3",
+    "zod": "^4.4.3"
   },
   "devDependencies": {
     "@babel/core": "^7.25.2",

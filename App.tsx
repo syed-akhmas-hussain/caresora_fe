@@ -6,8 +6,8 @@
  */
 
 import { BottomSheetContent } from '@/bottom-sheets/SampleBottomSheet';
-import { AppButton, AppText } from '@/components/atoms';
-import { toastConfig, ToastTypes } from '@/configs';
+import { AppText } from '@/components/atoms';
+import { toastConfig } from '@/configs';
 import { useAppBottomSheet } from '@/hooks/useAppBottomSheet';
 import { queryClient } from '@/services/api/queryClient';
 import { NewAppScreen } from '@react-native/new-app-screen';
@@ -19,7 +19,8 @@ import {
   useSafeAreaInsets,
 } from 'react-native-safe-area-context';
 import Toast from 'react-native-toast-message';
-
+import { KeyboardProvider } from 'react-native-keyboard-controller';
+import { APasswordInput } from '@/components/molecules/inputs/text/APasswordInput';
 function App() {
   const isDarkMode = useColorScheme() === 'dark';
   if (__DEV__) {
@@ -31,48 +32,53 @@ function App() {
   return (
     <SafeAreaProvider>
       <QueryClientProvider client={queryClient}>
-        <GestureHandlerRootView style={{ flex: 1 }}>
-          <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-          <View
-            style={{
-              flex: 1,
-              justifyContent: 'center',
-              alignItems: 'center',
-              backgroundColor: '#ffffff',
-            }}
-          >
-            {/* <AppButton title="My Buttonnnnnnnnnnnnnnnnn" /> */}
-            {/* <AppImage style={{ borderColor: Colors.semantic.border, borderWidth: 1, width: "80%" }} /> */}
-            {/* <AppAvatarUploader /> */}
-            {/* <AppIconButton shape="circle" name="Camera" /> */}
-            {/* <AppDivider /> */}
-            {/* <AppLoader /> */}
-            {/* <AppBadge /> */}
-            <AppText.Body>Hello</AppText.Body>
-            {/* <AppBadge variant='soft' /> */}
-            {/* <AppChip label="Cricket" variant="outline" />
+        <KeyboardProvider>
+          <GestureHandlerRootView style={{ flex: 1 }}>
+            <StatusBar
+              barStyle={isDarkMode ? 'light-content' : 'dark-content'}
+            />
+            <View
+              style={{
+                flex: 1,
+                justifyContent: 'center',
+                alignItems: 'center',
+                backgroundColor: '#ffffff',
+              }}
+            >
+              {/* <AppButton title="My Buttonnnnnnnnnnnnnnnnn" /> */}
+              {/* <AppImage style={{ borderColor: Colors.semantic.border, borderWidth: 1, width: "80%" }} /> */}
+              {/* <AppAvatarUploader /> */}
+              {/* <AppIconButton shape="circle" name="Camera" /> */}
+              {/* <AppDivider /> */}
+              {/* <AppLoader /> */}
+              {/* <AppBadge /> */}
+              <AppText.Body>Hello</AppText.Body>
+              {/* <AppBadge variant='soft' /> */}
+              {/* <AppChip label="Cricket" variant="outline" />
         <AppSwitch /> */}
-            {/* <AppToast toastType={ToastTypes.SUCCESS} /> */}
-            <AppButton
-              title="Show Toast"
-              onPress={() =>
-                Toast.show({
-                  type: ToastTypes.INFO,
-                  text1: 'h11111111111111111111',
-                  text2: 'hlloooooooooooooooooooooooooooooooo',
-                })
-              }
-            />
-            <AppButton
-              title="Toggle Bottom Sheet"
-              onPress={() => snapToIndex(1)}
-            />
-            <AppButton title="hello g" />
-            <Toast config={toastConfig} />
-            {BottomSheet}
-          </View>
-          {/* <AppContent /> */}
-        </GestureHandlerRootView>
+              {/* <AppToast toastType={ToastTypes.SUCCESS} /> */}
+              {/* <AppButton
+                title="Show Toast"
+                onPress={() =>
+                  Toast.show({
+                    type: ToastTypes.INFO,
+                    text1: 'h11111111111111111111',
+                    text2: 'hlloooooooooooooooooooooooooooooooo',
+                  })
+                }
+              />
+              <AppButton
+                title="Toggle Bottom Sheet"
+                onPress={() => snapToIndex(1)}
+              />
+              <AppButton title="hello g" /> */}
+              <APasswordInput />
+              <Toast config={toastConfig} />
+              {BottomSheet}
+            </View>
+            {/* <AppContent /> */}
+          </GestureHandlerRootView>
+        </KeyboardProvider>
       </QueryClientProvider>
     </SafeAreaProvider>
   );

@@ -53,6 +53,14 @@ module.exports = [
     message: 'Import AppPressable from "@/components/atoms" instead.',
   },
   {
+    group: ['@/components/atoms/AppRow'],
+    message: 'Import AppRow from "@/components/atoms" instead.',
+  },
+  {
+    group: ['@/components/atoms/AppScreen'],
+    message: 'Import AppScreen from "@/components/atoms" instead.',
+  },
+  {
     group: ['@/components/atoms/AppSpacer'],
     message: 'Import AppSpacer from "@/components/atoms" instead.',
   },

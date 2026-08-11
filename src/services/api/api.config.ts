@@ -10,7 +10,7 @@ export type ApiConfig = {
 const defaults: ApiConfig = {
   getLanguage: () => 'en',
   getPlatform: () => (isIos ? 'ios' : 'android'),
-  getAppVersion: () => APP_CONFIG.aapVersion,
+  getAppVersion: () => APP_CONFIG.appVersion,
 };
 
 export const apiConfig: ApiConfig = {

@@ -4,7 +4,13 @@ import { StyleSheet, Text, TextProps, TextStyle } from 'react-native';
 type AppTextVariant = React.ForwardRefExoticComponent<
   TextProps & React.RefAttributes<Text>
 >;
-type AppTextVariantName = 'Body' | 'Title' | 'Heading' | 'Label' | 'Caption';
+type AppTextVariantName =
+  | 'Error'
+  | 'Body'
+  | 'Title'
+  | 'Heading'
+  | 'Label'
+  | 'Caption';
 
 const createTextComponent = (name: AppTextVariantName, preset: TextStyle) => {
   const Component = forwardRef<Text, TextProps>(({ style, ...props }, ref) => (
@@ -46,8 +52,8 @@ const styles = StyleSheet.create({
   label: {
     ...baseStyle,
     fontFamily: Typography.fontFamily.medium,
-    fontWeight: Typography.fontWeight.medium,
-    fontSize: moderateScale(Typography.fontSize.md),
+    fontWeight: Typography.fontWeight.semiBold,
+    fontSize: moderateScale(Typography.fontSize.lg),
     letterSpacing: Typography.letterSpacing.normal,
   },
 
@@ -55,7 +61,7 @@ const styles = StyleSheet.create({
     ...baseStyle,
     fontFamily: Typography.fontFamily.regular,
     fontWeight: Typography.fontWeight.regular,
-    fontSize: moderateScale(Typography.fontSize.sm),
+    fontSize: moderateScale(Typography.fontSize.md),
     letterSpacing: Typography.letterSpacing.wide,
   },
 });
@@ -65,4 +71,5 @@ export const AppText = Object.freeze({
   Heading: createTextComponent('Heading', styles.heading),
   Label: createTextComponent('Label', styles.label),
   Caption: createTextComponent('Caption', styles.caption),
+  Error: createTextComponent('Error', styles.caption),
 }) satisfies Record<AppTextVariantName, AppTextVariant>;

@@ -11,13 +11,16 @@ import {
   View,
   ViewStyle,
 } from 'react-native';
-
-export type ATextInputProps = {
+export type InputLabelAndErros = Partial<
+  Record<'label' | 'error' | 'helperText', string>
+> & {
   required?: boolean;
+};
+export type ATextInputProps = {
   containerStyle?: StyleProp<ViewStyle>;
   rightIcon?: IconName;
   onRightIconPress?: (event: GestureResponderEvent) => void;
-} & Partial<Record<'label' | 'error' | 'helperText', string>> &
+} & InputLabelAndErros &
   TextInputProps &
   Pick<AppIconButtonProps, 'iconColor' | 'iconShape' | 'iconSize'>;
 export const ATextInput = forwardRef<TextInput, ATextInputProps>(
@@ -44,13 +47,21 @@ export const ATextInput = forwardRef<TextInput, ATextInputProps>(
           </View>
         )}
         <View style={[styles.inputContainer, styles.fullWidth]}>
-          <TextInput ref={ref} style={styles.input} {...rest} />
+          <TextInput
+            ref={ref}
+            style={[
+              styles.input,
+              rest.multiline ? styles.multilineInput : styles.singleLineInput,
+            ]}
+            {...rest}
+          />
           {rightIcon && (
             <AppIconButton
               iconName={rightIcon}
               onPress={onRightIconPress}
               containerStyle={styles.rightIconContainer}
               style={styles.rightIcon}
+              borderless
               {...rest}
             />
           )}
@@ -82,13 +93,20 @@ const styles = StyleSheet.create({
     position: 'relative',
   },
   input: {
-    height: verticalScale(Sizes._6xl),
     paddingHorizontal: scale(Sizes.xs),
     paddingVertical: verticalScale(Sizes._2xs),
-    borderWidth: 2,
+    borderWidth: 1,
     borderColor: Colors.semantic.border,
     borderRadius: moderateScale(Sizes.sm),
     color: Colors.semantic.text,
+  },
+  singleLineInput: {
+    height: verticalScale(Sizes._6xl),
+  },
+
+  multilineInput: {
+    minHeight: verticalScale(Sizes._6xl),
+    textAlignVertical: 'top',
   },
   rightIconContainer: {
     position: 'absolute',
@@ -97,13 +115,6 @@ const styles = StyleSheet.create({
 
     width: verticalScale(Sizes._6xl),
     height: verticalScale(Sizes._6xl),
-
-    borderTopRightRadius: moderateScale(Sizes.sm),
-    borderBottomRightRadius: moderateScale(Sizes.sm),
-
-    borderTopLeftRadius: 0,
-    borderBottomLeftRadius: 0,
-
     overflow: 'hidden',
   },
 

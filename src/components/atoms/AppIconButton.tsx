@@ -10,6 +10,7 @@ export interface AppIconButtonProps extends AppPressableProps {
   iconSize?: number;
   iconColor?: string;
   iconShape?: 'square' | 'circle';
+  borderless?: boolean;
 }
 export const AppIconButton = forwardRef<View, AppIconButtonProps>(
   (
@@ -18,6 +19,7 @@ export const AppIconButton = forwardRef<View, AppIconButtonProps>(
       iconSize = moderateScale(Sizes.lg),
       iconColor = Colors.common.black,
       iconShape = 'square',
+      borderless = false,
       ...props
     },
     ref,
@@ -29,12 +31,14 @@ export const AppIconButton = forwardRef<View, AppIconButtonProps>(
         hitSlop={props?.hitSlop ?? Sizes.sm}
         style={state => {
           const baseStyle: ViewStyle = {
-            borderWidth: 1,
-            borderColor: Colors.semantic.border,
-            borderRadius:
-              iconShape === 'circle'
-                ? moderateScale(iconSize / 2)
-                : moderateScale(Sizes._2xs),
+            ...(!borderless && {
+              borderWidth: 1,
+              borderColor: Colors.semantic.border,
+              borderRadius:
+                iconShape === 'circle'
+                  ? moderateScale(iconSize / 2)
+                  : moderateScale(Sizes._2xs),
+            }),
             overflow: 'hidden',
           };
           return typeof props?.style === 'function'

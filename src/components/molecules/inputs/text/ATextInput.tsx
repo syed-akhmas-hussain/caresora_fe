@@ -1,5 +1,5 @@
 import { IconName } from '@/assets/Icons/svg';
-import { AppIconButton, AppIconButtonProps, AppText } from '@/components/atoms';
+import { AppIconButton, AppIconButtonProps } from '@/components/atoms';
 import { Colors, moderateScale, scale, Sizes, verticalScale } from '@/theme';
 import { forwardRef } from 'react';
 import {
@@ -11,7 +11,8 @@ import {
   View,
   ViewStyle,
 } from 'react-native';
-export type InputLabelAndErros = Partial<
+import { FiledWrapper } from '../components';
+export type InputLabelAndErrors = Partial<
   Record<'label' | 'error' | 'helperText', string>
 > & {
   required?: boolean;
@@ -20,13 +21,13 @@ export type ATextInputProps = {
   containerStyle?: StyleProp<ViewStyle>;
   rightIcon?: IconName;
   onRightIconPress?: (event: GestureResponderEvent) => void;
-} & InputLabelAndErros &
+} & InputLabelAndErrors &
   TextInputProps &
   Pick<AppIconButtonProps, 'iconColor' | 'iconShape' | 'iconSize'>;
 export const ATextInput = forwardRef<TextInput, ATextInputProps>(
   (
     {
-      label,
+      label = 'Text Input',
       error,
       helperText,
       required = true,
@@ -40,37 +41,32 @@ export const ATextInput = forwardRef<TextInput, ATextInputProps>(
   ) => {
     return (
       <View style={[styles.container, styles.fullWidth, containerStyle]}>
-        {label && (
-          <View style={[styles.label]}>
-            <AppText.Label style={styles.required}>*</AppText.Label>
-            <AppText.Label>{label}</AppText.Label>
-          </View>
-        )}
-        <View style={[styles.inputContainer, styles.fullWidth]}>
-          <TextInput
-            ref={ref}
-            style={[
-              styles.input,
-              rest.multiline ? styles.multilineInput : styles.singleLineInput,
-            ]}
-            {...rest}
-          />
-          {rightIcon && (
-            <AppIconButton
-              iconName={rightIcon}
-              onPress={onRightIconPress}
-              containerStyle={styles.rightIconContainer}
-              style={styles.rightIcon}
-              borderless
+        <FiledWrapper
+          required={required}
+          label={label}
+          error={error}
+          helperText={helperText}
+        >
+          <View style={[styles.inputContainer, styles.fullWidth]}>
+            <TextInput
+              ref={ref}
               {...rest}
+              style={[
+                styles.input,
+                rest.multiline ? styles.multilineInput : styles.singleLineInput,
+              ]}
             />
-          )}
-        </View>
-        {error ? (
-          <AppText.Error style={styles.error}>{error}</AppText.Error>
-        ) : helperText ? (
-          <AppText.Caption>{helperText}</AppText.Caption>
-        ) : null}
+            {rightIcon && (
+              <AppIconButton
+                iconName={rightIcon}
+                onPress={onRightIconPress}
+                containerStyle={styles.rightIconContainer}
+                style={styles.rightIcon}
+                borderless
+              />
+            )}
+          </View>
+        </FiledWrapper>
       </View>
     );
   },
@@ -79,15 +75,6 @@ const styles = StyleSheet.create({
   container: {},
   fullWidth: {
     width: '100%',
-  },
-  label: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginBottom: verticalScale(Sizes.xs),
-    gap: scale(Sizes._2xs),
-  },
-  required: {
-    color: Colors.semantic.error,
   },
   inputContainer: {
     position: 'relative',
@@ -124,8 +111,5 @@ const styles = StyleSheet.create({
 
     justifyContent: 'center',
     alignItems: 'center',
-  },
-  error: {
-    color: Colors.semantic.error,
   },
 });

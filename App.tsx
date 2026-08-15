@@ -20,7 +20,7 @@ import {
 } from 'react-native-safe-area-context';
 import Toast from 'react-native-toast-message';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
-import { APhoneInput } from '@/components/molecules/inputs/text';
+import { AOtpInput } from '@/components/molecules/inputs/special';
 function App() {
   const isDarkMode = useColorScheme() === 'dark';
   if (__DEV__) {
@@ -72,7 +72,7 @@ function App() {
                 onPress={() => snapToIndex(1)}
               />
               <AppButton title="hello g" /> */}
-              <APhoneInput />
+              <AOtpInput />
               <Toast config={toastConfig} />
               {BottomSheet}
             </View>

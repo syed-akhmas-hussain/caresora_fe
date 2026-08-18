@@ -1,6 +1,7 @@
 import { forwardRef } from 'react';
-import { ATextInput, ATextInputProps } from './ATextInput';
-import { TextInput } from 'react-native-gesture-handler';
+import { ATextInput } from './ATextInput';
+import { ATextInputProps } from './types';
+import { TextInput } from 'react-native';
 
 export const AMultilineInput = forwardRef<TextInput, ATextInputProps>(
   ({ label = 'Multi line', ...rest }, ref) => {

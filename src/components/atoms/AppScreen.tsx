@@ -1,4 +1,5 @@
 import { KEYBOARD_CONFIG } from '@/configs';
+import { Colors, moderateScale, Sizes, verticalScale } from '@/theme';
 import { isIos } from '@/utils';
 import { ReactNode } from 'react';
 import { StyleProp, StyleSheet, View, ViewStyle } from 'react-native';
@@ -8,6 +9,8 @@ import {
   KeyboardChatScrollView,
   KeyboardStickyView,
 } from 'react-native-keyboard-controller';
+import { Edge, SafeAreaView } from 'react-native-safe-area-context';
+
 type AppScreenVariants =
   | {
       scrollable: true;
@@ -29,11 +32,13 @@ type AppScreenVariants =
       isChat?: false;
       footer?: false;
     };
+
 type AppScreen = AppScreenVariants & {
   children: ReactNode;
   contentContainerStyle?: StyleProp<ViewStyle>;
   containerStyle?: StyleProp<ViewStyle>;
 };
+
 export const AppScreen = ({
   children,
   containerStyle,
@@ -42,57 +47,90 @@ export const AppScreen = ({
   isChat,
   footer,
 }: AppScreen) => {
+  const edges: Edge[] = ['top', 'bottom'];
+  const behavior = isIos ? 'padding' : 'height';
   if (scrollable) {
     return (
-      <KeyboardAwareScrollView
-        bottomOffset={KEYBOARD_CONFIG.bottomOffset}
-        extraKeyboardSpace={KEYBOARD_CONFIG.extraKeyboardSpace}
-        contentContainerStyle={[styles.contentContainer, contentContainerStyle]}
-        style={[styles.container, containerStyle]}
-      >
-        {children}
-      </KeyboardAwareScrollView>
+      <SafeAreaView style={[styles.container, containerStyle]} edges={edges}>
+        <KeyboardAwareScrollView
+          style={styles.scrollContainer}
+          bottomOffset={KEYBOARD_CONFIG.bottomOffset}
+          extraKeyboardSpace={KEYBOARD_CONFIG.extraKeyboardSpace}
+          contentContainerStyle={[
+            styles.contentContainer,
+            contentContainerStyle,
+          ]}
+        >
+          {children}
+        </KeyboardAwareScrollView>
+      </SafeAreaView>
     );
   }
 
   if (isChat) {
     return (
-      <KeyboardChatScrollView
-        contentContainerStyle={[styles.contentContainer, contentContainerStyle]}
-        style={[styles.container, containerStyle]}
-      >
-        {children}
-      </KeyboardChatScrollView>
+      <SafeAreaView style={[styles.container, containerStyle]} edges={edges}>
+        <KeyboardChatScrollView
+          style={styles.scrollContainer}
+          contentContainerStyle={[
+            styles.contentContainer,
+            contentContainerStyle,
+          ]}
+        >
+          {children}
+        </KeyboardChatScrollView>
+      </SafeAreaView>
     );
   }
 
   if (footer) {
     return (
-      <KeyboardAvoidingView
-        behavior={isIos ? 'padding' : 'height'}
-        style={[styles.container, containerStyle]}
-      >
-        {children}
-        <View style={containerStyle}>{children}</View>
-        <KeyboardStickyView>{footer}</KeyboardStickyView>
-      </KeyboardAvoidingView>
+      <SafeAreaView style={[styles.container, containerStyle]} edges={edges}>
+        <KeyboardAvoidingView
+          behavior={behavior}
+          style={styles.keyboardContainer}
+        >
+          <View style={[styles.contentContainer, contentContainerStyle]}>
+            {children}
+          </View>
+
+          <KeyboardStickyView>{footer}</KeyboardStickyView>
+        </KeyboardAvoidingView>
+      </SafeAreaView>
     );
   }
 
   return (
-    <KeyboardAvoidingView
-      behavior={isIos ? 'padding' : 'height'}
-      style={[styles.container, containerStyle]}
-    >
-      {children}
-    </KeyboardAvoidingView>
+    <SafeAreaView style={[styles.container, containerStyle]} edges={edges}>
+      <KeyboardAvoidingView
+        behavior={behavior}
+        style={styles.keyboardContainer}
+      >
+        <View style={[styles.contentContainer, contentContainerStyle]}>
+          {children}
+        </View>
+      </KeyboardAvoidingView>
+    </SafeAreaView>
   );
 };
+
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    paddingHorizontal: moderateScale(Sizes.md),
+    backgroundColor: Colors.semantic.background,
   },
+
+  keyboardContainer: {
+    flex: 1,
+  },
+
+  scrollContainer: {
+    flex: 1,
+  },
+
   contentContainer: {
     flexGrow: 1,
+    gap: verticalScale(Sizes.lg),
   },
 });

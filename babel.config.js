@@ -4,12 +4,13 @@ module.exports = {
     [
       'module-resolver',
       {
-        root: ['./'],
+        root: ['./src'],
         alias: {
           '@': './src',
         },
       },
     ],
-    'react-native-reanimated/plugin',
+    '@babel/plugin-transform-export-namespace-from',
+    'react-native-worklets/plugin',
   ],
 };

@@ -1,7 +1,7 @@
 import { forwardRef, useState } from 'react';
-import { ATextInput, ATextInputProps } from './ATextInput';
+import { ATextInput } from './ATextInput';
 import { TextInput } from 'react-native';
-type APasswordInputProps = Omit<ATextInputProps, 'keyboardType'>;
+import { APasswordInputProps } from './types';
 export const APasswordInput = forwardRef<TextInput, APasswordInputProps>(
   ({ label = 'Password', ...rest }, ref) => {
     const [showPassword, setShowPassword] = useState<boolean>(false);

@@ -6,7 +6,7 @@
  */
 
 import { BottomSheetContent } from '@/bottom-sheets/SampleBottomSheet';
-import { AppText } from '@/components/atoms';
+import { AppScreen, AppText } from '@/components/atoms';
 import { toastConfig } from '@/configs';
 import { useAppBottomSheet } from '@/hooks/useAppBottomSheet';
 import { queryClient } from '@/services/api/queryClient';
@@ -20,13 +20,14 @@ import {
 } from 'react-native-safe-area-context';
 import Toast from 'react-native-toast-message';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
-import { AOtpInput } from '@/components/molecules/inputs/special';
+
+import { LoginForm } from '@/components/molecules/form/SampleForm';
 function App() {
   const isDarkMode = useColorScheme() === 'dark';
   if (__DEV__) {
     require('./ReactotronConfig');
   }
-  const { BottomSheet, snapToIndex, closeBottomSheet } = useAppBottomSheet({
+  const { BottomSheet } = useAppBottomSheet({
     children: <BottomSheetContent />,
   });
   return (
@@ -37,14 +38,7 @@ function App() {
             <StatusBar
               barStyle={isDarkMode ? 'light-content' : 'dark-content'}
             />
-            <View
-              style={{
-                flex: 1,
-                justifyContent: 'center',
-                alignItems: 'center',
-                backgroundColor: '#ffffff',
-              }}
-            >
+            <AppScreen scrollable>
               {/* <AppButton title="My Buttonnnnnnnnnnnnnnnnn" /> */}
               {/* <AppImage style={{ borderColor: Colors.semantic.border, borderWidth: 1, width: "80%" }} /> */}
               {/* <AppAvatarUploader /> */}
@@ -52,7 +46,7 @@ function App() {
               {/* <AppDivider /> */}
               {/* <AppLoader /> */}
               {/* <AppBadge /> */}
-              <AppText.Body>Hello</AppText.Body>
+              <AppText.Body>Hello 1</AppText.Body>
               {/* <AppBadge variant='soft' /> */}
               {/* <AppChip label="Cricket" variant="outline" />
         <AppSwitch /> */}
@@ -72,10 +66,13 @@ function App() {
                 onPress={() => snapToIndex(1)}
               />
               <AppButton title="hello g" /> */}
-              <AOtpInput />
+              {/* <AOtpInput />
+              <ADateTimeInput /> */}
+              <LoginForm />
               <Toast config={toastConfig} />
-              {BottomSheet}
-            </View>
+            </AppScreen>
+
+            {BottomSheet}
             {/* <AppContent /> */}
           </GestureHandlerRootView>
         </KeyboardProvider>

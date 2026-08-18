@@ -1,7 +1,7 @@
 import { forwardRef } from 'react';
 import { AppImage, AppImageProps } from './AppImage';
 import { moderateScale, Sizes, ZIndex } from '@/theme';
-import { Image, View } from 'react-native';
+import { Image, StyleSheet } from 'react-native';
 import { AvatarPlaceholder } from '@/assets/Icons/images';
 import { AppIconButton } from './AppIconButton';
 import { IconName } from '@/assets/Icons/svg';
@@ -25,7 +25,7 @@ export const AppAvatar = forwardRef<Image, AppAvatarProps>(
         ? moderateScale(size)
         : moderateScale(Sizes[size]);
     return (
-      <View>
+      <>
         <AppImage
           ref={ref}
           {...props}
@@ -35,30 +35,34 @@ export const AppAvatar = forwardRef<Image, AppAvatarProps>(
         />
         {topRightIconName && (
           <AppIconButton
-            name={topRightIconName}
-            shape="circle"
-            style={{
-              position: 'absolute',
-              right: -moderateScale(Sizes._2xs),
-              top: moderateScale(0),
-              zIndex: ZIndex.floatingIcon,
-            }}
+            iconName={topRightIconName}
+            iconShape="circle"
+            style={[styles.topRightIcon, styles.commonStyles]}
           />
         )}
         {bottomRightIconName && (
           <AppIconButton
-            name={bottomRightIconName}
-            shape="circle"
-            style={{
-              position: 'absolute',
-              right: -moderateScale(Sizes._2xs),
-              bottom: moderateScale(0),
-              zIndex: ZIndex.dropdown,
-            }}
+            iconName={bottomRightIconName}
+            iconShape="circle"
+            style={[styles.bottomRightIcon, styles.commonStyles]}
           />
         )}
-      </View>
+      </>
     );
   },
 );
 AppAvatar.displayName = 'AppAvatar';
+const styles = StyleSheet.create({
+  commonStyles: {
+    position: 'absolute',
+    right: -moderateScale(Sizes._2xs),
+  },
+  topRightIcon: {
+    top: moderateScale(0),
+    zIndex: ZIndex.floatingIcon,
+  },
+  bottomRightIcon: {
+    bottom: moderateScale(0),
+    zIndex: ZIndex.dropdown,
+  },
+});

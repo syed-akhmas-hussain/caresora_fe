@@ -14,7 +14,7 @@ export type AppPressableProps = PressableProps & {
   containerStyle?: StyleProp<ViewStyle>;
 };
 
-const AppPressable = forwardRef<View, AppPressableProps>(
+export const AppPressable = forwardRef<View, AppPressableProps>(
   (
     { pressedOpacity = 0.8, style, android_ripple, containerStyle, ...props },
     ref,
@@ -49,5 +49,3 @@ const AppPressable = forwardRef<View, AppPressableProps>(
 );
 
 AppPressable.displayName = 'AppPressable';
-
-export default AppPressable;

@@ -1,10 +1,25 @@
 import { ImagePlaceholder } from '@/assets/Icons/images';
 import { Colors, moderateScale, Screen, Sizes, verticalScale } from '@/theme';
-import { forwardRef, useCallback, useEffect, useRef, useState } from 'react';
-import { Animated, Image, ImageProps, ImageSourcePropType } from 'react-native';
+import {
+  forwardRef,
+  ReactNode,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
+import {
+  Animated,
+  Image,
+  ImageProps,
+  ImageSourcePropType,
+  StyleSheet,
+  View,
+} from 'react-native';
 export interface AppImageProps extends ImageProps {
   radius?: Extract<keyof typeof Sizes, 'sm' | 'md' | 'lg' | 'xl'> | number;
   fallbackSource?: ImageSourcePropType;
+  fallbackComponent?: ReactNode;
   enableFade?: boolean;
   fadeDuration?: number;
 }
@@ -14,30 +29,29 @@ export const AppImage = forwardRef<Image, AppImageProps>(
     {
       radius = 'md',
       fallbackSource = ImagePlaceholder,
+      fallbackComponent,
       fadeDuration = 250,
       enableFade = true,
       style,
+      resizeMode = 'contain',
       ...props
     },
     ref,
   ) => {
-    const [currentSource, setCurrentSource] = useState(
-      props.source ?? fallbackSource,
-    );
-    const { onError: propsOnError, onLoad: propsOnLoad } = props;
+    const [hasError, setHasError] = useState(false);
+    const { onError: propsOnError, onLoad: propsOnLoad, source } = props;
+    const hasSource = Boolean(source);
+    console.log('props.source:', JSON.stringify(props.source));
     useEffect(() => {
-      setCurrentSource(props.source ?? fallbackSource);
-    }, [props.source, fallbackSource]);
-
+      setHasError(false);
+    }, [source]);
+    const displaySource = hasError ? fallbackSource : source ?? fallbackSource;
     const onError = useCallback<NonNullable<ImageProps['onError']>>(
       event => {
-        if (currentSource !== fallbackSource) {
-          setCurrentSource(fallbackSource);
-        }
-
+        setHasError(true);
         propsOnError?.(event);
       },
-      [currentSource, fallbackSource, propsOnError],
+      [propsOnError],
     );
 
     const resolvedRadius =
@@ -61,26 +75,55 @@ export const AppImage = forwardRef<Image, AppImageProps>(
       [opacity, propsOnLoad, fadeDuration, enableFade],
     );
     return (
-      <AnimatedImage
-        ref={ref}
-        {...props}
-        source={currentSource}
+      <View
         style={[
+          styles.container,
           {
-            width: '100%',
-            height: verticalScale(Screen.height * 0.2),
             borderRadius: resolvedRadius,
-            borderColor: Colors.semantic.border,
-            borderWidth: 1,
-            paddingVertical: verticalScale(Sizes.md),
           },
           style,
-          { opacity },
         ]}
-        onLoad={onLoad}
-        onError={onError}
-      />
+      >
+        {fallbackComponent && !hasSource ? (
+          <View style={styles.children}>{fallbackComponent}</View>
+        ) : (
+          <AnimatedImage
+            ref={ref}
+            {...props}
+            source={displaySource}
+            style={[
+              styles.image,
+              { opacity },
+              hasSource && {
+                resizeMode,
+              },
+            ]}
+            onLoad={onLoad}
+            onError={onError}
+          />
+        )}
+      </View>
     );
   },
 );
 AppImage.displayName = 'AppImage';
+const styles = StyleSheet.create({
+  container: {
+    width: '100%',
+    height: verticalScale(Screen.height * 0.2),
+    borderColor: Colors.semantic.border,
+    borderWidth: 1,
+    borderStyle: 'dashed',
+    overflow: 'hidden',
+  },
+  image: {
+    width: '100%',
+    height: '100%',
+    borderWidth: 0,
+  },
+  children: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+});

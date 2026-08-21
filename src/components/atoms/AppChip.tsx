@@ -5,7 +5,7 @@ import {
   View,
   ViewStyle,
 } from 'react-native';
-import AppPressable, { AppPressableProps } from './AppPressable';
+import { AppPressable, AppPressableProps } from './AppPressable';
 import { IconName } from '@/assets/Icons/svg';
 import { forwardRef } from 'react';
 import { Colors, moderateScale, scale, Sizes, verticalScale } from '@/theme';

@@ -1,4 +1,5 @@
 import { KEYBOARD_CONFIG } from '@/configs';
+import { ScrollProvider, useScroll } from '@/hooks/useScroll';
 import { Colors, moderateScale, Sizes, verticalScale } from '@/theme';
 import { isIos } from '@/utils';
 import { ReactNode } from 'react';
@@ -32,13 +33,35 @@ type AppScreenVariants =
       isChat?: false;
       footer?: false;
     };
-
-type AppScreen = AppScreenVariants & {
+export type ScrollableContentProps = {
   children: ReactNode;
   contentContainerStyle?: StyleProp<ViewStyle>;
-  containerStyle?: StyleProp<ViewStyle>;
 };
-
+type AppScreen = AppScreenVariants & {
+  containerStyle?: StyleProp<ViewStyle>;
+} & ScrollableContentProps;
+export const ScrolllableContent = ({
+  children,
+  contentContainerStyle,
+}: ScrollableContentProps) => {
+  const { scrollRef, contentRef } = useScroll();
+  return (
+    <KeyboardAwareScrollView
+      ref={scrollRef}
+      style={styles.scrollContainer}
+      bottomOffset={KEYBOARD_CONFIG.bottomOffset}
+      extraKeyboardSpace={KEYBOARD_CONFIG.extraKeyboardSpace}
+      contentContainerStyle={[styles.contentContainer, contentContainerStyle]}
+    >
+      <View
+        ref={contentRef}
+        style={[styles.contentContainer, contentContainerStyle]}
+      >
+        {children}
+      </View>
+    </KeyboardAwareScrollView>
+  );
+};
 export const AppScreen = ({
   children,
   containerStyle,
@@ -52,17 +75,12 @@ export const AppScreen = ({
   if (scrollable) {
     return (
       <SafeAreaView style={[styles.container, containerStyle]} edges={edges}>
-        <KeyboardAwareScrollView
-          style={styles.scrollContainer}
-          bottomOffset={KEYBOARD_CONFIG.bottomOffset}
-          extraKeyboardSpace={KEYBOARD_CONFIG.extraKeyboardSpace}
-          contentContainerStyle={[
-            styles.contentContainer,
-            contentContainerStyle,
-          ]}
-        >
-          {children}
-        </KeyboardAwareScrollView>
+        <ScrollProvider>
+          <ScrolllableContent
+            children={children}
+            contentContainerStyle={contentContainerStyle}
+          />
+        </ScrollProvider>
       </SafeAreaView>
     );
   }

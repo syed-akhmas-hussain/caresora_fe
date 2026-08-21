@@ -1,53 +1,40 @@
-import {
-  Controller,
-  FieldValues,
-  UseControllerProps,
-  useFormContext,
-} from 'react-hook-form';
-import { FORM, FormPropsMap } from '.';
-import { JSXElementConstructor } from 'react';
+import { Controller, FieldValues, useFormContext } from 'react-hook-form';
 import { formatFieldLabel } from '@/utils';
-type AnyComponent = JSXElementConstructor<any>;
-
-export type ControlledProps =
-  | 'value'
-  | 'onChange'
-  | 'onBlur'
-  | 'error'
-  | 'type';
-
-export type DynamicFieldProps<T extends FieldValues> = Pick<
-  UseControllerProps<T>,
-  'name'
-> &
-  {
-    [K in keyof FormPropsMap]: {
-      fieldType: K;
-    } & Omit<FormPropsMap[K], ControlledProps>;
-  }[keyof FormPropsMap];
+import { AnyComponent, DynamicFieldProps } from './types';
+import { FORM } from './form';
+import { View } from 'react-native';
+import { useRef } from 'react';
+import { FieldProvider } from '@/hooks/useField';
 
 export const FField = <TFielsValues extends FieldValues>({
   name,
   fieldType,
+  contentContainerStyle,
   ...rest
 }: DynamicFieldProps<TFielsValues>) => {
   const Component = FORM[fieldType] as AnyComponent;
   const { control } = useFormContext<TFielsValues>();
-
+  const fieldRef = useRef<View>(null);
   return (
-    <Controller
-      name={name}
-      control={control}
-      render={({ field, fieldState }) => (
-        <Component
-          {...rest}
-          label={rest?.label ?? formatFieldLabel(name)}
-          value={field.value}
-          onChange={field.onChange}
-          onBlur={field.onBlur}
-          error={fieldState.error?.message}
+    <FieldProvider value={{ name }}>
+      <View style={contentContainerStyle}>
+        <Controller
+          name={name}
+          control={control}
+          render={({ field: { ref, value, onChange, onBlur }, fieldState }) => (
+            <Component
+              {...rest}
+              ref={ref}
+              fieldContainerRef={fieldRef}
+              label={rest?.label ?? formatFieldLabel(name)}
+              value={value}
+              onChange={onChange}
+              onBlur={onBlur}
+              error={fieldState.error?.message}
+            />
+          )}
         />
-      )}
-    />
+      </View>
+    </FieldProvider>
   );
 };

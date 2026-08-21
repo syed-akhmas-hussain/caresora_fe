@@ -2,7 +2,21 @@ import { z } from 'zod';
 import { isValidNumber } from 'react-native-phone-entry';
 import { Fields } from './types';
 import { DynamicForm } from './DynamicForm';
+import { HandleLayoutProvider } from '@/hooks/useHandleLayout';
 export const testFormSchema = z.object({
+  profile: z
+    .object({
+      uri: z.string(),
+      name: z.string().optional(),
+      mimeType: z.string().optional(),
+      size: z.number().optional(),
+      width: z.number().optional(),
+      height: z.number().optional(),
+    })
+    .optional()
+    .refine(Boolean, {
+      message: 'Media expected',
+    }),
   name: z.string().min(2, 'Name must be at least 2 characters'),
   email: z.email('Invalid email address'),
   password: z.string().min(8, 'Password must be at least 8 characters'),
@@ -23,25 +37,37 @@ export const testFormSchema = z.object({
         message: 'Invalid phone number',
       },
     ),
-  dateOfBirth: z
-    .date()
-    .optional()
-    .refine(value => value !== null, {
-      message: 'Date of birth is required',
-    }),
+  dateOfBirth: z.date().optional().refine(Boolean, {
+    message: 'Date of birth is required',
+  }),
 
-  appointmentDateTime: z
-    .date()
-    .optional()
-    .refine(value => value !== null, {
-      message: 'Appointment date and time is required',
-    }),
+  appointmentDateTime: z.date().optional().refine(Boolean, {
+    message: 'Appointment date and time is required',
+  }),
 
-  appointmentTime: z
-    .date()
+  appointmentTime: z.date().optional().refine(Boolean, {
+    message: 'Appointment time is required',
+  }),
+
+  startTime: z.date().optional().refine(Boolean, {
+    message: 'Start time is required',
+  }),
+
+  endTime: z.date().optional().refine(Boolean, {
+    message: 'End time is required',
+  }),
+  media: z
+    .object({
+      uri: z.string(),
+      name: z.string().optional(),
+      mimeType: z.string().optional(),
+      size: z.number().optional(),
+      width: z.number().optional(),
+      height: z.number().optional(),
+    })
     .optional()
-    .refine(value => value !== null, {
-      message: 'Appointment time is required',
+    .refine(Boolean, {
+      message: 'Media expected',
     }),
 });
 
@@ -49,6 +75,7 @@ export type TestFormValues = z.infer<typeof testFormSchema>;
 
 export const LoginForm = () => {
   const defaultValues: TestFormValues = {
+    profile: undefined,
     name: '',
     email: '',
     password: '',
@@ -63,28 +90,11 @@ export const LoginForm = () => {
     dateOfBirth: undefined,
     appointmentDateTime: undefined,
     appointmentTime: undefined,
+    startTime: undefined,
+    endTime: undefined,
+    media: undefined,
   };
-  const testFields: Fields<TestFormValues>[] = [
-    {
-      name: 'name',
-      fieldType: 'TEXT',
-    },
-    {
-      name: 'email',
-      fieldType: 'EMAIL',
-    },
-    {
-      name: 'password',
-      fieldType: 'PASSWORD',
-    },
-    {
-      name: 'bio',
-      fieldType: 'MULTILINE',
-    },
-    {
-      name: 'age',
-      fieldType: 'NUMBER',
-    },
+  const testFields = [
     {
       name: 'otp',
       fieldType: 'OTP',
@@ -105,16 +115,59 @@ export const LoginForm = () => {
       name: 'appointmentTime',
       fieldType: 'TIME',
     },
-  ];
+    {
+      layout: 'row',
+      fields: [
+        {
+          name: 'startTime',
+          fieldType: 'TIME',
+        },
+        {
+          name: 'endTime',
+          fieldType: 'TIME',
+        },
+      ],
+    },
+    {
+      name: 'media',
+      fieldType: 'FILE',
+    },
+    {
+      name: 'profile',
+      fieldType: 'AVATAR',
+    },
+    {
+      name: 'name',
+      fieldType: 'TEXT',
+    },
+    {
+      name: 'email',
+      fieldType: 'EMAIL',
+    },
+    {
+      name: 'password',
+      fieldType: 'PASSWORD',
+    },
+    {
+      name: 'bio',
+      fieldType: 'MULTILINE',
+    },
+    {
+      name: 'age',
+      fieldType: 'NUMBER',
+    },
+  ] satisfies Fields<TestFormValues>[];
   return (
-    <DynamicForm
-      schema={testFormSchema}
-      defaultValues={defaultValues}
-      fields={testFields}
-      onSubmit={data => {
-        console.log(data.email);
-        console.log(data.password);
-      }}
-    />
+    <HandleLayoutProvider>
+      <DynamicForm
+        schema={testFormSchema}
+        defaultValues={defaultValues}
+        fields={testFields}
+        onSubmit={data => {
+          console.log(data.email);
+          console.log(data.password);
+        }}
+      />
+    </HandleLayoutProvider>
   );
 };

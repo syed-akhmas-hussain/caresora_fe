@@ -1,10 +1,13 @@
 import { AppText } from '@/components/atoms';
 import { Colors, scale, Sizes, verticalScale } from '@/theme';
-import { forwardRef, ReactNode } from 'react';
+import { forwardRef, ReactNode, RefObject } from 'react';
 import { StyleProp, StyleSheet, View, ViewStyle } from 'react-native';
 import { InputLabelAndErrors } from '../text/types';
+import { useField } from '@/hooks/useField';
+import { useHandleLayout } from '@/hooks/useHandleLayout';
+import { useScroll } from '@/hooks/useScroll';
 
-type FeildWrapperProps = {
+export type FeildWrapperProps = {
   required?: boolean;
   children: ReactNode;
   containerStyles?: StyleProp<ViewStyle>;
@@ -14,8 +17,26 @@ export const FeildWrapper = forwardRef<View, FeildWrapperProps>(
     { label, required = true, children, error, helperText, containerStyles },
     ref,
   ) => {
+    const { name } = useField();
+    const { handleLayout } = useHandleLayout();
+    const { contentRef } = useScroll();
+    const onLayout = () => {
+      const node = (ref as RefObject<View>)?.current;
+      if (node && contentRef.current) {
+        node.measureLayout(
+          contentRef.current,
+          (x, y) => handleLayout(name)(y),
+          () => console.log('measureLayout failed for', name),
+        );
+      }
+    };
+
     return (
-      <View ref={ref} style={containerStyles}>
+      <View
+        ref={ref}
+        style={[styles.containerStyles, containerStyles]}
+        onLayout={onLayout}
+      >
         <View style={[styles.label]}>
           {required && <AppText.Label style={styles.required}>*</AppText.Label>}
           <AppText.Label>{label}</AppText.Label>
@@ -32,6 +53,9 @@ export const FeildWrapper = forwardRef<View, FeildWrapperProps>(
 );
 
 const styles = StyleSheet.create({
+  containerStyles: {
+    gap: verticalScale(Sizes._2xs),
+  },
   label: {
     flexDirection: 'row',
     alignItems: 'center',

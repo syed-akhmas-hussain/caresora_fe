@@ -2,7 +2,7 @@ import { Colors, moderateScale, Sizes } from '@/theme';
 import { View, ViewStyle } from 'react-native';
 import { forwardRef } from 'react';
 import { IconName } from '@/assets/Icons/svg';
-import AppPressable, { AppPressableProps } from './AppPressable';
+import { AppPressable, AppPressableProps } from './AppPressable';
 import { AppIcon } from './AppIcon';
 
 export interface AppIconButtonProps extends AppPressableProps {

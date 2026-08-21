@@ -30,6 +30,7 @@ function App() {
   const { BottomSheet } = useAppBottomSheet({
     children: <BottomSheetContent />,
   });
+
   return (
     <SafeAreaProvider>
       <QueryClientProvider client={queryClient}>
@@ -39,41 +40,12 @@ function App() {
               barStyle={isDarkMode ? 'light-content' : 'dark-content'}
             />
             <AppScreen scrollable>
-              {/* <AppButton title="My Buttonnnnnnnnnnnnnnnnn" /> */}
-              {/* <AppImage style={{ borderColor: Colors.semantic.border, borderWidth: 1, width: "80%" }} /> */}
-              {/* <AppAvatarUploader /> */}
-              {/* <AppIconButton shape="circle" name="Camera" /> */}
-              {/* <AppDivider /> */}
-              {/* <AppLoader /> */}
-              {/* <AppBadge /> */}
               <AppText.Body>Hello 1</AppText.Body>
-              {/* <AppBadge variant='soft' /> */}
-              {/* <AppChip label="Cricket" variant="outline" />
-        <AppSwitch /> */}
-              {/* <AppToast toastType={ToastTypes.SUCCESS} /> */}
-              {/* <AppButton
-                title="Show Toast"
-                onPress={() =>
-                  Toast.show({
-                    type: ToastTypes.INFO,
-                    text1: 'h11111111111111111111',
-                    text2: 'hlloooooooooooooooooooooooooooooooo',
-                  })
-                }
-              />
-              <AppButton
-                title="Toggle Bottom Sheet"
-                onPress={() => snapToIndex(1)}
-              />
-              <AppButton title="hello g" /> */}
-              {/* <AOtpInput />
-              <ADateTimeInput /> */}
               <LoginForm />
               <Toast config={toastConfig} />
             </AppScreen>
 
             {BottomSheet}
-            {/* <AppContent /> */}
           </GestureHandlerRootView>
         </KeyboardProvider>
       </QueryClientProvider>

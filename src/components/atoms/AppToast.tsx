@@ -1,7 +1,7 @@
 import React, { forwardRef, ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { type BaseToastProps } from 'react-native-toast-message';
-import AppPressable, { type AppPressableProps } from './AppPressable';
+import { AppPressable, type AppPressableProps } from './AppPressable';
 import { ToastTypes } from '@/configs';
 import { Colors, moderateScale, scale, Sizes, verticalScale } from '@/theme';
 import { BlurView } from '@react-native-community/blur';

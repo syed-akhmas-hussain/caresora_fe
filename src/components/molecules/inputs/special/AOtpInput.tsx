@@ -98,6 +98,7 @@ const styles = StyleSheet.create({
   container: {
     width: '100%',
     height: verticalScale(Sizes._6xl),
+    marginBottom: verticalScale(Sizes._2xs),
   },
   pinCodeContainer: {
     borderColor: Colors.semantic.border,

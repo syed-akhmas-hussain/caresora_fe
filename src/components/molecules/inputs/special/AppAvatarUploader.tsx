@@ -1,13 +1,15 @@
 import { AppAvatar, AppAvatarProps } from '@/components/atoms';
 import { forwardRef } from 'react';
 import { Image, StyleProp, ViewStyle } from 'react-native';
-import { FieldContainerRef, InputLabelAndErrors } from '../text/types';
+import { FieldContainerRef } from '../text/types';
 import { FeildWrapper } from '../components';
+import { onUploadPress } from '@/utils';
+import { AFileInputProps } from './types';
 
-type AppAvatarUploaderProps = AppAvatarProps &
-  InputLabelAndErrors & {
-    containerStyles: StyleProp<ViewStyle>;
-  } & FieldContainerRef;
+type AppAvatarUploaderProps = AppAvatarProps & {
+  containerStyles?: StyleProp<ViewStyle>;
+} & FieldContainerRef &
+  AFileInputProps;
 export const AppAvatarUploader = forwardRef<Image, AppAvatarUploaderProps>(
   (
     {
@@ -17,14 +19,17 @@ export const AppAvatarUploader = forwardRef<Image, AppAvatarUploaderProps>(
       helperText,
       containerStyles,
       fieldContainerRef,
+      value,
+      onChange,
       ...rest
     },
     ref,
   ) => {
+    const onPress = () => onUploadPress(onChange);
     return (
       <FeildWrapper
         ref={fieldContainerRef}
-        label={label ?? ''}
+        label={label ?? 'Avatar Input'}
         required={required}
         error={error}
         helperText={helperText}
@@ -33,8 +38,10 @@ export const AppAvatarUploader = forwardRef<Image, AppAvatarUploaderProps>(
         <AppAvatar
           {...rest}
           ref={ref}
+          source={value}
           topRightIconName="X"
           bottomRightIconName="Camera"
+          bottomRightOnPress={onPress}
         />
       </FeildWrapper>
     );

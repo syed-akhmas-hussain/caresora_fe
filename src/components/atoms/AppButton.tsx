@@ -7,7 +7,7 @@ import {
   View,
 } from 'react-native';
 
-import AppPressable, { AppPressableProps } from './AppPressable';
+import { AppPressable, AppPressableProps } from './AppPressable';
 import { scale, Sizes, verticalScale } from '@/theme';
 import { AppIcon, AppText } from '.';
 import { Button, ButtonVariant } from '@/theme';

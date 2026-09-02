@@ -1,5 +1,13 @@
 import { ImagePlaceholder } from '@/assets/Icons/images';
-import { Colors, moderateScale, Screen, Sizes, verticalScale } from '@/theme';
+import { IconName } from '@/assets/Icons/svg';
+import {
+  Colors,
+  moderateScale,
+  Screen,
+  Sizes,
+  verticalScale,
+  ZIndex,
+} from '@/theme';
 import {
   forwardRef,
   ReactNode,
@@ -16,12 +24,15 @@ import {
   StyleSheet,
   View,
 } from 'react-native';
+import { AppIconButton } from './AppIconButton';
 export interface AppImageProps extends ImageProps {
   radius?: Extract<keyof typeof Sizes, 'sm' | 'md' | 'lg' | 'xl'> | number;
   fallbackSource?: ImageSourcePropType;
   fallbackComponent?: ReactNode;
   enableFade?: boolean;
   fadeDuration?: number;
+  topRightIconName?: IconName;
+  toprightOnPress?: () => void;
 }
 const AnimatedImage = Animated.createAnimatedComponent(Image);
 export const AppImage = forwardRef<Image, AppImageProps>(
@@ -34,6 +45,8 @@ export const AppImage = forwardRef<Image, AppImageProps>(
       enableFade = true,
       style,
       resizeMode = 'contain',
+      topRightIconName,
+      toprightOnPress,
       ...props
     },
     ref,
@@ -41,7 +54,6 @@ export const AppImage = forwardRef<Image, AppImageProps>(
     const [hasError, setHasError] = useState(false);
     const { onError: propsOnError, onLoad: propsOnLoad, source } = props;
     const hasSource = Boolean(source);
-    console.log('props.source:', JSON.stringify(props.source));
     useEffect(() => {
       setHasError(false);
     }, [source]);
@@ -75,31 +87,27 @@ export const AppImage = forwardRef<Image, AppImageProps>(
       [opacity, propsOnLoad, fadeDuration, enableFade],
     );
     return (
-      <View
-        style={[
-          styles.container,
-          {
-            borderRadius: resolvedRadius,
-          },
-          style,
-        ]}
-      >
-        {fallbackComponent && !hasSource ? (
-          <View style={styles.children}>{fallbackComponent}</View>
-        ) : (
-          <AnimatedImage
-            ref={ref}
-            {...props}
-            source={displaySource}
-            style={[
-              styles.image,
-              { opacity },
-              hasSource && {
-                resizeMode,
-              },
-            ]}
-            onLoad={onLoad}
-            onError={onError}
+      <View style={[styles.container, { borderRadius: resolvedRadius }, style]}>
+        <View style={[styles.imageContainer, { borderRadius: resolvedRadius }]}>
+          {fallbackComponent && !hasSource ? (
+            <View style={styles.children}>{fallbackComponent}</View>
+          ) : (
+            <AnimatedImage
+              ref={ref}
+              {...props}
+              source={displaySource}
+              style={[styles.image, { opacity }, hasSource && { resizeMode }]}
+              onLoad={onLoad}
+              onError={onError}
+            />
+          )}
+        </View>
+        {topRightIconName && hasSource && (
+          <AppIconButton
+            iconName={topRightIconName}
+            iconShape="circle"
+            style={styles.topRightIcon}
+            onPress={toprightOnPress}
           />
         )}
       </View>
@@ -114,16 +122,39 @@ const styles = StyleSheet.create({
     borderColor: Colors.semantic.border,
     borderWidth: 1,
     borderStyle: 'dashed',
+    position: 'relative',
+    alignSelf: 'center',
+  },
+
+  imageContainer: {
+    flex: 1,
     overflow: 'hidden',
   },
+
   image: {
     width: '100%',
     height: '100%',
-    borderWidth: 0,
   },
+
   children: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
+  },
+
+  // topRightIcon: {
+  //   position: 'absolute',
+  //   top: moderateScale(Sizes._2xs),
+  //   right: moderateScale(Sizes._2xs),
+  //   zIndex: 999,
+  //   elevation: 999,
+  //   backgroundColor: 'red',
+  // },
+
+  topRightIcon: {
+    top: moderateScale(0),
+    zIndex: ZIndex.floatingIcon,
+    right: moderateScale(Sizes._2xs / 4),
+    position: 'absolute',
   },
 });

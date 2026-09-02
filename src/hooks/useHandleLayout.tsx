@@ -13,13 +13,8 @@ const HandleLayoutContext = createContext<THandleLayoutContext<any> | null>(
 );
 export const HandleLayoutProvider = ({ children }: HandleLayoutProps) => {
   const fieldPositions = useRef<Record<string, number>>({});
-  const handleLayout = (fieldName: string) => (y: number) => {
-    console.log('🔥 HANDLE LAYOUT:', fieldName, y);
-
-    fieldPositions.current[fieldName] = y;
-
-    console.log('FIELD POSITION:', fieldName, y);
-  };
+  const handleLayout = (fieldName: string) => (y: number) =>
+    (fieldPositions.current[fieldName] = y);
   return (
     <HandleLayoutContext.Provider value={{ handleLayout, fieldPositions }}>
       {children}

@@ -10,7 +10,7 @@ import z from 'zod';
 import { FORM } from './form';
 
 export type FormPropsMap = {
-  [K in keyof typeof FORM]: React.ComponentProps<(typeof FORM)[K]>;
+  [K in keyof typeof FORM]: React.ComponentProps<(typeof FORM)[K]['component']>;
 };
 
 export type ControlledProps =

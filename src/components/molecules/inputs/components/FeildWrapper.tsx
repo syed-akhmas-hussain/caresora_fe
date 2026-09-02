@@ -23,11 +23,7 @@ export const FeildWrapper = forwardRef<View, FeildWrapperProps>(
     const onLayout = () => {
       const node = (ref as RefObject<View>)?.current;
       if (node && contentRef.current) {
-        node.measureLayout(
-          contentRef.current,
-          (x, y) => handleLayout(name)(y),
-          () => console.log('measureLayout failed for', name),
-        );
+        node.measureLayout(contentRef.current, (x, y) => handleLayout(name)(y));
       }
     };
 

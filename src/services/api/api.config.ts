@@ -1,11 +1,6 @@
 import { APP_CONFIG } from '@/configs';
 import { isIos } from '@/utils';
-
-export type ApiConfig = {
-  getLanguage: () => string;
-  getPlatform: () => 'ios' | 'android';
-  getAppVersion: () => string;
-};
+import { ApiConfig } from './types';
 
 const defaults: ApiConfig = {
   getLanguage: () => 'en',

@@ -1,30 +1,16 @@
-import { AxiosResponse, InternalAxiosRequestConfig, isAxiosError } from 'axios';
+import { isAxiosError } from 'axios';
 import { apiClient } from './axios';
 import { apiConfig } from './api.config';
 import { HEADER_KEYS } from '@/constants/headers';
 import { setHeaders } from './helpers';
 import { getAccessToken } from './tokenStorage';
 import { refreshAccessToken } from './refreshToken';
-
-type OnRequest = (
-  config: InternalAxiosRequestConfig,
-) => InternalAxiosRequestConfig;
-type OnResponse = (res: AxiosResponse) => AxiosResponse;
-type OnError = (error: unknown) => unknown;
-type InterceptorOptions = {
-  onRequest?: OnRequest;
-  onRequestError?: OnError;
-  onResponse?: OnResponse;
-  onResponseError?: OnError;
-};
-type RequestInterceptor = Pick<
+import {
   InterceptorOptions,
-  'onRequest' | 'onRequestError'
->;
-type ResponseInterceptor = Pick<
-  InterceptorOptions,
-  'onResponse' | 'onResponseError'
->;
+  OnError,
+  RequestInterceptor,
+  ResponseInterceptor,
+} from './types';
 
 const handleUnauthorized = async (
   error: unknown,

@@ -3,7 +3,7 @@ import { View } from 'react-native';
 
 export const BottomSheetContent = () => {
   return (
-    <View>
+    <View style={styles.container}>
       <AppText.Title>Choose an option</AppText.Title>
 
       <AppButton title="Edit Profile" onPress={() => {}} />
@@ -11,4 +11,9 @@ export const BottomSheetContent = () => {
       <AppButton title="Logout" onPress={() => {}} />
     </View>
   );
+};
+const styles = {
+  container: {
+    padding: 20,
+  },
 };

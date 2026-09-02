@@ -1,11 +1,7 @@
 import { ENDPOINT_NAMES, ENDPOINTS } from '@/constants';
 import { clearTokens, getRefreshToken, setTokens } from './tokenStorage';
 import { apiClient } from './axios';
-
-type WaitingRequest = {
-  resolve: (accessToken: string) => void;
-  reject: (error: unknown) => void;
-};
+import { WaitingRequest } from './types';
 
 let isRefreshing = false;
 const waitingQueue: Array<WaitingRequest> = [];

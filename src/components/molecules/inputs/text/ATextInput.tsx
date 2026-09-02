@@ -15,6 +15,8 @@ export const ATextInput = forwardRef<TextInput, ATextInputProps>(
       containerStyle,
       rightIcon,
       onRightIconPress,
+      leftIcon,
+      onLeftIconPress,
       fieldContainerRef,
       onChange,
       ...rest
@@ -37,6 +39,8 @@ export const ATextInput = forwardRef<TextInput, ATextInputProps>(
             style={[
               styles.input,
               rest.multiline ? styles.multilineInput : styles.singleLineInput,
+              leftIcon && styles.inputWithLeftIcon,
+              rightIcon && styles.inputWithRightIcon,
             ]}
             onChangeText={onChange}
           />
@@ -44,8 +48,23 @@ export const ATextInput = forwardRef<TextInput, ATextInputProps>(
             <AppIconButton
               iconName={rightIcon}
               onPress={onRightIconPress}
-              containerStyle={styles.rightIconContainer}
-              style={styles.rightIcon}
+              containerStyle={[
+                styles.commonIconContainer,
+                styles.rightIconContainer,
+              ]}
+              style={styles.commonIcon}
+              borderless
+            />
+          )}
+          {leftIcon && (
+            <AppIconButton
+              iconName={leftIcon}
+              onPress={onLeftIconPress}
+              containerStyle={[
+                styles.commonIconContainer,
+                styles.leftIconContainer,
+              ]}
+              style={styles.commonIcon}
               borderless
             />
           )}
@@ -78,21 +97,32 @@ const styles = StyleSheet.create({
     minHeight: verticalScale(Sizes._6xl),
     textAlignVertical: 'top',
   },
-  rightIconContainer: {
+  commonIconContainer: {
     position: 'absolute',
-    right: 0,
     top: 0,
 
     width: verticalScale(Sizes._6xl),
     height: verticalScale(Sizes._6xl),
     overflow: 'hidden',
   },
-
-  rightIcon: {
+  rightIconContainer: {
+    right: 0,
+  },
+  leftIconContainer: {
+    left: 0,
+  },
+  commonIcon: {
     width: '100%',
     height: '100%',
 
     justifyContent: 'center',
     alignItems: 'center',
+  },
+  inputWithLeftIcon: {
+    paddingLeft: verticalScale(Sizes._6xl),
+  },
+
+  inputWithRightIcon: {
+    paddingRight: verticalScale(Sizes._6xl),
   },
 });

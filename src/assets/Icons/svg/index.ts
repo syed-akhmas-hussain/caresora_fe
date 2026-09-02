@@ -13,6 +13,7 @@ import EyeOffSvg from './eye-off.svg';
 import EyeSvg from './eye.svg';
 import InfoSvg from './info.svg';
 import MessagesSquareSvg from './messages-square.svg';
+import SearchSvg from './search.svg';
 import WarningSvg from './warning.svg';
 import XSvg from './x.svg';
 
@@ -24,6 +25,7 @@ const EyeOff = createIcon(EyeOffSvg);
 const Eye = createIcon(EyeSvg);
 const Info = createIcon(InfoSvg);
 const MessagesSquare = createIcon(MessagesSquareSvg);
+const Search = createIcon(SearchSvg);
 const Warning = createIcon(WarningSvg);
 const X = createIcon(XSvg);
 
@@ -36,6 +38,7 @@ export const Icons = {
   Eye,
   Info,
   MessagesSquare,
+  Search,
   Warning,
   X,
 } as const;
@@ -49,5 +52,6 @@ export type IconName =
   | 'Eye'
   | 'Info'
   | 'MessagesSquare'
+  | 'Search'
   | 'Warning'
   | 'X';

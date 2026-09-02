@@ -4,6 +4,7 @@ export * from './AImageInput';
 export * from './ALocationInput';
 export * from './AOtpInput';
 export * from './ARangeInput';
+export * from './ASearchBar';
 export * from './ASliderInput';
 export * from './AppAvatarUploader';
 export * from './types';

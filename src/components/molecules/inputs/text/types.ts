@@ -15,13 +15,14 @@ import { Ref } from 'react';
 export type FieldContainerRef = { fieldContainerRef?: Ref<View> };
 export type ATextInputProps = {
   containerStyle?: StyleProp<ViewStyle>;
-  rightIcon?: IconName;
   onChange?: (text: string) => void;
+  rightIcon?: IconName;
   onRightIconPress?: (event: GestureResponderEvent) => void;
+  leftIcon?: IconName;
+  onLeftIconPress?: (event: GestureResponderEvent) => void;
 } & InputLabelAndErrors &
   Omit<TextInputProps, 'onChange'> &
   FieldContainerRef &
-  TextInputProps &
   Pick<AppIconButtonProps, 'iconColor' | 'iconShape' | 'iconSize'>;
 export type InputLabelAndErrors = Partial<
   Record<'label' | 'error' | 'helperText', string>

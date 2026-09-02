@@ -57,18 +57,27 @@ export const testFormSchema = z.object({
     message: 'End time is required',
   }),
   media: z
-    .object({
-      uri: z.string(),
-      name: z.string().optional(),
-      mimeType: z.string().optional(),
-      size: z.number().optional(),
-      width: z.number().optional(),
-      height: z.number().optional(),
-    })
+    .array(
+      z.object({
+        uri: z.string(),
+        name: z.string().optional(),
+        mimeType: z.string().optional(),
+        size: z.number().optional(),
+        width: z.number().optional(),
+        height: z.number().optional(),
+      }),
+    )
     .optional()
     .refine(Boolean, {
       message: 'Media expected',
     }),
+  switch: z.boolean().optional(),
+  checkbox: z.boolean().optional().refine(Boolean, {
+    message: 'Terms and conditions must be checked',
+  }),
+  search: z.string().optional().refine(Boolean, {
+    message: 'Search is required',
+  }),
 });
 
 export type TestFormValues = z.infer<typeof testFormSchema>;
@@ -93,8 +102,23 @@ export const LoginForm = () => {
     startTime: undefined,
     endTime: undefined,
     media: undefined,
+    switch: false,
+    checkbox: false,
+    search: undefined,
   };
   const testFields = [
+    {
+      name: 'search',
+      fieldType: 'SEARCH',
+    },
+    {
+      name: 'checkbox',
+      fieldType: 'CHECKBOX',
+    },
+    {
+      name: 'switch',
+      fieldType: 'SWITCH',
+    },
     {
       name: 'otp',
       fieldType: 'OTP',
@@ -164,8 +188,7 @@ export const LoginForm = () => {
         defaultValues={defaultValues}
         fields={testFields}
         onSubmit={data => {
-          console.log(data.email);
-          console.log(data.password);
+          console.log(data);
         }}
       />
     </HandleLayoutProvider>

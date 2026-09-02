@@ -23,6 +23,7 @@ export const DynamicForm = <
   const methods = useForm<TFieldValues, any, TOutput>({
     resolver: zodResolver(schema),
     defaultValues,
+    mode: 'onChange',
   });
   return (
     <FormProvider {...methods}>

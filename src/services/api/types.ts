@@ -5,7 +5,11 @@ import {
   HTTP_METHODS,
 } from '@/constants/api';
 import { MutationOptions, UseQueryOptions } from '@tanstack/react-query';
-import { AxiosRequestConfig } from 'axios';
+import {
+  AxiosRequestConfig,
+  AxiosResponse,
+  InternalAxiosRequestConfig,
+} from 'axios';
 
 export type HttpMethod = (typeof HTTP_METHODS)[keyof typeof HTTP_METHODS];
 
@@ -15,6 +19,12 @@ export type EachEndpoint = {
 };
 
 export type ApiName = keyof typeof ENDPOINTS;
+
+export type ApiConfig = {
+  getLanguage: () => string;
+  getPlatform: () => 'ios' | 'android';
+  getAppVersion: () => string;
+};
 
 type ApiNamesByMethod<TMethod extends EachEndpoint['method']> = {
   [K in keyof typeof ENDPOINTS]: (typeof ENDPOINTS)[K]['method'] extends TMethod
@@ -58,3 +68,30 @@ export type MutationApi<T extends MutationApiName> = Omit<
 > &
   ApiRequestConfig &
   ApiNameProps<T>;
+
+//interceptor types
+export type OnRequest = (
+  config: InternalAxiosRequestConfig,
+) => InternalAxiosRequestConfig;
+export type OnResponse = (res: AxiosResponse) => AxiosResponse;
+export type OnError = (error: unknown) => unknown;
+export type InterceptorOptions = {
+  onRequest?: OnRequest;
+  onRequestError?: OnError;
+  onResponse?: OnResponse;
+  onResponseError?: OnError;
+};
+export type RequestInterceptor = Pick<
+  InterceptorOptions,
+  'onRequest' | 'onRequestError'
+>;
+export type ResponseInterceptor = Pick<
+  InterceptorOptions,
+  'onResponse' | 'onResponseError'
+>;
+
+//refreshToken.ts
+export type WaitingRequest = {
+  resolve: (accessToken: string) => void;
+  reject: (error: unknown) => void;
+};

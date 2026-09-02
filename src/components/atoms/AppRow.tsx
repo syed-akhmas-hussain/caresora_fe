@@ -1,13 +1,9 @@
 import { scale, Sizes } from '@/theme';
-import { ReactElement } from 'react';
-import { StyleProp, StyleSheet, View, ViewStyle } from 'react-native';
-
-type AppRowChildProps = {
-  style?: StyleProp<ViewStyle>;
-};
+import { ReactNode } from 'react';
+import { StyleSheet, View } from 'react-native';
 
 type AppRowProps = {
-  children: ReactElement<AppRowChildProps> | ReactElement<AppRowChildProps>[];
+  children: ReactNode;
   gap?: number;
 };
 export const AppRow = ({ children, gap = 12 }: AppRowProps) => {
@@ -17,8 +13,5 @@ const styles = StyleSheet.create({
   row: {
     flexDirection: 'row',
     gap: scale(Sizes.sm),
-  },
-  field: {
-    flex: 1,
   },
 });

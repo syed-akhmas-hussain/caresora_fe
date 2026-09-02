@@ -4,34 +4,40 @@ import BottomSheet, {
 } from '@gorhom/bottom-sheet';
 import { forwardRef } from 'react';
 import { StyleProp, ViewStyle } from 'react-native';
+import { AppScreen } from './AppScreen';
 
-export interface AppBottomSheetProps extends BottomSheetProps {
-  contentContainerStyle?: StyleProp<ViewStyle>;
-}
+export type AppBottomSheetProps = BottomSheetProps & {
+  bottomSheetContainerStyle?: StyleProp<ViewStyle>;
+} & {
+  screenProps?: AppScreen;
+};
 export const AppBottomSheet = forwardRef<BottomSheet, AppBottomSheetProps>(
   (
     {
       children,
-      contentContainerStyle,
+      bottomSheetContainerStyle,
       snapPoints = ['26%', '52%', '78%'],
       index = -1,
       enablePanDownToClose = true,
+      screenProps,
       ...bottomSheetProps
     },
     ref,
   ) => {
     return (
-      <BottomSheet
-        ref={ref}
-        snapPoints={snapPoints}
-        index={index}
-        enablePanDownToClose={enablePanDownToClose}
-        {...bottomSheetProps}
-      >
-        <BottomSheetView style={contentContainerStyle}>
-          {children}
-        </BottomSheetView>
-      </BottomSheet>
+      <AppScreen {...screenProps}>
+        <BottomSheet
+          ref={ref}
+          snapPoints={snapPoints}
+          index={index}
+          enablePanDownToClose={enablePanDownToClose}
+          {...bottomSheetProps}
+        >
+          <BottomSheetView style={bottomSheetContainerStyle}>
+            {children}
+          </BottomSheetView>
+        </BottomSheet>
+      </AppScreen>
     );
   },
 );

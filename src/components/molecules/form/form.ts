@@ -1,6 +1,8 @@
+import { ACheckboxInput, ASwitchInput } from '../inputs/choice';
 import { ADateInput, ADateTimeInput, ATimeInput } from '../inputs/date_time';
 import { AFileInput, AOtpInput } from '../inputs/special';
 import { AppAvatarUploader } from '../inputs/special/AppAvatarUploader';
+import { ASearchBar } from '../inputs/special/ASearchBar';
 import {
   AEmailInput,
   AMultilineInput,
@@ -11,16 +13,64 @@ import {
 } from '../inputs/text';
 
 export const FORM = {
-  AVATAR: AppAvatarUploader,
-  DATE: ADateInput,
-  DATE_TIME: ADateTimeInput,
-  EMAIL: AEmailInput,
-  FILE: AFileInput,
-  MULTILINE: AMultilineInput,
-  NUMBER: ANumberInput,
-  OTP: AOtpInput,
-  PASSWORD: APasswordInput,
-  PHONE: APhoneInput,
-  TEXT: ATextInput,
-  TIME: ATimeInput,
+  AVATAR: {
+    component: AppAvatarUploader,
+    rules: {},
+  },
+  DATE: {
+    component: ADateInput,
+    rules: {},
+  },
+  DATE_TIME: {
+    component: ADateTimeInput,
+    rules: {},
+  },
+  EMAIL: {
+    component: AEmailInput,
+    rules: {},
+  },
+  FILE: {
+    component: AFileInput,
+    rules: {},
+  },
+  MULTILINE: {
+    component: AMultilineInput,
+    rules: {},
+  },
+  NUMBER: {
+    component: ANumberInput,
+    rules: {},
+  },
+  OTP: {
+    component: AOtpInput,
+    rules: {},
+  },
+  PASSWORD: {
+    component: APasswordInput,
+    rules: {},
+  },
+  PHONE: {
+    component: APhoneInput,
+    rules: {},
+  },
+  TEXT: {
+    component: ATextInput,
+    rules: {},
+  },
+  TIME: {
+    component: ATimeInput,
+    rules: {},
+  },
+  SWITCH: {
+    component: ASwitchInput,
+    rules: {},
+  },
+  CHECKBOX: {
+    component: ACheckboxInput,
+    rules: {},
+  },
+  SEARCH: {
+    component: ASearchBar,
+    rules: {},
+  },
 } as const;

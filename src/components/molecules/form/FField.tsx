@@ -12,7 +12,8 @@ export const FField = <TFielsValues extends FieldValues>({
   contentContainerStyle,
   ...rest
 }: DynamicFieldProps<TFielsValues>) => {
-  const Component = FORM[fieldType] as AnyComponent;
+  const Component = FORM[fieldType].component as AnyComponent;
+  const rules = FORM[fieldType].rules;
   const { control } = useFormContext<TFielsValues>();
   const fieldRef = useRef<View>(null);
   return (
@@ -21,6 +22,7 @@ export const FField = <TFielsValues extends FieldValues>({
         <Controller
           name={name}
           control={control}
+          rules={rules}
           render={({ field: { ref, value, onChange, onBlur }, fieldState }) => (
             <Component
               {...rest}

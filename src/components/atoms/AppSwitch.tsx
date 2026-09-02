@@ -1,20 +1,36 @@
-import React, { forwardRef, useState } from 'react';
-import { ColorValue, Switch, SwitchProps } from 'react-native';
+import React, { forwardRef } from 'react';
+import {
+  ColorValue,
+  StyleSheet,
+  Switch,
+  SwitchProps,
+  View,
+} from 'react-native';
 
 import { Colors } from '@/theme';
+import { AppText } from './AppText';
 
 export interface AppSwitchProps extends SwitchProps {
   thumbColor?: ColorValue;
-
+  sideText?: string;
   trackColor?: {
     true?: ColorValue;
     false?: ColorValue;
   };
 }
 export const AppSwitch = forwardRef<Switch, AppSwitchProps>(
-  ({ thumbColor, trackColor, disabled, ...props }, ref) => {
-    const [isEnabled, setIsEnabled] = useState(false);
-    const toggleSwitch = () => setIsEnabled(prev => !prev);
+  (
+    {
+      thumbColor,
+      trackColor,
+      disabled,
+      value,
+      onValueChange,
+      sideText = 'Switch',
+      ...props
+    },
+    ref,
+  ) => {
     const resolvedTrackColor = {
       false: disabled ? Colors.gray.c200 : Colors.gray.c300,
 
@@ -26,17 +42,27 @@ export const AppSwitch = forwardRef<Switch, AppSwitchProps>(
     const resolvedThumbColor =
       thumbColor ?? (disabled ? Colors.gray.c100 : Colors.common.white);
     return (
-      <Switch
-        ref={ref}
-        value={isEnabled}
-        onValueChange={toggleSwitch}
-        {...props}
-        disabled={disabled}
-        thumbColor={resolvedThumbColor}
-        trackColor={resolvedTrackColor}
-        style={{ transform: [{ scaleX: 1.2 }, { scaleY: 1.2 }] }}
-      />
+      <View style={styles.container}>
+        <AppText.Body>{sideText}</AppText.Body>
+        <Switch
+          ref={ref}
+          value={value}
+          onValueChange={onValueChange}
+          {...props}
+          disabled={disabled}
+          thumbColor={resolvedThumbColor}
+          trackColor={resolvedTrackColor}
+        />
+      </View>
     );
   },
 );
 AppSwitch.displayName = 'AppSwitch';
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
+});

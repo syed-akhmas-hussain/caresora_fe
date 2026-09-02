@@ -28,7 +28,7 @@ export const AppAvatar = forwardRef<Image, AppAvatarProps>(
       typeof size === 'number'
         ? moderateScale(size)
         : moderateScale(Sizes[size]);
-    console.log('app avatar source', { source: props?.source });
+
     return (
       <View style={styles.avatarContainer}>
         <AppImage

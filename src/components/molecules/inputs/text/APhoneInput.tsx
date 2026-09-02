@@ -43,14 +43,12 @@ export const APhoneInput = ({
         defaultValues={currentValue}
         value={value?.phoneNumber}
         onChangeText={text => {
-          console.log('Phone number:', text);
           onChange?.({
             ...(value ?? currentValue),
             phoneNumber: text,
           });
         }}
         onChangeCountry={country => {
-          console.log('Country:', country);
           onChange?.({
             ...(value ?? currentValue),
             callingCode: country?.callingCode[0],

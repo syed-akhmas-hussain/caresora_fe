@@ -37,7 +37,7 @@ export type ScrollableContentProps = {
   children: ReactNode;
   contentContainerStyle?: StyleProp<ViewStyle>;
 };
-type AppScreen = AppScreenVariants & {
+export type AppScreen = AppScreenVariants & {
   containerStyle?: StyleProp<ViewStyle>;
 } & ScrollableContentProps;
 export const ScrolllableContent = ({
@@ -66,7 +66,7 @@ export const AppScreen = ({
   children,
   containerStyle,
   contentContainerStyle,
-  scrollable,
+  scrollable = true,
   isChat,
   footer,
 }: AppScreen) => {

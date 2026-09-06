@@ -1,4 +1,4 @@
-import { ACheckboxInput, ASwitchInput } from '../inputs/choice';
+import { ACheckboxInput, ARadioInput, ASwitchInput } from '../inputs/choice';
 import { ADateInput, ADateTimeInput, ATimeInput } from '../inputs/date_time';
 import { AFileInput, AOtpInput } from '../inputs/special';
 import { AppAvatarUploader } from '../inputs/special/AppAvatarUploader';
@@ -71,6 +71,10 @@ export const FORM = {
   },
   SEARCH: {
     component: ASearchBar,
+    rules: {},
+  },
+  RADIO: {
+    component: ARadioInput,
     rules: {},
   },
 } as const;

@@ -4,7 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { FField } from './FField';
 import { AppButton, AppRow } from '@/components/atoms';
 import { StyleSheet } from 'react-native';
-import { onErrorGeneral } from '@/utils';
+import { onErrorGeneral } from '@/utils/utils';
 import { useHandleLayout } from '@/hooks/useHandleLayout';
 import { useScroll } from '@/hooks/useScroll';
 

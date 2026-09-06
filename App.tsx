@@ -13,7 +13,7 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import Toast from 'react-native-toast-message';
 
 import { AppProviders } from './AppProviders';
-import { RootStackNavigator } from '@/navigation/RootStackNavigator';
+import { LoginForm } from '@/components/molecules/form';
 function App() {
   const isDarkMode = useColorScheme() === 'dark';
   // const { BottomSheet, openBottomSheet } = useAppBottomSheet({
@@ -26,9 +26,9 @@ function App() {
         <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
         <AppScreen scrollable>
           {/* <AppText.Body>Hello 1</AppText.Body> */}
-          {/* <LoginForm /> */}
+          <LoginForm />
           {/* <ACheckboxInput /> */}
-          <RootStackNavigator />
+          {/* <RootStackNavigator /> */}
           <Toast config={toastConfig} />
         </AppScreen>
         {/* <AppButton title="Open Bottom Sheet" onPress={openBottomSheet} />

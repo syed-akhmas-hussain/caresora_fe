@@ -3,6 +3,7 @@ import { QueryClientProvider } from '@tanstack/react-query';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
 import { NavigationContainer } from '@react-navigation/native';
+import { navigationRef } from '@/services/navigation/navigator';
 type AppProvidersProps = {
   children: React.JSX.Element;
 };
@@ -14,7 +15,9 @@ export const AppProviders = ({ children }: AppProvidersProps) => {
     <SafeAreaProvider>
       <QueryClientProvider client={queryClient}>
         <KeyboardProvider>
-          <NavigationContainer>{children}</NavigationContainer>
+          <NavigationContainer ref={navigationRef}>
+            {children}
+          </NavigationContainer>
         </KeyboardProvider>
       </QueryClientProvider>
     </SafeAreaProvider>

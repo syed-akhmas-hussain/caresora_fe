@@ -4,7 +4,7 @@ import { Colors, moderateScale, scale, Sizes, verticalScale } from '@/theme';
 import { useState } from 'react';
 import { AppPressable, AppText } from '@/components/atoms';
 import DatePicker from 'react-native-date-picker';
-import { formatDateTime } from '@/utils';
+import { formatDateTime } from '@/utils/utils';
 import { ABaseDateTimeProps } from './types';
 export const ABaseDateTime = ({
   value,

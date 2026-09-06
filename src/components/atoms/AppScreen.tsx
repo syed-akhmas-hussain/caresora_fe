@@ -1,7 +1,7 @@
 import { KEYBOARD_CONFIG } from '@/configs';
 import { ScrollProvider, useScroll } from '@/hooks/useScroll';
 import { Colors, moderateScale, Sizes, verticalScale } from '@/theme';
-import { isIos } from '@/utils';
+import { isIos } from '@/utils/utils';
 import { ReactNode } from 'react';
 import { StyleProp, StyleSheet, View, ViewStyle } from 'react-native';
 import {

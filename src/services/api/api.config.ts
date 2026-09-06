@@ -1,5 +1,5 @@
 import { APP_CONFIG } from '@/configs';
-import { isIos } from '@/utils';
+import { isIos } from '@/utils/utils';
 import { ApiConfig } from './types';
 
 const defaults: ApiConfig = {

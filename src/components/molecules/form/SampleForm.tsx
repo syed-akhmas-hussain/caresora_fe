@@ -3,16 +3,34 @@ import { isValidNumber } from 'react-native-phone-entry';
 import { Fields } from './types';
 import { DynamicForm } from './DynamicForm';
 import { HandleLayoutProvider } from '@/hooks/useHandleLayout';
+import { InputOptions } from '../inputs/choice/types';
 export const testFormSchema = z.object({
   profile: z
-    .object({
-      uri: z.string(),
-      name: z.string().optional(),
-      mimeType: z.string().optional(),
-      size: z.number().optional(),
-      width: z.number().optional(),
-      height: z.number().optional(),
-    })
+    .array(
+      z.object({
+        uri: z.string(),
+        name: z.string().optional(),
+        mimeType: z.string().optional(),
+        size: z.number().optional(),
+        width: z.number().optional(),
+        height: z.number().optional(),
+      }),
+    )
+    .optional()
+    .refine(Boolean, {
+      message: 'Media expected',
+    }),
+  media: z
+    .array(
+      z.object({
+        uri: z.string(),
+        name: z.string().optional(),
+        mimeType: z.string().optional(),
+        size: z.number().optional(),
+        width: z.number().optional(),
+        height: z.number().optional(),
+      }),
+    )
     .optional()
     .refine(Boolean, {
       message: 'Media expected',
@@ -56,27 +74,15 @@ export const testFormSchema = z.object({
   endTime: z.date().optional().refine(Boolean, {
     message: 'End time is required',
   }),
-  media: z
-    .array(
-      z.object({
-        uri: z.string(),
-        name: z.string().optional(),
-        mimeType: z.string().optional(),
-        size: z.number().optional(),
-        width: z.number().optional(),
-        height: z.number().optional(),
-      }),
-    )
-    .optional()
-    .refine(Boolean, {
-      message: 'Media expected',
-    }),
   switch: z.boolean().optional(),
-  checkbox: z.boolean().optional().refine(Boolean, {
-    message: 'Terms and conditions must be checked',
+  checkbox: z.array(z.string()).min(1, {
+    message: 'Please select at least one option',
   }),
   search: z.string().optional().refine(Boolean, {
     message: 'Search is required',
+  }),
+  radio: z.array(z.string()).min(1, {
+    message: 'Please select an option',
   }),
 });
 
@@ -103,10 +109,42 @@ export const LoginForm = () => {
     endTime: undefined,
     media: undefined,
     switch: false,
-    checkbox: false,
+    checkbox: [],
     search: undefined,
+    radio: [],
   };
+  const options: InputOptions[] = [
+    {
+      label: 'React',
+      value: 'react',
+    },
+    {
+      label: 'React Native',
+      value: 'react-native',
+    },
+    {
+      label: 'TypeScript',
+      value: 'typescript',
+    },
+    {
+      label: 'Node.js',
+      value: 'nodejs',
+    },
+    {
+      label: 'Flutter',
+      value: 'flutter',
+      disabled: true,
+    },
+  ];
   const testFields = [
+    {
+      name: 'media',
+      fieldType: 'FILE',
+    },
+    {
+      name: 'profile',
+      fieldType: 'AVATAR',
+    },
     {
       name: 'search',
       fieldType: 'SEARCH',
@@ -114,6 +152,7 @@ export const LoginForm = () => {
     {
       name: 'checkbox',
       fieldType: 'CHECKBOX',
+      options,
     },
     {
       name: 'switch',
@@ -153,14 +192,6 @@ export const LoginForm = () => {
       ],
     },
     {
-      name: 'media',
-      fieldType: 'FILE',
-    },
-    {
-      name: 'profile',
-      fieldType: 'AVATAR',
-    },
-    {
       name: 'name',
       fieldType: 'TEXT',
     },
@@ -179,6 +210,11 @@ export const LoginForm = () => {
     {
       name: 'age',
       fieldType: 'NUMBER',
+    },
+    {
+      name: 'radio',
+      fieldType: 'RADIO',
+      options,
     },
   ] satisfies Fields<TestFormValues>[];
   return (

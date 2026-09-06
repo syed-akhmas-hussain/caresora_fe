@@ -1,5 +1,5 @@
 import { Controller, FieldValues, useFormContext } from 'react-hook-form';
-import { formatFieldLabel } from '@/utils';
+import { formatFieldLabel } from '@/utils/utils';
 import { AnyComponent, DynamicFieldProps } from './types';
 import { FORM } from './form';
 import { View } from 'react-native';

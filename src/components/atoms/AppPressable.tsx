@@ -1,5 +1,5 @@
 import { Colors } from '@/theme';
-import { isIos } from '@/utils';
+import { isIos } from '@/utils/utils';
 import React, { forwardRef } from 'react';
 import {
   Pressable,

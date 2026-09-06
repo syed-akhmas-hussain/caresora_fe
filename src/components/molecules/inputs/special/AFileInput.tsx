@@ -1,6 +1,5 @@
 import { Upload } from 'lucide-react-native';
 import { moderateScale, Sizes } from '@/theme';
-import { filterFilesAndErrors, onUploadPress, validateFile } from '@/utils';
 import { AFileInputProps } from './types';
 import { AppImage, AppPressable, AppRow } from '@/components/atoms';
 import { FeildWrapper } from '../components';
@@ -9,6 +8,7 @@ import { StyleSheet } from 'react-native';
 import { useField } from '@/hooks';
 import { useFormContext } from 'react-hook-form';
 import { useMemo } from 'react';
+import { onPressInput, onRemoveFile } from '@/utils/utils.file';
 
 export const AFileInput = ({
   value,
@@ -49,43 +49,21 @@ export const AFileInput = ({
 
   const canAddMore = files.length > 0 && files.length < maxFiles;
 
-  const setValueAndError = (files: (Media | undefined)[], errors: string) => {
-    setValue(name, files.length ? files : undefined, {
-      shouldValidate: !files.length,
-      shouldDirty: true,
-      shouldTouch: true,
+  const onImagePress = async () =>
+    await onPressInput(currentConfig, name, {
+      setValue,
+      setError,
+      clearErrors,
     });
 
-    if (errors.length) {
-      setError(name, {
-        type: 'manual',
-        message: errors,
-      });
-    } else {
-      clearErrors(name);
-    }
-  };
-
-  const onPressInput = async () => {
-    const res = await onUploadPress(currentConfig);
-    if (!res) return;
-    const { files: filteredFiles, errors } = filterFilesAndErrors(res);
-
-    setValueAndError(filteredFiles, errors);
-  };
-
-  const onRemoveFile = (file: Media) => {
-    const mutateFiles = files.filter(
-      currentFile => currentFile.uri !== file.uri,
+  const onRemoveImage = (file: Media) =>
+    onRemoveFile(
+      file,
+      currentConfig,
+      files,
+      { setValue, setError, clearErrors },
+      name,
     );
-    const validatedFiles = mutateFiles.map(item =>
-      validateFile(item, currentConfig),
-    );
-    const { files: updatedFiles, errors } =
-      filterFilesAndErrors(validatedFiles);
-
-    setValueAndError(updatedFiles, errors);
-  };
 
   return (
     <FeildWrapper
@@ -102,14 +80,14 @@ export const AFileInput = ({
               <AppImage
                 source={item}
                 topRightIconName="X"
-                toprightOnPress={() => onRemoveFile(item)}
+                toprightOnPress={() => onRemoveImage(item)}
                 fallbackComponent={<Upload size={moderateScale(Sizes._5xl)} />}
               />
             </AppPressable>
           ))}
         </AppRow>
       ) : (
-        <AppPressable onPress={onPressInput}>
+        <AppPressable onPress={onImagePress}>
           <AppImage
             fallbackComponent={<Upload size={moderateScale(Sizes._5xl)} />}
           />

@@ -4,7 +4,7 @@ import BottomSheet, {
 } from '@gorhom/bottom-sheet';
 import { forwardRef } from 'react';
 import { StyleProp, ViewStyle } from 'react-native';
-import { AppScreen } from './AppScreen';
+import { AppScreen } from '../layout/AppScreen';
 
 export type AppBottomSheetProps = BottomSheetProps & {
   bottomSheetContainerStyle?: StyleProp<ViewStyle>;

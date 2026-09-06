@@ -57,10 +57,6 @@ module.exports = [
     message: 'Import AppRow from "@/components/atoms" instead.',
   },
   {
-    group: ['@/components/atoms/AppScreen'],
-    message: 'Import AppScreen from "@/components/atoms" instead.',
-  },
-  {
     group: ['@/components/atoms/AppSearchBar'],
     message: 'Import AppSearchBar from "@/components/atoms" instead.',
   },

@@ -5,7 +5,7 @@ export const barrelConfig = {
    */
   include: [
     'components',
-    'screens',
+    // 'screens',
     'hooks',
     'theme',
     'configs',

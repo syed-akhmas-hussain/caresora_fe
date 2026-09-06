@@ -22,6 +22,23 @@ export const sendRequest = async <T extends ApiName>(
       response = await apiClient.get<ApiResponseMap[T]>(url, config);
       return response.data;
     }
+    case HTTP_METHODS.POST: {
+      response = await apiClient.post<ApiResponseMap[T]>(
+        url,
+        config.data,
+        config,
+      );
+      return response.data;
+    }
+    //add these when u have patch, put and delete endpoints
+    // case HTTP_METHODS.PUT: {
+    //   response = await apiClient.put<ApiResponseMap[T]>(url, config.data, config);
+    //   return response.data;
+    // }
+    // case HTTP_METHODS.DELETE: {
+    //   response = await apiClient.delete<ApiResponseMap[T]>(url, config);
+    //   return response.data;
+    // }
     default:
       throw new Error(`Unsupported method: ${method}`);
   }

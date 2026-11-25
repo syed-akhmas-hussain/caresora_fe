@@ -1,7 +1,8 @@
 import { IconName } from '@/assets/Icons/svg';
 import {
-  GestureResponderEvent,
   ImageStyle,
+  PressableAndroidRippleConfig,
+  PressableProps,
   StyleProp,
   TextInputProps,
   TextStyle,
@@ -13,17 +14,48 @@ import { PhoneNumber } from './APhoneInput';
 import { PhoneInputProps } from 'react-native-phone-entry';
 import { Ref } from 'react';
 export type FieldContainerRef = { fieldContainerRef?: Ref<View> };
-export type ATextInputProps = {
-  containerStyle?: StyleProp<ViewStyle>;
+
+export type PressHandler = PressableProps['onPress'];
+export type AppTextFieldProps = {
   onChange?: (text: string) => void;
-  rightIcon?: IconName;
-  onRightIconPress?: (event: GestureResponderEvent) => void;
-  leftIcon?: IconName;
-  onLeftIconPress?: (event: GestureResponderEvent) => void;
-} & InputLabelAndErrors &
-  Omit<TextInputProps, 'onChange'> &
-  FieldContainerRef &
-  Pick<AppIconButtonProps, 'iconColor' | 'iconShape' | 'iconSize'>;
+  inputStyles?: StyleProp<TextStyle>;
+} & Omit<TextInputProps, 'onChange'> &
+  Pick<AppIconButtonProps, 'iconColor' | 'iconShape' | 'iconSize'> &
+  (
+    | {
+        rightIcon?: IconName | IconName[];
+        onRightIconPress?: PressHandler | PressHandler[];
+        rightButtonRipple?: PressableAndroidRippleConfig | null | undefined;
+
+        leftIcon?: never;
+        onLeftIconPress?: never;
+        leftButtonRipple?: never;
+      }
+    | {
+        rightIcon?: never;
+        onRightIconPress?: never;
+        rightButtonRipple?: never;
+
+        leftIcon?: IconName;
+        onLeftIconPress?: PressHandler;
+        leftButtonRipple?: PressableAndroidRippleConfig | null | undefined;
+      }
+    | {
+        rightIcon?: never;
+        onRightIconPress?: never;
+        rightButtonRipple?: never;
+
+        leftIcon?: never;
+        onLeftIconPress?: never;
+        leftButtonRipple?: never;
+      }
+  );
+
+export type ATextInputProps = AppTextFieldProps &
+  InputLabelAndErrors &
+  FieldContainerRef & {
+    containerStyle?: StyleProp<ViewStyle>;
+  };
 export type InputLabelAndErrors = Partial<
   Record<'label' | 'error' | 'helperText', string>
 > & {

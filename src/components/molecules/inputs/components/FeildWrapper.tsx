@@ -18,37 +18,13 @@ export const FeildWrapper = forwardRef<View, FeildWrapperProps>(
     ref,
   ) => {
     const { name } = useField();
-    console.log('REGISTERING FIELD:', name);
     const { handleLayout } = useHandleLayout();
     const { contentRef } = useScroll();
     const onLayout = () => {
       const node = (ref as RefObject<View>)?.current;
 
-      console.log('FIELD LAYOUT:', {
-        name,
-        node: !!node,
-        contentRef: !!contentRef.current,
-      });
-
       if (node && contentRef.current) {
-        node.measureLayout(
-          contentRef.current,
-          (x, y) => {
-            console.log('MEASURED:', {
-              name,
-              x,
-              y,
-            });
-
-            handleLayout(name)(y);
-          },
-          () => {
-            console.log('MEASURE ERROR:', {
-              name,
-              error,
-            });
-          },
-        );
+        node.measureLayout(contentRef.current, (x, y) => handleLayout(name)(y));
       }
     };
 

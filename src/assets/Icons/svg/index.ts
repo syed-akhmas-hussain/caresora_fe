@@ -8,6 +8,7 @@ import { createIcon } from './factory';
 import CameraSvg from './camera.svg';
 import CheckSvg from './check.svg';
 import CircleCheckSvg from './circle-check.svg';
+import EditSvg from './edit.svg';
 import ErrorSvg from './error.svg';
 import EyeOffSvg from './eye-off.svg';
 import EyeSvg from './eye.svg';
@@ -20,6 +21,7 @@ import XSvg from './x.svg';
 const Camera = createIcon(CameraSvg);
 const Check = createIcon(CheckSvg);
 const CircleCheck = createIcon(CircleCheckSvg);
+const Edit = createIcon(EditSvg);
 const Error = createIcon(ErrorSvg);
 const EyeOff = createIcon(EyeOffSvg);
 const Eye = createIcon(EyeSvg);
@@ -33,6 +35,7 @@ export const Icons = {
   Camera,
   Check,
   CircleCheck,
+  Edit,
   Error,
   EyeOff,
   Eye,
@@ -47,6 +50,7 @@ export type IconName =
   | 'Camera'
   | 'Check'
   | 'CircleCheck'
+  | 'Edit'
   | 'Error'
   | 'EyeOff'
   | 'Eye'

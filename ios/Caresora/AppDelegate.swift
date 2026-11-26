@@ -24,7 +24,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     window = UIWindow(frame: UIScreen.main.bounds)
 
     factory.startReactNative(
-      withModuleName: "RnBoilerPlate",
+      withModuleName: "Caresora",
       in: window,
       launchOptions: launchOptions
     )

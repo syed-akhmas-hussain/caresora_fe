@@ -25,6 +25,10 @@ module.exports = [
     message: 'Import AppChip from "@/components/atoms" instead.',
   },
   {
+    group: ['@/components/atoms/AppColumn'],
+    message: 'Import AppColumn from "@/components/atoms" instead.',
+  },
+  {
     group: ['@/components/atoms/AppDivider'],
     message: 'Import AppDivider from "@/components/atoms" instead.',
   },

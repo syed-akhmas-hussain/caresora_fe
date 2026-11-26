@@ -1,4 +1,4 @@
-package com.rnboilerplate
+package com.caresora.app
 
 import android.app.Application
 import com.facebook.react.PackageList

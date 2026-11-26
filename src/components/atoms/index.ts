@@ -3,6 +3,7 @@ export * from './AppBadge';
 export * from './AppBottomSheet';
 export * from './AppButton';
 export * from './AppChip';
+export * from './AppColumn';
 export * from './AppDivider';
 export * from './AppIcon';
 export * from './AppIconButton';

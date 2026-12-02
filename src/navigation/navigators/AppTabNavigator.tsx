@@ -21,7 +21,7 @@ const screenMap: Record<BottomTabNames, ComponentType> = {
 export const AppTabNavigator = () => {
   return (
     <AppBottomTab.Navigator
-      initialRouteName="LogBook"
+      initialRouteName="Finance"
       tabBar={props => <TabBar {...props} />}
     >
       {Object.entries(screenMap).map(([name, component]) => (

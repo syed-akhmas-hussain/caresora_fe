@@ -12,6 +12,7 @@ import EditSvg from './edit.svg';
 import ErrorSvg from './error.svg';
 import EyeOffSvg from './eye-off.svg';
 import EyeSvg from './eye.svg';
+import FilledCircleSvg from './filled-circle.svg';
 import FinanceSvg from './finance.svg';
 import InfoSvg from './info.svg';
 import InventorySvg from './inventory.svg';
@@ -32,6 +33,7 @@ const Edit = createIcon(EditSvg);
 const Error = createIcon(ErrorSvg);
 const EyeOff = createIcon(EyeOffSvg);
 const Eye = createIcon(EyeSvg);
+const FilledCircle = createIcon(FilledCircleSvg);
 const Finance = createIcon(FinanceSvg);
 const Info = createIcon(InfoSvg);
 const Inventory = createIcon(InventorySvg);
@@ -53,6 +55,7 @@ export const Icons = {
   Error,
   EyeOff,
   Eye,
+  FilledCircle,
   Finance,
   Info,
   Inventory,
@@ -75,6 +78,7 @@ export type IconName =
   | 'Error'
   | 'EyeOff'
   | 'Eye'
+  | 'FilledCircle'
   | 'Finance'
   | 'Info'
   | 'Inventory'

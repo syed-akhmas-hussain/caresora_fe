@@ -47,6 +47,8 @@ export const Inventory = (_: InventoryParams) => {
           tabs={TABS}
           value={tab}
           onChange={setTab}
+          btnTitle="Item"
+          onBtnPress={() => {}}
         />
       }
       renderScrollComponent={props => <KeyboardAwareScrollView {...props} />}

@@ -49,7 +49,13 @@ export const LogBook = () => {
         </View>
       }
       renderSectionHeader={() => (
-        <PillTabs tabs={TABS} value={tab} onChange={setTab} />
+        <PillTabs
+          tabs={TABS}
+          value={tab}
+          onChange={setTab}
+          btnTitle="Add Entry"
+          onBtnPress={() => {}}
+        />
       )}
       stickySectionHeadersEnabled
       renderItem={({ item }) => (

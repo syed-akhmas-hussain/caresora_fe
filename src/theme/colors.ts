@@ -4,7 +4,7 @@ export const Colors = {
   primaryLight: '#CCFBF1',
   primaryMuted: '#F0FDFA',
   secondary: '#0F172A',
-  background: '#F8FAFC',
+  background: '#E2E8F0',
   surface: '#FFFFFF',
   card: '#FFFFFF',
 

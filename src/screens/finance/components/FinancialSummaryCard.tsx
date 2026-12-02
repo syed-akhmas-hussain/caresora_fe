@@ -32,8 +32,10 @@ export const FinancialSummaryCard = ({
 const styles = StyleSheet.create({
   columnStyle: {
     borderRadius: moderateScale(Sizes.md),
+    borderWidth: 1,
+    borderColor: Colors.border.default,
     backgroundColor: Colors.surface,
-    padding: moderateScale(Sizes.xs),
+    padding: moderateScale(Sizes.sm),
   },
   labelText: {
     color: Colors.text.tertiary,

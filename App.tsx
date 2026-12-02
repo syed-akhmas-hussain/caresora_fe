@@ -12,45 +12,23 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import Toast from 'react-native-toast-message';
 
 import { AppProviders } from './AppProviders';
-import { AppScreen } from '@/components/layout';
-import { PatientCard } from '@/screens/components/PatientCard';
+import { RootStackNavigator } from '@/navigation';
+import reactotron from 'reactotron-react-native';
 function App() {
   const isDarkMode = useColorScheme() === 'dark';
-  // const { BottomSheet, openBottomSheet } = useAppBottomSheet({
-  //   children: <BottomSheetContent />,
-  // });
-
+  if (__DEV__) {
+    reactotron.configure({});
+  }
   return (
     <AppProviders>
       <GestureHandlerRootView style={styles.container}>
         <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-        <AppScreen>
-          {/* <AppText.Body>Hello 1</AppText.Body> */}
-          {/* <LoginForm /> */}
-          <PatientCard />
-          {/* <ACheckboxInput /> */}
-          {/* <RootStackNavigator /> */}
-          <Toast config={toastConfig} />
-        </AppScreen>
-        {/* <AppButton title="Open Bottom Sheet" onPress={openBottomSheet} />
-            {BottomSheet} */}
+        <RootStackNavigator />
+        <Toast config={toastConfig} />
       </GestureHandlerRootView>
     </AppProviders>
   );
 }
-
-// function AppContent() {
-//   const safeAreaInsets = useSafeAreaInsets();
-
-//   return (
-//     <View style={styles.container}>
-//       <NewAppScreen
-//         templateFileName="App.tsx"
-//         safeAreaInsets={safeAreaInsets}
-//       />
-//     </View>
-//   );
-// }
 
 const styles = StyleSheet.create({
   container: {

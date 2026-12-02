@@ -42,6 +42,7 @@ const styles = StyleSheet.create({
     gap: verticalScale(Sizes.lg),
     backgroundColor: Colors.background,
     paddingHorizontal: moderateScale(Sizes._2xs),
+    paddingTop: moderateScale(Sizes.sm),
     //if u add padding , then it will effect other screens
   },
 });

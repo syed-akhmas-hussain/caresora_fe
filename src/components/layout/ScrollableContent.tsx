@@ -35,6 +35,7 @@ export const ScrollableContent = ({
         style={[styles.flex1, contentContainerStyle]}
         bottomOffset={KEYBOARD_CONFIG.bottomOffset}
         extraKeyboardSpace={KEYBOARD_CONFIG.extraKeyboardSpace}
+        showsVerticalScrollIndicator={false}
       >
         <View
           ref={contentRef}
@@ -62,6 +63,7 @@ const styles = StyleSheet.create({
     gap: verticalScale(Sizes.lg),
     backgroundColor: Colors.background,
     paddingHorizontal: moderateScale(Sizes._2xs),
+    paddingVertical: verticalScale(Sizes.sm),
     //if u add padding , then it will effect other screens
   },
   overflow: {

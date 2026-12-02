@@ -1,10 +1,10 @@
-import { AppStackParamList } from '@/navigation/types';
+import { AppTabParamList } from '@/navigation/types';
 import { createNavigationContainerRef } from '@react-navigation/native';
 
-export const navigationRef = createNavigationContainerRef<AppStackParamList>();
+export const navigationRef = createNavigationContainerRef<AppTabParamList>();
 const navigate = (
-  name: keyof AppStackParamList,
-  params?: AppStackParamList[keyof AppStackParamList],
+  name: keyof AppTabParamList,
+  params?: AppTabParamList[keyof AppTabParamList],
 ) => {
   if (navigationRef.isReady()) navigationRef.navigate(name, params);
 };

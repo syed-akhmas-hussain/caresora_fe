@@ -12,9 +12,16 @@ import EditSvg from './edit.svg';
 import ErrorSvg from './error.svg';
 import EyeOffSvg from './eye-off.svg';
 import EyeSvg from './eye.svg';
+import FinanceSvg from './finance.svg';
 import InfoSvg from './info.svg';
+import InventorySvg from './inventory.svg';
+import LogSvg from './log.svg';
 import MessagesSquareSvg from './messages-square.svg';
+import MinusSvg from './minus.svg';
+import PlusSvg from './plus.svg';
 import SearchSvg from './search.svg';
+import SettingsSvg from './settings.svg';
+import StaffSvg from './staff.svg';
 import WarningSvg from './warning.svg';
 import XSvg from './x.svg';
 
@@ -25,9 +32,16 @@ const Edit = createIcon(EditSvg);
 const Error = createIcon(ErrorSvg);
 const EyeOff = createIcon(EyeOffSvg);
 const Eye = createIcon(EyeSvg);
+const Finance = createIcon(FinanceSvg);
 const Info = createIcon(InfoSvg);
+const Inventory = createIcon(InventorySvg);
+const Log = createIcon(LogSvg);
 const MessagesSquare = createIcon(MessagesSquareSvg);
+const Minus = createIcon(MinusSvg);
+const Plus = createIcon(PlusSvg);
 const Search = createIcon(SearchSvg);
+const Settings = createIcon(SettingsSvg);
+const Staff = createIcon(StaffSvg);
 const Warning = createIcon(WarningSvg);
 const X = createIcon(XSvg);
 
@@ -39,9 +53,16 @@ export const Icons = {
   Error,
   EyeOff,
   Eye,
+  Finance,
   Info,
+  Inventory,
+  Log,
   MessagesSquare,
+  Minus,
+  Plus,
   Search,
+  Settings,
+  Staff,
   Warning,
   X,
 } as const;
@@ -54,8 +75,15 @@ export type IconName =
   | 'Error'
   | 'EyeOff'
   | 'Eye'
+  | 'Finance'
   | 'Info'
+  | 'Inventory'
+  | 'Log'
   | 'MessagesSquare'
+  | 'Minus'
+  | 'Plus'
   | 'Search'
+  | 'Settings'
+  | 'Staff'
   | 'Warning'
   | 'X';

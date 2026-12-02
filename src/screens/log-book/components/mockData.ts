@@ -1,0 +1,295 @@
+import { LogCardProps } from './LogCard';
+import { MockData } from './types';
+
+export const mock_data: MockData = {
+  patient: {
+    name: 'Tariq Mahmood',
+    bloodGroup: 'O+',
+    age: 74,
+    disease: 'Post-stroke recovery & hypertension management',
+  },
+  allergies: ['Penicillin', 'Sulfa drugs'],
+  physician: [
+    { name: 'Dr. Ayesha Khan', contact: '+923005550192' },
+    { name: 'Dr. Ayesha Khan', contact: '+923005550192' },
+  ],
+  emergencyContacts: [
+    { name: 'Ali Khan', relation: 'Son', contact: '+923001234567' },
+    { name: 'Samina Mahmood', relation: 'Daughter', contact: '+923009876543' },
+  ],
+};
+
+export type PatientLog = {
+  id: number;
+} & LogCardProps;
+
+export const patientLogs: PatientLog[] = [
+  {
+    id: 1,
+    type: 'Vitals',
+    author: 'Nurse Nadia',
+    timestamp: 'Today, 08:15 AM',
+    vitals: [
+      { label: 'BP', value: '128/82' },
+      { label: 'Temp', value: '98.4°F' },
+      { label: 'SpO2', value: '97%' },
+      { label: 'Pulse', value: '74 bpm' },
+    ],
+    description:
+      'Morning vitals stable. Patient ate full breakfast and took morning antihypertensive.',
+  },
+  {
+    id: 2,
+    type: 'Medication',
+    author: 'Nurse Nadia',
+    timestamp: 'Today, 08:45 AM',
+    description:
+      'Administered Amlodipine 5mg and Aspirin 75mg after breakfast.',
+  },
+  {
+    id: 3,
+    type: 'Medication',
+    author: 'Nurse Sarah',
+    timestamp: 'Yesterday, 09:30 PM',
+    description:
+      'Administered prescribed nighttime medication. Patient tolerated medication well.',
+  },
+  {
+    id: 4,
+    type: 'Vitals',
+    author: 'Nurse Ayesha',
+    timestamp: 'Today, 12:30 PM',
+    vitals: [
+      { label: 'BP', value: '135/85' },
+      { label: 'Temp', value: '99.1°F' },
+      { label: 'SpO2', value: '96%' },
+      { label: 'Pulse', value: '82 bpm' },
+    ],
+    description:
+      'Slightly elevated temperature observed. Patient resting comfortably.',
+  },
+  {
+    id: 5,
+    type: 'Medication',
+    author: 'Nurse Nadia',
+    timestamp: 'Today, 01:00 PM',
+    description: 'Administered prescribed Vitamin D supplement after lunch.',
+  },
+  {
+    id: 6,
+    type: 'Vitals',
+    author: 'Nurse Sarah',
+    timestamp: 'Yesterday, 07:45 AM',
+    vitals: [
+      { label: 'BP', value: '122/78' },
+      { label: 'Temp', value: '98.2°F' },
+      { label: 'SpO2', value: '98%' },
+      { label: 'Pulse', value: '70 bpm' },
+    ],
+    description:
+      'Patient woke up feeling refreshed. All morning readings within normal range.',
+  },
+  {
+    id: 7,
+    type: 'Medication',
+    author: 'Nurse Ayesha',
+    timestamp: 'Today, 06:00 PM',
+    description:
+      'Administered Metformin 500mg with evening meal as prescribed.',
+  },
+  {
+    id: 8,
+    type: 'Vitals',
+    author: 'Nurse Nadia',
+    timestamp: 'Yesterday, 03:15 PM',
+    vitals: [
+      { label: 'BP', value: '130/84' },
+      { label: 'Temp', value: '98.6°F' },
+      { label: 'SpO2', value: '97%' },
+      { label: 'Pulse', value: '76 bpm' },
+    ],
+    description:
+      'Routine afternoon assessment completed. Patient comfortable and responsive.',
+  },
+  {
+    id: 9,
+    type: 'Medication',
+    author: 'Nurse Sarah',
+    timestamp: 'Today, 09:00 AM',
+    description:
+      'Administered prescribed calcium supplement following breakfast.',
+  },
+  {
+    id: 10,
+    type: 'Vitals',
+    author: 'Nurse Ayesha',
+    timestamp: 'Yesterday, 08:30 PM',
+    vitals: [
+      { label: 'BP', value: '140/90' },
+      { label: 'Temp', value: '98.9°F' },
+      { label: 'SpO2', value: '96%' },
+      { label: 'Pulse', value: '88 bpm' },
+    ],
+    description:
+      'Blood pressure slightly elevated. Rechecked after rest and recorded for monitoring.',
+  },
+  {
+    id: 11,
+    type: 'Medication',
+    author: 'Nurse Nadia',
+    timestamp: 'Yesterday, 02:00 PM',
+    description:
+      'Administered prescribed pain relief medication. Patient reported reduced discomfort.',
+  },
+  {
+    id: 12,
+    type: 'Vitals',
+    author: 'Nurse Sarah',
+    timestamp: 'Today, 04:15 PM',
+    vitals: [
+      { label: 'BP', value: '126/80' },
+      { label: 'Temp', value: '98.5°F' },
+      { label: 'SpO2', value: '98%' },
+      { label: 'Pulse', value: '72 bpm' },
+    ],
+    description:
+      'Afternoon vitals recorded. Patient had adequate fluid intake throughout the day.',
+  },
+  {
+    id: 13,
+    type: 'Medication',
+    author: 'Nurse Ayesha',
+    timestamp: 'Yesterday, 08:00 AM',
+    description:
+      'Administered morning antihypertensive medication before breakfast.',
+  },
+  {
+    id: 14,
+    type: 'Vitals',
+    author: 'Nurse Nadia',
+    timestamp: 'Today, 07:00 PM',
+    vitals: [
+      { label: 'BP', value: '124/79' },
+      { label: 'Temp', value: '98.3°F' },
+      { label: 'SpO2', value: '97%' },
+      { label: 'Pulse', value: '75 bpm' },
+    ],
+    description: 'Evening assessment completed. No unusual symptoms reported.',
+  },
+  {
+    id: 15,
+    type: 'Medication',
+    author: 'Nurse Sarah',
+    timestamp: 'Yesterday, 01:15 PM',
+    description:
+      'Administered prescribed antibiotics after lunch. No adverse reaction observed.',
+  },
+  {
+    id: 16,
+    type: 'Vitals',
+    author: 'Nurse Ayesha',
+    timestamp: 'Yesterday, 11:00 AM',
+    vitals: [
+      { label: 'BP', value: '118/76' },
+      { label: 'Temp', value: '98.1°F' },
+      { label: 'SpO2', value: '99%' },
+      { label: 'Pulse', value: '68 bpm' },
+    ],
+    description:
+      'Patient alert and active. Vital signs recorded within expected range.',
+  },
+  {
+    id: 17,
+    type: 'Medication',
+    author: 'Nurse Nadia',
+    timestamp: 'Today, 10:30 AM',
+    description: 'Administered prescribed iron supplement with water.',
+  },
+  {
+    id: 18,
+    type: 'Vitals',
+    author: 'Nurse Sarah',
+    timestamp: 'Today, 06:30 AM',
+    vitals: [
+      { label: 'BP', value: '132/84' },
+      { label: 'Temp', value: '98.7°F' },
+      { label: 'SpO2', value: '96%' },
+      { label: 'Pulse', value: '80 bpm' },
+    ],
+    description:
+      'Early morning vitals checked before breakfast. Patient reported mild fatigue.',
+  },
+  {
+    id: 19,
+    type: 'Medication',
+    author: 'Nurse Ayesha',
+    timestamp: 'Yesterday, 09:00 PM',
+    description:
+      'Administered nighttime medication according to the prescribed schedule.',
+  },
+  {
+    id: 20,
+    type: 'Vitals',
+    author: 'Nurse Nadia',
+    timestamp: 'Yesterday, 05:45 PM',
+    vitals: [
+      { label: 'BP', value: '125/81' },
+      { label: 'Temp', value: '98.4°F' },
+      { label: 'SpO2', value: '98%' },
+      { label: 'Pulse', value: '73 bpm' },
+    ],
+    description:
+      'Patient completed evening walk. No shortness of breath or dizziness reported.',
+  },
+  {
+    id: 21,
+    type: 'Medication',
+    author: 'Nurse Sarah',
+    timestamp: 'Today, 02:30 PM',
+    description:
+      'Administered prescribed medication after lunch. Patient showed good tolerance.',
+  },
+  {
+    id: 22,
+    type: 'Vitals',
+    author: 'Nurse Ayesha',
+    timestamp: 'Yesterday, 06:30 AM',
+    vitals: [
+      { label: 'BP', value: '136/86' },
+      { label: 'Temp', value: '99.0°F' },
+      { label: 'SpO2', value: '95%' },
+      { label: 'Pulse', value: '84 bpm' },
+    ],
+    description:
+      'Patient reported mild headache. Readings documented and nurse supervisor informed.',
+  },
+  {
+    id: 23,
+    type: 'Medication',
+    author: 'Nurse Nadia',
+    timestamp: 'Yesterday, 12:00 PM',
+    description: 'Administered prescribed medication before lunch.',
+  },
+  {
+    id: 24,
+    type: 'Vitals',
+    author: 'Nurse Sarah',
+    timestamp: 'Today, 11:45 AM',
+    vitals: [
+      { label: 'BP', value: '120/78' },
+      { label: 'Temp', value: '98.2°F' },
+      { label: 'SpO2', value: '99%' },
+      { label: 'Pulse', value: '69 bpm' },
+    ],
+    description:
+      'Follow-up assessment completed. Patient comfortable and resting.',
+  },
+  {
+    id: 25,
+    type: 'Medication',
+    author: 'Nurse Ayesha',
+    timestamp: 'Today, 08:00 PM',
+    description:
+      'Administered scheduled evening medication. Patient prepared for bedtime.',
+  },
+];

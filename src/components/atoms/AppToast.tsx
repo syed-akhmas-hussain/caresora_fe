@@ -20,7 +20,9 @@ export type AppToastProps = Pick<
   leftIcon?: ReactNode;
   rigtIcon?: ReactNode;
   toastType?: ToastTypes;
-} & Omit<AppPressableProps, 'containerStyle'>;
+} & Omit<AppPressableProps, 'containerStyle'> & {
+    fullWidth?: boolean;
+  };
 export const AppToast = forwardRef<View, AppToastProps>(
   (
     {
@@ -34,6 +36,7 @@ export const AppToast = forwardRef<View, AppToastProps>(
       pressedOpacity,
       onPress,
       style,
+      fullWidth,
     },
     ref,
   ) => {
@@ -58,6 +61,7 @@ export const AppToast = forwardRef<View, AppToastProps>(
             color: Colors.status.warning,
             heading: text1 ?? ToastTypes.WARNING,
             body: text2 ?? ToastTypes.WARNING,
+            borderColor: '#FCD34D', //make it part of Color.tsx
             icon: <AppIcon name="Warning" size={moderateScale(Sizes.xl)} />,
           };
         default:
@@ -74,7 +78,7 @@ export const AppToast = forwardRef<View, AppToastProps>(
         ref={ref}
         pressedOpacity={pressedOpacity}
         disabled={!onPress}
-        containerStyle={styles.wrapper}
+        containerStyle={[styles.wrapper, fullWidth && styles.containerStyle]}
         style={state =>
           typeof style === 'function'
             ? [styles.container, style(state)]
@@ -85,7 +89,9 @@ export const AppToast = forwardRef<View, AppToastProps>(
           style={[
             styles.glassContainer,
             {
-              borderColor: `${resolvedToast.color}30`,
+              borderColor: `${
+                resolvedToast.borderColor ?? `${resolvedToast.color}30`
+              }`,
             },
           ]}
         >
@@ -100,7 +106,7 @@ export const AppToast = forwardRef<View, AppToastProps>(
             style={[
               StyleSheet.absoluteFill,
               {
-                backgroundColor: `${resolvedToast.color}80`,
+                backgroundColor: `${resolvedToast.color}`,
               },
             ]}
           />
@@ -137,7 +143,7 @@ const styles = StyleSheet.create({
     minHeight: scale(Sizes._7xl * 1.25),
     width: '100%',
     borderRadius: scale(Sizes._2xl),
-    borderWidth: StyleSheet.hairlineWidth,
+    borderWidth: 1,
     overflow: 'hidden',
     flexDirection: 'row',
     alignItems: 'center',
@@ -147,5 +153,8 @@ const styles = StyleSheet.create({
   content: {
     paddingHorizontal: scale(Sizes.sm),
     paddingVertical: verticalScale(Sizes.xs),
+  },
+  containerStyle: {
+    width: '100%',
   },
 });

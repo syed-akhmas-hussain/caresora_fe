@@ -46,3 +46,16 @@ export const onErrorGeneral = <TFieldValues extends FieldValues>(
     });
   }
 };
+
+export const appendOpacity = (color: string, opacity: number): string => {
+  const alpha = Math.round(Math.max(0, Math.min(1, opacity)) * 255)
+    .toString(16)
+    .padStart(2, '0');
+
+  return `${color}${alpha}`;
+};
+export const getFirstLetter = (name: string) =>
+  name
+    .split(' ')
+    .map(word => word[0])
+    .join('');

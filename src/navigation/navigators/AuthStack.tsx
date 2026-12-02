@@ -3,7 +3,7 @@ import {
   createNativeStackNavigator,
   NativeStackScreenProps,
 } from '@react-navigation/native-stack';
-import { AuthStackParamList } from './types/AuthStackParamList ';
+import { AuthStackParamList } from '../types/AuthStackParamList ';
 const AuthStackNavigator = createNativeStackNavigator<AuthStackParamList>();
 type LoginScreenProps = NativeStackScreenProps<AuthStackParamList, 'Login'>;
 const LoginScreen = ({ navigation }: LoginScreenProps) => (

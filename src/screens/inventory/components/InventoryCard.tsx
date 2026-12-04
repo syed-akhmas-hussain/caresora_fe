@@ -9,6 +9,7 @@ import {
 import { Colors, moderateScale, Sizes } from '@/theme';
 import { StyleSheet } from 'react-native';
 import { InventoryCardProps } from './types';
+import { Card } from '@/components/molecules/common';
 
 const badgeColorMap = {
   Medical: {
@@ -34,7 +35,7 @@ export const InventoryCard = ({
 }: InventoryCardProps) => {
   const stockText = quantity < minThreshold ? 'Low Stock' : 'In Stock';
   return (
-    <AppColumn columnStyle={styles.container}>
+    <Card>
       <AppColumn columnStyle={[styles.fullWidth, styles.aboveDivider]}>
         <AppBadge
           color={badgeColorMap[category]?.backgroundColor}
@@ -48,10 +49,7 @@ export const InventoryCard = ({
 
       <AppDivider />
 
-      <AppRow
-        justifyContent="space-between"
-        rowStyle={[styles.fullWidth, styles.belowDivider]}
-      >
+      <AppRow justifyContent="space-between" rowStyle={styles.fullWidth}>
         <AppText.Label>
           {stockText}: {`${quantity} ${unit}`}
         </AppText.Label>
@@ -66,24 +64,16 @@ export const InventoryCard = ({
           />
         </AppRow>
       </AppRow>
-    </AppColumn>
+    </Card>
   );
 };
 const styles = StyleSheet.create({
   fullWidth: {
     width: '100%',
   },
-  container: {
-    backgroundColor: Colors.surface,
-    padding: moderateScale(Sizes.sm),
-    borderRadius: moderateScale(Sizes.md),
-    borderColor: Colors.border.strong,
-    borderWidth: moderateScale(1),
-  },
   aboveDivider: {
     alignItems: 'flex-start',
   },
-  belowDivider: {},
   commonBtn: {
     borderRadius: moderateScale(Sizes.xs),
   },

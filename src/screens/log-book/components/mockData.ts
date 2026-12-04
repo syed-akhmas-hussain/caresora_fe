@@ -1,5 +1,5 @@
-import { LogCardProps } from './LogCard';
-import { MockData } from './types';
+import {} from './LogCard';
+import { LogCardProps, MockData } from './types';
 
 export const mock_data: MockData = {
   patient: {

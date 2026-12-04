@@ -11,10 +11,11 @@ import { appendOpacity, getFirstLetter } from '@/utils/utils';
 import { StyleSheet, View } from 'react-native';
 import { mock_data } from './mockData';
 import { PropertyMappedCard } from './ProprtyMappedCard';
+import { Card } from '@/components/molecules/common';
 
 export const PatientCard = () => {
   return (
-    <AppColumn columnStyle={styles.patientCard}>
+    <Card>
       <AppRow justifyContent="space-between" rowStyle={styles.fullWidth}>
         {/*badge and details */}
         <View style={styles.nameBadge}>
@@ -77,7 +78,7 @@ export const PatientCard = () => {
           />
         </AppRow>
       </AppRow>
-    </AppColumn>
+    </Card>
   );
 };
 
@@ -101,13 +102,5 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.text.disabled,
     borderRadius: moderateScale(Sizes.sm),
     padding: moderateScale(Sizes._2xs),
-  },
-  patientCard: {
-    padding: moderateScale(Sizes.sm),
-    borderRadius: moderateScale(Sizes.sm),
-    borderColor: Colors.border.strong,
-    borderWidth: moderateScale(1),
-    gap: moderateScale(Sizes.sm),
-    backgroundColor: Colors.surface,
   },
 });

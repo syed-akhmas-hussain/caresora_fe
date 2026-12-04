@@ -1,7 +1,8 @@
-import { AppColumn, AppText } from '@/components/atoms';
+import { AppText } from '@/components/atoms';
 import { FinancialSummaryCardProps } from './types';
-import { Colors, moderateScale, Sizes } from '@/theme';
+import { Colors } from '@/theme';
 import { StyleSheet } from 'react-native';
+import { Card } from '@/components/molecules/common';
 
 export const FinancialSummaryCard = ({
   amountType,
@@ -20,23 +21,16 @@ export const FinancialSummaryCard = ({
     else return amount.toFixed(2);
   };
   return (
-    <AppColumn columnStyle={styles.columnStyle}>
+    <Card>
       <AppText.Caption style={styles.labelText}>{amountType}</AppText.Caption>
       <AppText.Label style={{ color: amountColor, fontWeight: 'bold' }}>
         PKR {modifiedAmount(amount)}
       </AppText.Label>
-    </AppColumn>
+    </Card>
   );
 };
 
 const styles = StyleSheet.create({
-  columnStyle: {
-    borderRadius: moderateScale(Sizes.md),
-    borderWidth: 1,
-    borderColor: Colors.border.default,
-    backgroundColor: Colors.surface,
-    padding: moderateScale(Sizes.sm),
-  },
   labelText: {
     color: Colors.text.tertiary,
   },

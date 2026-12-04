@@ -1,7 +1,8 @@
 import { AppColumn, AppText } from '@/components/atoms';
-import { Colors, moderateScale, Sizes } from '@/theme';
+import { Colors } from '@/theme';
 import { PropertyMappedCardType } from './types';
 import { StyleSheet } from 'react-native';
+import { Card } from '@/components/molecules/common';
 
 export const PropertyMappedCard = ({
   name,
@@ -14,9 +15,7 @@ export const PropertyMappedCard = ({
   const item = properties[0];
 
   return (
-    <AppColumn
-      columnStyle={[styles.patientCard, fullWidth && styles.fullwidth]}
-    >
+    <Card style={styles.patientCard}>
       <AppText.Label style={styles.label}>{name}</AppText.Label>
 
       <AppColumn columnStyle={styles.propertiesRow}>
@@ -47,19 +46,13 @@ export const PropertyMappedCard = ({
           </>
         ) : null}
       </AppColumn>
-    </AppColumn>
+    </Card>
   );
 };
 
 const styles = StyleSheet.create({
   patientCard: {
-    padding: moderateScale(Sizes.sm),
-    borderRadius: moderateScale(Sizes.sm),
-    borderColor: Colors.border.strong,
-    borderWidth: moderateScale(1),
-    gap: moderateScale(Sizes.sm),
     backgroundColor: Colors.background,
-    flexGrow: 1,
   },
 
   label: {

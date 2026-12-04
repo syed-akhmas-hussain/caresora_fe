@@ -1,5 +1,15 @@
-import { LayoutChangeEvent, SectionList, StyleSheet } from 'react-native';
-import { financeLogs, FinanceHeader, FinanceLogCard } from './components';
+import {
+  LayoutChangeEvent,
+  SectionList,
+  SectionListRenderItemInfo,
+  StyleSheet,
+} from 'react-native';
+import {
+  financeLogs,
+  FinanceHeader,
+  FinanceLogCard,
+  FinanceLogCardProps,
+} from './components';
 import { Colors, moderateScale, Sizes, verticalScale } from '@/theme';
 import { PillTabs } from '@/navigation/navigators/components';
 import { useEffect, useRef, useState } from 'react';
@@ -11,7 +21,7 @@ type Tab = (typeof TABS)[number];
 
 export const Finance = (_: FinanceParams) => {
   const [tab, setTab] = useState<Tab>('All');
-  const sectionListRef = useRef<SectionList>(null);
+  const sectionListRef = useRef<SectionList<FinanceLogCardProps>>(null);
   const headerHeightRef = useRef(0);
 
   useEffect(() => {
@@ -32,28 +42,38 @@ export const Finance = (_: FinanceParams) => {
   const onLayout = (e: LayoutChangeEvent) =>
     (headerHeightRef.current = e.nativeEvent.layout.height);
 
+  const renderItem = ({
+    item,
+  }: SectionListRenderItemInfo<FinanceLogCardProps>) => (
+    <FinanceLogCard {...item} />
+  );
+
+  const sections = [
+    {
+      title: 'logs',
+      data,
+    },
+  ];
+
+  const renderSectionHeader = () => (
+    <PillTabs
+      tabs={TABS}
+      value={tab}
+      onChange={setTab}
+      btnTitle="Entry"
+      onBtnPress={() => {}}
+    />
+  );
+
   return (
     <SectionList
       ref={sectionListRef}
-      sections={[
-        {
-          title: 'Logs',
-          data,
-        },
-      ]}
+      sections={sections}
       keyExtractor={(item, index) => item.logType + index}
       ListHeaderComponent={<FinanceHeader onLayout={onLayout} />}
-      renderItem={({ item }) => <FinanceLogCard {...item} />}
+      renderItem={renderItem}
       stickySectionHeadersEnabled
-      renderSectionHeader={() => (
-        <PillTabs
-          tabs={TABS}
-          value={tab}
-          onChange={setTab}
-          btnTitle="Entry"
-          onBtnPress={() => {}}
-        />
-      )}
+      renderSectionHeader={renderSectionHeader}
       showsVerticalScrollIndicator={false}
       contentContainerStyle={styles.contentContainer}
     />

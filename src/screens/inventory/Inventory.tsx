@@ -1,6 +1,6 @@
 import { PillTabs } from '@/navigation/navigators/components/PillsTopTabs';
 import { useEffect, useRef, useState } from 'react';
-import { FlatList, StyleSheet, View } from 'react-native';
+import { FlatList, ListRenderItemInfo, StyleSheet, View } from 'react-native';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 import { Colors, moderateScale, Sizes, verticalScale } from '@/theme';
 import { InventoryPillHeader } from './components/InventoryPillHeader';
@@ -33,6 +33,13 @@ export const Inventory = (_: InventoryParams) => {
           i => i.category.toLowerCase() === tab.toLowerCase(),
         );
 
+  const renderItem = ({ item }: ListRenderItemInfo<InventoryItem>) => {
+    return (
+      <View style={styles.logWrap}>
+        <InventoryCard {...item} />
+      </View>
+    );
+  };
   return (
     <FlatList
       ref={flatListRef}
@@ -52,13 +59,7 @@ export const Inventory = (_: InventoryParams) => {
         />
       }
       renderScrollComponent={props => <KeyboardAwareScrollView {...props} />}
-      renderItem={({ item }) => {
-        return (
-          <View style={styles.logWrap}>
-            <InventoryCard {...item} />
-          </View>
-        );
-      }}
+      renderItem={renderItem}
       initialNumToRender={10}
       maxToRenderPerBatch={10}
       windowSize={10}

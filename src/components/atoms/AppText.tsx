@@ -52,7 +52,7 @@ const styles = StyleSheet.create({
   },
   largeHeading: {
     ...baseStyle,
-    ...Typography.largeHeading,
+    ...Typography.screenTitle,
   },
 });
 export const AppText = Object.freeze({

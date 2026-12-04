@@ -1,17 +1,23 @@
 // LogBook.tsx
 import { useEffect, useRef, useState } from 'react';
-import { LayoutChangeEvent, SectionList, StyleSheet, View } from 'react-native';
+import {
+  LayoutChangeEvent,
+  SectionList,
+  SectionListRenderItemInfo,
+  StyleSheet,
+  View,
+} from 'react-native';
 import { Colors, moderateScale, Sizes, verticalScale } from '@/theme';
 import { PatientCard } from './components/PatientCard';
 import { LogCard } from './components';
 import { PillTabs } from '@/navigation/navigators/components/PillsTopTabs';
-import { patientLogs } from './components/mockData';
+import { PatientLog, patientLogs } from './components/mockData';
 
 const TABS = ['All', 'Vitals', 'Medication'] as const;
 type Tab = (typeof TABS)[number];
 
 export const LogBook = () => {
-  const sectionListRef = useRef<SectionList>(null);
+  const sectionListRef = useRef<SectionList<PatientLog>>(null);
   const patientCardHeight = useRef(0);
   const [tab, setTab] = useState<Tab>('All');
 
@@ -33,36 +39,42 @@ export const LogBook = () => {
     patientCardHeight.current = e.nativeEvent.layout.height;
   };
 
+  const renderItem = ({ item }: SectionListRenderItemInfo<PatientLog>) => (
+    <View>
+      <LogCard {...item} />
+    </View>
+  );
+
+  const sections = [
+    {
+      title: 'Logs',
+      data,
+    },
+  ];
+
+  const renderSectionHeader = () => (
+    <PillTabs
+      tabs={TABS}
+      value={tab}
+      onChange={setTab}
+      btnTitle="Add Entry"
+      onBtnPress={() => {}}
+    />
+  );
+
   return (
     <SectionList
       ref={sectionListRef}
-      sections={[
-        {
-          title: 'Logs',
-          data,
-        },
-      ]}
+      sections={sections}
       keyExtractor={item => String(item.id)}
       ListHeaderComponent={
         <View onLayout={onLayout}>
           <PatientCard />
         </View>
       }
-      renderSectionHeader={() => (
-        <PillTabs
-          tabs={TABS}
-          value={tab}
-          onChange={setTab}
-          btnTitle="Add Entry"
-          onBtnPress={() => {}}
-        />
-      )}
+      renderSectionHeader={renderSectionHeader}
       stickySectionHeadersEnabled
-      renderItem={({ item }) => (
-        <View>
-          <LogCard {...item} />
-        </View>
-      )}
+      renderItem={renderItem}
       showsVerticalScrollIndicator={false}
       contentContainerStyle={styles.contentContainer}
     />

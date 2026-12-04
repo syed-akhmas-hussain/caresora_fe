@@ -1,4 +1,5 @@
-import { InventoryCardProps } from './InventoryCard';
+import {} from './InventoryCard';
+import { InventoryCardProps } from './types';
 
 export type InventoryItem = {
   id: number | string;

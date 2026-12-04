@@ -54,8 +54,10 @@ export const appendOpacity = (color: string, opacity: number): string => {
 
   return `${color}${alpha}`;
 };
-export const getFirstLetter = (name: string) =>
-  name
+export const getFirstLetter = (name: string) => {
+  const abriviated = name
     .split(' ')
     .map(word => word[0])
     .join('');
+  return `${abriviated[0]}${abriviated[1]}`;
+};

@@ -90,6 +90,7 @@ const styles = StyleSheet.create({
   parent: {
     padding: moderateScale(Sizes.sm),
     paddingBottom: moderateScale(Sizes._2xl / 1.5),
+    backgroundColor: appendOpacity(Colors.background, 0.9),
   },
   child: {
     flexDirection: 'row',

@@ -1,7 +1,8 @@
 import { StyleSheet } from 'react-native';
-import { AppBadge, AppColumn, AppRow, AppText } from '@/components/atoms';
+import { AppBadge, AppRow, AppText } from '@/components/atoms';
 import { Colors, moderateScale, Sizes } from '@/theme';
 import { LogCardProps } from './types';
+import { Card } from '@/components/molecules/common';
 
 const badgeColorMap = {
   Vitals: {
@@ -23,7 +24,7 @@ export const LogCard = ({
 }: LogCardProps) => {
   console.log(vitals);
   return (
-    <AppColumn columnStyle={styles.container} justifyContent="flex-start">
+    <Card>
       <AppRow justifyContent="space-between" rowStyle={styles.header}>
         <AppRow>
           <AppBadge
@@ -59,18 +60,11 @@ export const LogCard = ({
           <AppText.Title>{description}</AppText.Title>
         </AppRow>
       )}
-    </AppColumn>
+    </Card>
   );
 };
 
 const styles = StyleSheet.create({
-  container: {
-    backgroundColor: Colors.surface,
-    padding: moderateScale(Sizes.sm),
-    borderRadius: moderateScale(Sizes.sm),
-    borderColor: Colors.border.strong,
-    borderWidth: moderateScale(1),
-  },
   header: {
     width: '100%',
   },

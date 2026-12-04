@@ -4,6 +4,7 @@ import { DonutChart } from '@ashaik92/rn-donut-chart';
 import { Easing, StyleSheet } from 'react-native';
 import { FilledCircleIcon } from './FilledCircleIcon';
 import { ExpenseBreakDownCardProps, mock_data } from './types';
+import { Card } from '@/components/molecules/common';
 
 const strokeMap: Record<ExpenseBreakDownCardProps['label'], string> = {
   'Staff Salary': Colors.chart[0],
@@ -13,7 +14,7 @@ const strokeMap: Record<ExpenseBreakDownCardProps['label'], string> = {
 };
 export const ExpenseBreakDownCard = () => {
   return (
-    <AppColumn columnStyle={styles.container}>
+    <Card>
       <AppText.Title
         style={[styles.secondaryTextColor, styles.headingContainer]}
       >
@@ -53,20 +54,13 @@ export const ExpenseBreakDownCard = () => {
           ))}
         </AppColumn>
       </AppRow>
-    </AppColumn>
+    </Card>
   );
 };
 
 const styles = StyleSheet.create({
   fullWidth: {
     width: '100%',
-  },
-  container: {
-    borderRadius: moderateScale(Sizes.md),
-    padding: moderateScale(Sizes.sm),
-    backgroundColor: Colors.surface,
-    borderWidth: 1,
-    borderColor: Colors.border.default,
   },
   headingContainer: {
     alignSelf: 'flex-start',

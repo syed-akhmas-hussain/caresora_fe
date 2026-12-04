@@ -1,4 +1,4 @@
-import { scale, Sizes } from '@/theme';
+import { scale, Sizes, verticalScale } from '@/theme';
 import { ReactNode } from 'react';
 import {
   StyleProp,
@@ -8,7 +8,7 @@ import {
   ViewStyle,
 } from 'react-native';
 
-type AppColumnProps = {
+export type AppColumnProps = {
   children: ReactNode;
   gap?: number;
   justifyContent?:
@@ -34,7 +34,7 @@ export const AppColumn = ({
       {...rest}
       style={[
         styles.column,
-        !justifyContent ? { gap: scale(gap) } : { justifyContent },
+        !justifyContent ? { gap: verticalScale(gap) } : { justifyContent },
         columnStyle,
       ]}
     >

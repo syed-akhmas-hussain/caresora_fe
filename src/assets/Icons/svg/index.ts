@@ -5,9 +5,14 @@
 
 import { createIcon } from './factory';
 
+import BriefcaseBusinessSvg from './briefcase-business.svg';
+import BriefcaseMedicalSvg from './briefcase-medical.svg';
+import CalendarDaysSvg from './calendar-days.svg';
 import CameraSvg from './camera.svg';
 import CheckSvg from './check.svg';
+import ChevronRightSvg from './chevron-right.svg';
 import CircleCheckSvg from './circle-check.svg';
+import ClockSvg from './clock.svg';
 import EditSvg from './edit.svg';
 import ErrorSvg from './error.svg';
 import EyeOffSvg from './eye-off.svg';
@@ -26,9 +31,14 @@ import StaffSvg from './staff.svg';
 import WarningSvg from './warning.svg';
 import XSvg from './x.svg';
 
+const BriefcaseBusiness = createIcon(BriefcaseBusinessSvg);
+const BriefcaseMedical = createIcon(BriefcaseMedicalSvg);
+const CalendarDays = createIcon(CalendarDaysSvg);
 const Camera = createIcon(CameraSvg);
 const Check = createIcon(CheckSvg);
+const ChevronRight = createIcon(ChevronRightSvg);
 const CircleCheck = createIcon(CircleCheckSvg);
+const Clock = createIcon(ClockSvg);
 const Edit = createIcon(EditSvg);
 const Error = createIcon(ErrorSvg);
 const EyeOff = createIcon(EyeOffSvg);
@@ -48,9 +58,14 @@ const Warning = createIcon(WarningSvg);
 const X = createIcon(XSvg);
 
 export const Icons = {
+  BriefcaseBusiness,
+  BriefcaseMedical,
+  CalendarDays,
   Camera,
   Check,
+  ChevronRight,
   CircleCheck,
+  Clock,
   Edit,
   Error,
   EyeOff,
@@ -71,9 +86,14 @@ export const Icons = {
 } as const;
 
 export type IconName =
+  | 'BriefcaseBusiness'
+  | 'BriefcaseMedical'
+  | 'CalendarDays'
   | 'Camera'
   | 'Check'
+  | 'ChevronRight'
   | 'CircleCheck'
+  | 'Clock'
   | 'Edit'
   | 'Error'
   | 'EyeOff'

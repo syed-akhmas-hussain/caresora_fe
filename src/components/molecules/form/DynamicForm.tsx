@@ -17,7 +17,8 @@ export const DynamicForm = <
   defaultValues,
   onSubmit,
   onError,
-  ...rest
+  submitBtn,
+  clearBtn,
 }: FormConfig<TFieldValues, TOutput>) => {
   const { scrollRef } = useScroll();
   const { fieldPositions } = useHandleLayout();
@@ -26,12 +27,27 @@ export const DynamicForm = <
     defaultValues,
     mode: 'onChange',
   });
+
+  const onPressOfSubmit = methods.handleSubmit(onSubmit, errors => {
+    onErrorGeneral(errors, fieldPositions, scrollRef);
+    onError?.(errors);
+  });
+
+  const onPressOfClear = () => methods.reset();
+
+  const SubmitBtn = (
+    <AppButton
+      {...submitBtn}
+      onPress={onPressOfSubmit}
+      containerStyle={clearBtn ? styles.commonBtnStyles : undefined}
+    />
+  );
   return (
     <FormProvider {...methods}>
       {fields.map((field, index) => {
         if ('layout' in field) {
           return (
-            <AppRow key={index}>
+            <AppRow key={index} rowStyle={styles.rowStyle}>
               {field.fields.map(child => (
                 <FField<TFieldValues>
                   key={child.name}
@@ -46,18 +62,31 @@ export const DynamicForm = <
         return <FField<TFieldValues> key={field.name} {...field} />;
       })}
 
-      <AppButton
-        {...rest}
-        onPress={methods.handleSubmit(onSubmit, errors => {
-          onErrorGeneral(errors, fieldPositions, scrollRef);
-          onError?.(errors);
-        })}
-      />
+      {submitBtn && !clearBtn ? (
+        <>{SubmitBtn}</>
+      ) : (
+        <AppRow>
+          <AppButton
+            {...clearBtn}
+            title={clearBtn?.title!}
+            variant="secondary"
+            containerStyle={styles.commonBtnStyles}
+            onPress={onPressOfClear}
+          />
+          <>{SubmitBtn}</>
+        </AppRow>
+      )}
     </FormProvider>
   );
 };
 const styles = StyleSheet.create({
   contentContainerStyle: {
+    flex: 1,
+  },
+  rowStyle: {
+    alignItems: 'flex-start',
+  },
+  commonBtnStyles: {
     flex: 1,
   },
 });

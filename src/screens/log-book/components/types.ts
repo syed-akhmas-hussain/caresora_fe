@@ -11,7 +11,7 @@ export type patientData = {
   age: number;
   disease: string;
 };
-export type MockData = {
+export type PatientMockData = {
   patient: patientData;
   allergies: string[];
   physician: personContact[];

@@ -19,37 +19,17 @@ export type PressHandler = PressableProps['onPress'];
 export type AppTextFieldProps = {
   onChange?: (text: string) => void;
   inputStyles?: StyleProp<TextStyle>;
+  fullWidth?: boolean;
+
+  rightIcon?: IconName | IconName[];
+  onRightIconPress?: PressHandler | PressHandler[];
+  rightButtonRipple?: PressableAndroidRippleConfig | null;
+
+  leftIcon?: IconName;
+  onLeftIconPress?: PressHandler;
+  leftButtonRipple?: PressableAndroidRippleConfig | null;
 } & Omit<TextInputProps, 'onChange'> &
-  Pick<AppIconButtonProps, 'iconColor' | 'iconShape' | 'iconSize'> &
-  (
-    | {
-        rightIcon?: IconName | IconName[];
-        onRightIconPress?: PressHandler | PressHandler[];
-        rightButtonRipple?: PressableAndroidRippleConfig | null | undefined;
-
-        leftIcon?: never;
-        onLeftIconPress?: never;
-        leftButtonRipple?: never;
-      }
-    | {
-        rightIcon?: never;
-        onRightIconPress?: never;
-        rightButtonRipple?: never;
-
-        leftIcon?: IconName;
-        onLeftIconPress?: PressHandler;
-        leftButtonRipple?: PressableAndroidRippleConfig | null | undefined;
-      }
-    | {
-        rightIcon?: never;
-        onRightIconPress?: never;
-        rightButtonRipple?: never;
-
-        leftIcon?: never;
-        onLeftIconPress?: never;
-        leftButtonRipple?: never;
-      }
-  );
+  Pick<AppIconButtonProps, 'iconColor' | 'iconShape' | 'iconSize'>;
 
 export type ATextInputProps = AppTextFieldProps &
   InputLabelAndErrors &

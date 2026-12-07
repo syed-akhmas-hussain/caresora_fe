@@ -7,6 +7,8 @@ import { AppIcon } from '@/components/atoms';
 import { Sizes } from '@/theme';
 import { Colors, moderateScale } from '@/theme';
 import { appendOpacity } from '@/utils/utils';
+import { BlurView } from '@react-native-community/blur';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export const TabBar = ({
   state,
@@ -15,7 +17,7 @@ export const TabBar = ({
 }: BottomTabBarProps) => {
   const { colors } = useTheme();
   const { buildHref } = useLinkBuilder();
-
+  const { bottom } = useSafeAreaInsets();
   const iconMap: Record<string, IconName> = {
     LogBook: 'Log',
     Inventory: 'Inventory',
@@ -25,7 +27,13 @@ export const TabBar = ({
   };
 
   return (
-    <View style={styles.parent}>
+    <View style={[styles.parent, { bottom }]}>
+      <BlurView
+        style={styles.absolute}
+        blurType="light"
+        blurAmount={5}
+        reducedTransparencyFallbackColor="white"
+      />
       <View style={styles.child}>
         {state.routes.map((route, index) => {
           const { options } = descriptors[route.key];
@@ -88,13 +96,15 @@ export const TabBar = ({
 };
 const styles = StyleSheet.create({
   parent: {
-    padding: moderateScale(Sizes.sm),
-    paddingBottom: moderateScale(Sizes._2xl / 1.5),
-    backgroundColor: appendOpacity(Colors.background, 0.9),
+    position: 'absolute',
+    left: moderateScale(Sizes._2xs),
+    right: moderateScale(Sizes._2xs),
+    borderRadius: moderateScale(Sizes._3xl),
+    overflow: 'hidden',
   },
   child: {
     flexDirection: 'row',
-    backgroundColor: appendOpacity(Colors.primary, 0.65),
+    backgroundColor: appendOpacity(Colors.primary, 0.45),
     padding: moderateScale(Sizes.sm),
     borderRadius: moderateScale(Sizes._3xl),
   },
@@ -103,4 +113,5 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
+  absolute: StyleSheet.absoluteFill,
 });

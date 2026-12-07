@@ -54,4 +54,6 @@ export type FormConfig<
   defaultValues: DefaultValues<TFieldValues>;
   onSubmit: (data: TOutput) => void;
   onError?: (errors?: FieldErrors<TFieldValues>) => void;
-} & AppButtonProps;
+  submitBtn: AppButtonProps;
+  clearBtn?: AppButtonProps;
+};

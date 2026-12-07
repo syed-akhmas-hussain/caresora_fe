@@ -76,7 +76,7 @@ export const AppButton = forwardRef<View, AppButtonProps>(
         ref={ref}
         {...props}
         disabled={isDisableInteraction || isDisabled}
-        containerStyle={styles.wrapper}
+        containerStyle={[styles.wrapper, props?.containerStyle]}
         style={state => {
           const baseStyle = [
             styles.container,

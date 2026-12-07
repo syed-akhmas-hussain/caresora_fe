@@ -65,6 +65,10 @@ module.exports = [
     message: 'Import AppSearchBar from "@/components/atoms" instead.',
   },
   {
+    group: ['@/components/atoms/AppSelectList'],
+    message: 'Import AppSelectList from "@/components/atoms" instead.',
+  },
+  {
     group: ['@/components/atoms/AppSpacer'],
     message: 'Import AppSpacer from "@/components/atoms" instead.',
   },

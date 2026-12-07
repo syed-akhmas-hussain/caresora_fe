@@ -1,7 +1,4 @@
-// LogBook.tsx
-import { useEffect, useRef, useState } from 'react';
 import {
-  LayoutChangeEvent,
   SectionList,
   SectionListRenderItemInfo,
   StyleSheet,
@@ -11,33 +8,36 @@ import { Colors, moderateScale, Sizes, verticalScale } from '@/theme';
 import { PatientCard } from './components/PatientCard';
 import { LogCard } from './components';
 import { PillTabs } from '@/navigation/navigators/components/PillsTopTabs';
-import { PatientLog, patientLogs } from './components/mockData';
-
-const TABS = ['All', 'Vitals', 'Medication'] as const;
-type Tab = (typeof TABS)[number];
+import { PatientLog } from './components/mockData';
+import { useAppBottomSheet } from '@/hooks';
+import { TABS, useLogBook } from './useLogBook';
+import { FilterBottomSheet } from '@/components/molecules/common/FilterBottomSheet';
+import { logBookFilterSchema } from './filters/logBookFilters';
 
 export const LogBook = () => {
-  const sectionListRef = useRef<SectionList<PatientLog>>(null);
-  const patientCardHeight = useRef(0);
-  const [tab, setTab] = useState<Tab>('All');
+  const {
+    tab,
+    setTab,
+    sectionListRef,
+    sections,
+    onLayout,
+    onBtnPress,
+    logBookFilterDefaultValues,
+    logBookFilterFields,
+    onFilterSubmit,
+    onSearchSubmit,
+  } = useLogBook();
 
-  useEffect(() => {
-    if (!patientCardHeight.current) return;
-
-    sectionListRef.current?.getScrollResponder()?.scrollTo({
-      animated: false,
-      y: patientCardHeight.current + 50,
-    });
-  }, [tab]);
-
-  const data =
-    tab.toLowerCase() === 'all'
-      ? patientLogs
-      : patientLogs.filter(i => i.type.toLowerCase() === tab.toLowerCase());
-
-  const onLayout = (e: LayoutChangeEvent) => {
-    patientCardHeight.current = e.nativeEvent.layout.height;
-  };
+  const { BottomSheet, openBottomSheet, closeBottomSheet } = useAppBottomSheet({
+    children: (
+      <FilterBottomSheet
+        onSubmit={onFilterSubmit}
+        schema={logBookFilterSchema}
+        defaultValues={logBookFilterDefaultValues}
+        fields={logBookFilterFields}
+      />
+    ),
+  });
 
   const renderItem = ({ item }: SectionListRenderItemInfo<PatientLog>) => (
     <View>
@@ -45,39 +45,41 @@ export const LogBook = () => {
     </View>
   );
 
-  const sections = [
-    {
-      title: 'Logs',
-      data,
-    },
-  ];
-
   const renderSectionHeader = () => (
     <PillTabs
       tabs={TABS}
       value={tab}
       onChange={setTab}
       btnTitle="Add Entry"
-      onBtnPress={() => {}}
+      onBtnPress={onBtnPress}
+      openBottomSheet={openBottomSheet}
+      closeBottomSheet={closeBottomSheet}
+      // onSearchSubmit={onSearchSubmit} ---> use this to have search bar, and bottomsheet for other filters
     />
   );
 
+  const ListHeaderComponent = () => (
+    <View onLayout={onLayout}>
+      <PatientCard />
+    </View>
+  );
+
   return (
-    <SectionList
-      ref={sectionListRef}
-      sections={sections}
-      keyExtractor={item => String(item.id)}
-      ListHeaderComponent={
-        <View onLayout={onLayout}>
-          <PatientCard />
-        </View>
-      }
-      renderSectionHeader={renderSectionHeader}
-      stickySectionHeadersEnabled
-      renderItem={renderItem}
-      showsVerticalScrollIndicator={false}
-      contentContainerStyle={styles.contentContainer}
-    />
+    <>
+      <SectionList
+        ref={sectionListRef}
+        sections={sections}
+        keyExtractor={item => String(item.id)}
+        ListHeaderComponent={ListHeaderComponent}
+        renderSectionHeader={renderSectionHeader}
+        stickySectionHeadersEnabled
+        renderItem={renderItem}
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={styles.contentContainer}
+      />
+
+      {BottomSheet}
+    </>
   );
 };
 

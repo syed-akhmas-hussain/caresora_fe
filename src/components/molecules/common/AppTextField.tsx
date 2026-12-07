@@ -15,6 +15,7 @@ export const AppTextField = forwardRef<TextInput, AppTextFieldProps>(
       inputStyles,
       leftButtonRipple,
       rightButtonRipple,
+      fullWidth = true,
       ...rest
     },
     ref,
@@ -25,8 +26,14 @@ export const AppTextField = forwardRef<TextInput, AppTextFieldProps>(
     //Calculation below is to remove all padding right when there are multiple icons on right of text input
     const right =
       rightIconsWidth - scale(Sizes.xs * 2) - scale(Sizes.sm) - scale(Sizes.xs);
+
     return (
-      <View style={[styles.inputContainer, styles.fullWidth]}>
+      <View
+        style={[
+          styles.inputContainer,
+          fullWidth ? styles.fullWidth : styles.flex1,
+        ]}
+      >
         <TextInput
           ref={ref}
           {...rest}
@@ -114,6 +121,7 @@ const styles = StyleSheet.create({
     borderColor: Colors.border.default,
     borderRadius: Radius.md,
     color: Colors.text.primary,
+    backgroundColor: 'white',
   },
   singleLineInput: {
     height: verticalScale(Sizes._6xl),
@@ -144,7 +152,10 @@ const styles = StyleSheet.create({
     height: '100%',
   },
   inputWithLeftIcon: {
-    paddingLeft: verticalScale(Sizes._6xl),
+    paddingLeft: scale(Sizes._6xl),
+  },
+  flex1: {
+    flex: 1,
   },
 });
 AppTextField.displayName = 'AppTextField';

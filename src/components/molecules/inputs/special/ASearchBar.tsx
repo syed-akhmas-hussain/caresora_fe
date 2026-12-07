@@ -4,6 +4,6 @@ import { TextInput } from 'react-native';
 
 export const ASearchBar = forwardRef<TextInput, AppSearchBarProps>(
   ({ label = 'Search Bar', ...rest }, ref) => {
-    return <AppSearchBar ref={ref} label={label} {...rest} />;
+    return <AppSearchBar ref={ref} label={label} {...rest} withForm={true} />;
   },
 );

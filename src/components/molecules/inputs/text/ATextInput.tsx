@@ -34,6 +34,6 @@ export const ATextInput = forwardRef<TextInput, ATextInputProps>(
 const styles = StyleSheet.create({
   container: {},
   fullWidth: {
-    width: '100%',
+    flex: 1,
   },
 });

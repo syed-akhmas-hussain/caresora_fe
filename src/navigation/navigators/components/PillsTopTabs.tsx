@@ -1,6 +1,7 @@
 import { AppButton, AppColumn, AppRow } from '@/components/atoms';
+import { FilterProps, Filters } from '@/components/molecules/common';
 import { Colors, moderateScale, Sizes } from '@/theme';
-import { appendOpacity } from '@/utils/utils';
+import { BlurView } from '@react-native-community/blur';
 import { ReactNode } from 'react';
 import { StyleSheet } from 'react-native';
 
@@ -11,7 +12,7 @@ export type PillTabProps<T> = {
   pillHeaderComponent?: ReactNode;
   btnTitle?: string;
   onBtnPress?: () => void;
-};
+} & FilterProps;
 export const PillTabs = <T extends string>({
   tabs,
   value,
@@ -19,44 +20,60 @@ export const PillTabs = <T extends string>({
   pillHeaderComponent,
   btnTitle,
   onBtnPress,
-}: PillTabProps<T>) => (
-  <AppColumn columnStyle={styles.columnStyle}>
-    {pillHeaderComponent}
-    <AppRow justifyContent="space-between" rowStyle={styles.pillContainer}>
-      <AppRow rowStyle={styles.pillBar}>
-        {tabs.map(t => {
-          const active = t === value;
-          return (
-            <AppButton
-              key={t}
-              onPress={() => onChange(t)}
-              style={[
-                styles.pill,
-                active ? styles.pillActive : styles.pillUnactive,
-              ]}
-              title={t}
-              textStyle={
-                active ? styles.pillTextActive : styles.pillTextUnactive
-              }
-            />
-          );
-        })}
+  openBottomSheet,
+  closeBottomSheet,
+  onSearchSubmit,
+}: PillTabProps<T>) => {
+  const filterProps = {
+    openBottomSheet,
+    closeBottomSheet,
+    onSearchSubmit,
+  };
+  return (
+    <AppColumn columnStyle={styles.columnStyle}>
+      <BlurView
+        style={styles.absolute}
+        blurType="light"
+        blurAmount={2}
+        reducedTransparencyFallbackColor="white"
+      />
+      {pillHeaderComponent}
+      <AppRow justifyContent="space-between" rowStyle={styles.pillContainer}>
+        <AppRow rowStyle={styles.pillBar}>
+          {tabs.map(t => {
+            const active = t === value;
+            return (
+              <AppButton
+                key={t}
+                onPress={() => onChange(t)}
+                style={[
+                  styles.pill,
+                  active ? styles.pillActive : styles.pillUnactive,
+                ]}
+                title={t}
+                textStyle={
+                  active ? styles.pillTextActive : styles.pillTextUnactive
+                }
+              />
+            );
+          })}
+        </AppRow>
+        {btnTitle && (
+          <AppButton
+            title={`+ ${btnTitle}`}
+            onPress={onBtnPress}
+            style={styles.pill}
+            textStyle={styles.btnText}
+          />
+        )}
       </AppRow>
-      {btnTitle && (
-        <AppButton
-          title={`+ ${btnTitle}`}
-          onPress={onBtnPress}
-          style={styles.pill}
-          textStyle={styles.btnText}
-        />
-      )}
-    </AppRow>
-  </AppColumn>
-);
+      <Filters {...filterProps} />
+    </AppColumn>
+  );
+};
 
 const styles = StyleSheet.create({
   columnStyle: {
-    backgroundColor: appendOpacity(Colors.background, 0.9), // sticky row needs an opaque bg, or logs show through
     alignItems: 'flex-start',
   },
   pillContainer: {
@@ -79,4 +96,5 @@ const styles = StyleSheet.create({
   pillUnactive: { backgroundColor: Colors.surface },
   pillTextUnactive: { color: Colors.text.primary },
   btnText: { fontWeight: 'bold' },
+  absolute: StyleSheet.absoluteFill,
 });

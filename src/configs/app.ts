@@ -11,3 +11,6 @@ export const KEYBOARD_CONFIG = {
   bottomOffset: 20,
   extraKeyboardSpace: 10,
 } as const;
+export const TAB_BAR_CONFIGS = {
+  height: 70,
+};

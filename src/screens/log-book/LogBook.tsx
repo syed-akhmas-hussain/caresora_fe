@@ -5,30 +5,40 @@ import {
   View,
 } from 'react-native';
 import { Colors, moderateScale, Sizes, verticalScale } from '@/theme';
-import { PatientCard } from './components/PatientCard';
-import { LogCard } from './components';
-import { PillTabs } from '@/navigation/navigators/components/PillsTopTabs';
-import { PatientLog } from './components/mockData';
+import { LogCard, mock_data, PatientCard, PatientLog } from './components';
+import { PillTabs } from '@/navigation/navigators/components';
 import { useAppBottomSheet } from '@/hooks';
 import { TABS, useLogBook } from './useLogBook';
-import { FilterBottomSheet } from '@/components/molecules/common/FilterBottomSheet';
-import { logBookFilterSchema } from './filters/logBookFilters';
+import { FilterBottomSheet } from '@/components/molecules/common';
+import { logBookFilterSchema } from './schema/logBookFilters.schema';
+import { NativeStackScreenProps } from '@react-navigation/native-stack';
+import {
+  LOG_BOOK_STACK_SCREENS,
+  LogBookStackParamList,
+} from '@/navigation/navigators/LogBookStack';
+import { LogCardEdit } from './components/BottomSheets/LogCardEdit';
 
-export const LogBook = () => {
+export type LogBookProps = NativeStackScreenProps<
+  LogBookStackParamList,
+  LOG_BOOK_STACK_SCREENS.LOG_BOOK
+>;
+
+export const LogBook = ({ navigation }: LogBookProps) => {
   const {
     tab,
     setTab,
     sectionListRef,
     sections,
     onLayout,
-    onBtnPress,
     logBookFilterDefaultValues,
     logBookFilterFields,
     onFilterSubmit,
-    onSearchSubmit,
+    // onSearchSubmit,
+    selectedLog,
+    setSelectedLog,
   } = useLogBook();
 
-  const { BottomSheet, openBottomSheet, closeBottomSheet } = useAppBottomSheet({
+  const { BottomSheet, openBottomSheet } = useAppBottomSheet({
     children: (
       <FilterBottomSheet
         onSubmit={onFilterSubmit}
@@ -39,11 +49,26 @@ export const LogBook = () => {
     ),
   });
 
+  //create same sheet for edit and update, if logData is null the its add else delete
+  const { BottomSheet: LogCardEditSheet, openBottomSheet: openLogCardSheet } =
+    useAppBottomSheet({
+      children: <LogCardEdit logData={selectedLog} />,
+      scrollable: true,
+    });
+
+  const onOpenLogCardSheet = (log: PatientLog | null = null) => {
+    setSelectedLog(log);
+    openLogCardSheet?.();
+  };
+
   const renderItem = ({ item }: SectionListRenderItemInfo<PatientLog>) => (
-    <View>
-      <LogCard {...item} />
-    </View>
+    <LogCard {...item} onPress={() => onOpenLogCardSheet(item)} />
   );
+
+  const onPatientCardPress = () =>
+    navigation.navigate(LOG_BOOK_STACK_SCREENS.PATIENT_PROFILE, {
+      ...mock_data,
+    });
 
   const renderSectionHeader = () => (
     <PillTabs
@@ -51,16 +76,16 @@ export const LogBook = () => {
       value={tab}
       onChange={setTab}
       btnTitle="Add Entry"
-      onBtnPress={onBtnPress}
+      onBtnPress={onOpenLogCardSheet}
       openBottomSheet={openBottomSheet}
-      closeBottomSheet={closeBottomSheet}
-      // onSearchSubmit={onSearchSubmit} ---> use this to have search bar, and bottomsheet for other filters
+      // onSearchSubmit={onSearchSubmit} ---> use this to have search bar,
+      // and bottomsheet for other filters
     />
   );
 
-  const ListHeaderComponent = () => (
+  const ListHeaderComponent = (
     <View onLayout={onLayout}>
-      <PatientCard />
+      <PatientCard onPress={onPatientCardPress} />
     </View>
   );
 
@@ -77,8 +102,8 @@ export const LogBook = () => {
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.contentContainer}
       />
-
       {BottomSheet}
+      {LogCardEditSheet}
     </>
   );
 };

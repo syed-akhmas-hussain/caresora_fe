@@ -2,31 +2,30 @@ import BottomSheet, {
   BottomSheetBackdrop,
   BottomSheetBackdropProps,
   BottomSheetProps,
+  BottomSheetScrollView,
   BottomSheetView,
 } from '@gorhom/bottom-sheet';
 import { forwardRef, useCallback } from 'react';
 import { StyleProp, StyleSheet, ViewStyle } from 'react-native';
-import { AppScreen } from '../layout/AppScreen';
 import { moderateScale, Radius, Sizes, verticalScale } from '@/theme';
 import { TAB_BAR_CONFIGS } from '@/configs';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export type AppBottomSheetProps = BottomSheetProps & {
   bottomSheetContainerStyle?: StyleProp<ViewStyle>;
-} & {
-  screenProps?: AppScreen;
+  scrollable?: boolean;
 };
 export const AppBottomSheet = forwardRef<BottomSheet, AppBottomSheetProps>(
   (
     {
       children,
       bottomSheetContainerStyle,
+      scrollable = false,
       index = -1,
       enablePanDownToClose = true,
       keyboardBehavior = 'interactive',
       keyboardBlurBehavior = 'restore',
       android_keyboardInputMode = 'adjustPan',
-      screenProps,
       ...bottomSheetProps
     },
     ref,
@@ -47,6 +46,25 @@ export const AppBottomSheet = forwardRef<BottomSheet, AppBottomSheetProps>(
       ),
       [],
     );
+
+    const containerStyle = [
+      styles.contentContainer,
+      { paddingBottom: bottomInset },
+      bottomSheetContainerStyle,
+    ];
+
+    const Container = scrollable ? (
+      <BottomSheetScrollView
+        keyboardShouldPersistTaps="handled"
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={containerStyle}
+      >
+        {children}
+      </BottomSheetScrollView>
+    ) : (
+      <BottomSheetView style={containerStyle}>{children}</BottomSheetView>
+    );
+
     return (
       <BottomSheet
         ref={ref}
@@ -60,15 +78,7 @@ export const AppBottomSheet = forwardRef<BottomSheet, AppBottomSheetProps>(
         backdropComponent={renderBackdrop}
         {...bottomSheetProps}
       >
-        <BottomSheetView
-          style={[
-            styles.contentContainer,
-            { paddingBottom: bottomInset },
-            bottomSheetContainerStyle,
-          ]}
-        >
-          {children}
-        </BottomSheetView>
+        {Container}
       </BottomSheet>
     );
   },

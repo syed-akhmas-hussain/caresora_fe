@@ -32,77 +32,73 @@ export const StaffCard = ({
       };
 
   return (
-    <Card style={styles.card} onPress={() => {}}>
+    <Card
+      btnConfig={{
+        onPress: () => {},
+      }}
+      style={styles.card}
+    >
       <AppRow justifyContent="space-between" rowStyle={styles.fullWidth}>
-        <AppRow>
-          <View
-            style={[
-              styles.nameBadge,
-              {
-                backgroundColor: nameBadgeColors.backgroundColor,
-                borderColor: nameBadgeColors.borderColor,
-              },
-            ]}
+        <View
+          style={[
+            styles.nameBadge,
+            {
+              backgroundColor: nameBadgeColors.backgroundColor,
+              borderColor: nameBadgeColors.borderColor,
+            },
+          ]}
+        >
+          <AppText.SectionHeading
+            style={[styles.abbreviatedName, { color: nameBadgeColors.color }]}
           >
-            <AppText.SectionHeading
-              style={[styles.abbreviatedName, { color: nameBadgeColors.color }]}
-            >
-              {getFirstLetter(name)}
-            </AppText.SectionHeading>
-          </View>
-
-          <AppColumn columnStyle={styles.detailsContainer}>
-            <AppRow>
-              <AppText.SectionHeading style={styles.nameText}>
-                {name}
-              </AppText.SectionHeading>
-
-              <AppBadge
-                style={[
-                  {
-                    backgroundColor: nameBadgeColors.backgroundColor,
-                    borderColor: nameBadgeColors.borderColor,
-                  },
-                ]}
-                textColor={nameBadgeColors.color}
-              >
-                {isClockedIn ? 'On Duty' : 'Off Duty'}
-              </AppBadge>
-            </AppRow>
-
-            <AppRow gap={4}>
-              <AppIcon
-                name="BriefcaseMedical"
-                color={styles.attendanceText.color}
-              />
-              <AppText.Caption style={styles.shiftText}>
-                {`${shift} ${personType}`}
-              </AppText.Caption>
-              <AppDivider orientation="vertical" />
-
-              <AppIcon name="Clock" color={styles.attendanceText.color} />
-              <AppText.Caption style={styles.shiftText}>
-                {shiftTime}
-              </AppText.Caption>
-            </AppRow>
-
-            <AppDivider />
-
-            <AppRow>
-              <AppIcon
-                name="CalendarDays"
-                color={styles.attendanceText.color}
-              />
-              <AppText.Caption style={styles.shiftText}>
-                {`${isClockedIn ? 'Clocked In' : 'Last Out'} ${attendanceTime}`}
-              </AppText.Caption>
-            </AppRow>
-          </AppColumn>
-        </AppRow>
-        {/* right icon */}
-        <View style={styles.rightArrow}>
-          <AppIcon name="ChevronRight" size={'xl'} />
+            {getFirstLetter(name)}
+          </AppText.SectionHeading>
         </View>
+
+        <AppColumn columnStyle={styles.detailsContainer}>
+          <AppRow justifyContent="space-evenly">
+            <AppText.SectionHeading style={styles.nameText}>
+              {name}
+            </AppText.SectionHeading>
+
+            <AppBadge
+              style={[
+                {
+                  backgroundColor: nameBadgeColors.backgroundColor,
+                  borderColor: nameBadgeColors.borderColor,
+                },
+              ]}
+              textColor={nameBadgeColors.color}
+            >
+              {isClockedIn ? 'On Duty' : 'Off Duty'}
+            </AppBadge>
+          </AppRow>
+
+          <AppRow gap={4} justifyContent="space-evenly">
+            <AppIcon
+              name="BriefcaseMedical"
+              color={styles.attendanceText.color}
+            />
+            <AppText.Caption style={styles.shiftText}>
+              {`${shift} ${personType}`}
+            </AppText.Caption>
+            <AppDivider orientation="vertical" />
+
+            <AppIcon name="Clock" color={styles.attendanceText.color} />
+            <AppText.Caption style={styles.shiftText}>
+              {shiftTime}
+            </AppText.Caption>
+          </AppRow>
+
+          <AppDivider />
+
+          <AppRow justifyContent="space-evenly">
+            <AppIcon name="CalendarDays" color={styles.attendanceText.color} />
+            <AppText.Caption style={styles.shiftText}>
+              {`${isClockedIn ? 'Clocked In' : 'Last Out'} ${attendanceTime}`}
+            </AppText.Caption>
+          </AppRow>
+        </AppColumn>
       </AppRow>
     </Card>
   );
@@ -110,20 +106,23 @@ export const StaffCard = ({
 
 const styles = StyleSheet.create({
   card: {
-    alignItems: 'flex-start',
+    gap: 1,
   },
   fullWidth: {
     width: '100%',
+    justifyContent: 'space-evenly',
   },
   nameBadge: {
     padding: moderateScale(Sizes.sm),
     borderRadius: 999,
+    flexShrink: 0,
   },
   abbreviatedName: {
     color: Colors.status.success,
   },
   detailsContainer: {
     gap: verticalScale(Sizes._2xs),
+    flex: 1,
   },
   nameText: {
     fontWeight: 'bold',

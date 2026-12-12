@@ -23,18 +23,21 @@ export const FField = <TFielsValues extends FieldValues>({
           name={name}
           control={control}
           rules={rules}
-          render={({ field: { ref, value, onChange, onBlur }, fieldState }) => (
-            <Component
-              {...rest}
-              ref={ref}
-              fieldContainerRef={fieldRef}
-              label={rest?.label ?? formatFieldLabel(name)}
-              value={value}
-              onChange={onChange}
-              onBlur={onBlur}
-              error={fieldState.error?.message}
-            />
-          )}
+          render={({ field: { ref, value, onChange, onBlur }, fieldState }) => {
+            console.log(`Form field: ${name}: ${value}`);
+            return (
+              <Component
+                {...rest}
+                ref={ref}
+                fieldContainerRef={fieldRef}
+                label={rest?.label ?? formatFieldLabel(name)}
+                value={value}
+                onChange={onChange}
+                onBlur={onBlur}
+                error={fieldState.error?.message}
+              />
+            );
+          }}
         />
       </View>
     </FieldProvider>

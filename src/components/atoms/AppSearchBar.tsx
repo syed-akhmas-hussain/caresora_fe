@@ -9,7 +9,6 @@ export type AppSearchBarProps = Omit<ATextInputProps, 'keyboardType'> & {
 export const AppSearchBar = forwardRef<TextInput, AppSearchBarProps>(
   ({ label = 'Search Bar', withForm = false, ...rest }, ref) => {
     const handleClear = () => {
-      console.log('right icon pressed');
       rest?.onChange?.('');
     };
     const Wrapper = withForm ? ATextInput : AppTextField;

@@ -1,8 +1,8 @@
-import {} from './LogCard';
-import { LogCardProps, PatientMockData } from './types';
+import { LogCardProps, PatientData } from './types';
 
-export const mock_data: PatientMockData = {
+export const mock_data: PatientData = {
   patient: {
+    id: 1,
     name: 'Tariq Mahmood',
     bloodGroup: 'O+',
     age: 74,
@@ -30,10 +30,11 @@ export const patientLogs: PatientLog[] = [
     author: 'Nurse Nadia',
     timestamp: 'Today, 08:15 AM',
     vitals: [
-      { label: 'BP', value: '128/82' },
-      { label: 'Temp', value: '98.4°F' },
-      { label: 'SpO2', value: '97%' },
-      { label: 'Pulse', value: '74 bpm' },
+      { label: 'Systolic', value: 128 },
+      { label: 'Diastolic', value: 82 },
+      { label: 'Temp', value: 98.4 },
+      { label: 'SpO2', value: 97 },
+      { label: 'Pulse', value: 74 },
     ],
     description:
       'Morning vitals stable. Patient ate full breakfast and took morning antihypertensive.',
@@ -60,10 +61,11 @@ export const patientLogs: PatientLog[] = [
     author: 'Nurse Ayesha',
     timestamp: 'Today, 12:30 PM',
     vitals: [
-      { label: 'BP', value: '135/85' },
-      { label: 'Temp', value: '99.1°F' },
-      { label: 'SpO2', value: '96%' },
-      { label: 'Pulse', value: '82 bpm' },
+      { label: 'Systolic', value: 135 },
+      { label: 'Diastolic', value: 85 },
+      { label: 'Temp', value: 99.1 },
+      { label: 'SpO2', value: 96 },
+      { label: 'Pulse', value: 82 },
     ],
     description:
       'Slightly elevated temperature observed. Patient resting comfortably.',
@@ -81,10 +83,11 @@ export const patientLogs: PatientLog[] = [
     author: 'Nurse Sarah',
     timestamp: 'Yesterday, 07:45 AM',
     vitals: [
-      { label: 'BP', value: '122/78' },
-      { label: 'Temp', value: '98.2°F' },
-      { label: 'SpO2', value: '98%' },
-      { label: 'Pulse', value: '70 bpm' },
+      { label: 'Systolic', value: 122 },
+      { label: 'Diastolic', value: 78 },
+      { label: 'Temp', value: 98.2 },
+      { label: 'SpO2', value: 98 },
+      { label: 'Pulse', value: 70 },
     ],
     description:
       'Patient woke up feeling refreshed. All morning readings within normal range.',
@@ -103,10 +106,11 @@ export const patientLogs: PatientLog[] = [
     author: 'Nurse Nadia',
     timestamp: 'Yesterday, 03:15 PM',
     vitals: [
-      { label: 'BP', value: '130/84' },
-      { label: 'Temp', value: '98.6°F' },
-      { label: 'SpO2', value: '97%' },
-      { label: 'Pulse', value: '76 bpm' },
+      { label: 'Systolic', value: 130 },
+      { label: 'Diastolic', value: 84 },
+      { label: 'Temp', value: 98.6 },
+      { label: 'SpO2', value: 97 },
+      { label: 'Pulse', value: 76 },
     ],
     description:
       'Routine afternoon assessment completed. Patient comfortable and responsive.',
@@ -125,10 +129,11 @@ export const patientLogs: PatientLog[] = [
     author: 'Nurse Ayesha',
     timestamp: 'Yesterday, 08:30 PM',
     vitals: [
-      { label: 'BP', value: '140/90' },
-      { label: 'Temp', value: '98.9°F' },
-      { label: 'SpO2', value: '96%' },
-      { label: 'Pulse', value: '88 bpm' },
+      { label: 'Systolic', value: 140 },
+      { label: 'Diastolic', value: 90 },
+      { label: 'Temp', value: 98.9 },
+      { label: 'SpO2', value: 96 },
+      { label: 'Pulse', value: 88 },
     ],
     description:
       'Blood pressure slightly elevated. Rechecked after rest and recorded for monitoring.',
@@ -147,10 +152,11 @@ export const patientLogs: PatientLog[] = [
     author: 'Nurse Sarah',
     timestamp: 'Today, 04:15 PM',
     vitals: [
-      { label: 'BP', value: '126/80' },
-      { label: 'Temp', value: '98.5°F' },
-      { label: 'SpO2', value: '98%' },
-      { label: 'Pulse', value: '72 bpm' },
+      { label: 'Systolic', value: 126 },
+      { label: 'Diastolic', value: 80 },
+      { label: 'Temp', value: 98.5 },
+      { label: 'SpO2', value: 98 },
+      { label: 'Pulse', value: 72 },
     ],
     description:
       'Afternoon vitals recorded. Patient had adequate fluid intake throughout the day.',
@@ -169,10 +175,11 @@ export const patientLogs: PatientLog[] = [
     author: 'Nurse Nadia',
     timestamp: 'Today, 07:00 PM',
     vitals: [
-      { label: 'BP', value: '124/79' },
-      { label: 'Temp', value: '98.3°F' },
-      { label: 'SpO2', value: '97%' },
-      { label: 'Pulse', value: '75 bpm' },
+      { label: 'Systolic', value: 124 },
+      { label: 'Diastolic', value: 79 },
+      { label: 'Temp', value: 98.3 },
+      { label: 'SpO2', value: 97 },
+      { label: 'Pulse', value: 75 },
     ],
     description: 'Evening assessment completed. No unusual symptoms reported.',
   },
@@ -190,10 +197,11 @@ export const patientLogs: PatientLog[] = [
     author: 'Nurse Ayesha',
     timestamp: 'Yesterday, 11:00 AM',
     vitals: [
-      { label: 'BP', value: '118/76' },
-      { label: 'Temp', value: '98.1°F' },
-      { label: 'SpO2', value: '99%' },
-      { label: 'Pulse', value: '68 bpm' },
+      { label: 'Systolic', value: 118 },
+      { label: 'Diastolic', value: 76 },
+      { label: 'Temp', value: 98.1 },
+      { label: 'SpO2', value: 99 },
+      { label: 'Pulse', value: 68 },
     ],
     description:
       'Patient alert and active. Vital signs recorded within expected range.',
@@ -211,10 +219,11 @@ export const patientLogs: PatientLog[] = [
     author: 'Nurse Sarah',
     timestamp: 'Today, 06:30 AM',
     vitals: [
-      { label: 'BP', value: '132/84' },
-      { label: 'Temp', value: '98.7°F' },
-      { label: 'SpO2', value: '96%' },
-      { label: 'Pulse', value: '80 bpm' },
+      { label: 'Systolic', value: 132 },
+      { label: 'Diastolic', value: 84 },
+      { label: 'Temp', value: 98.7 },
+      { label: 'SpO2', value: 96 },
+      { label: 'Pulse', value: 80 },
     ],
     description:
       'Early morning vitals checked before breakfast. Patient reported mild fatigue.',
@@ -233,10 +242,11 @@ export const patientLogs: PatientLog[] = [
     author: 'Nurse Nadia',
     timestamp: 'Yesterday, 05:45 PM',
     vitals: [
-      { label: 'BP', value: '125/81' },
-      { label: 'Temp', value: '98.4°F' },
-      { label: 'SpO2', value: '98%' },
-      { label: 'Pulse', value: '73 bpm' },
+      { label: 'Systolic', value: 125 },
+      { label: 'Diastolic', value: 81 },
+      { label: 'Temp', value: 98.4 },
+      { label: 'SpO2', value: 98 },
+      { label: 'Pulse', value: 73 },
     ],
     description:
       'Patient completed evening walk. No shortness of breath or dizziness reported.',
@@ -255,10 +265,11 @@ export const patientLogs: PatientLog[] = [
     author: 'Nurse Ayesha',
     timestamp: 'Yesterday, 06:30 AM',
     vitals: [
-      { label: 'BP', value: '136/86' },
-      { label: 'Temp', value: '99.0°F' },
-      { label: 'SpO2', value: '95%' },
-      { label: 'Pulse', value: '84 bpm' },
+      { label: 'Systolic', value: 136 },
+      { label: 'Diastolic', value: 86 },
+      { label: 'Temp', value: 99.0 },
+      { label: 'SpO2', value: 95 },
+      { label: 'Pulse', value: 84 },
     ],
     description:
       'Patient reported mild headache. Readings documented and nurse supervisor informed.',
@@ -276,10 +287,11 @@ export const patientLogs: PatientLog[] = [
     author: 'Nurse Sarah',
     timestamp: 'Today, 11:45 AM',
     vitals: [
-      { label: 'BP', value: '120/78' },
-      { label: 'Temp', value: '98.2°F' },
-      { label: 'SpO2', value: '99%' },
-      { label: 'Pulse', value: '69 bpm' },
+      { label: 'Systolic', value: 120 },
+      { label: 'Diastolic', value: 78 },
+      { label: 'Temp', value: 98.2 },
+      { label: 'SpO2', value: 99 },
+      { label: 'Pulse', value: 69 },
     ],
     description:
       'Follow-up assessment completed. Patient comfortable and resting.',

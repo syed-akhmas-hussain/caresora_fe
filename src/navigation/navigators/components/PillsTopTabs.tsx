@@ -20,15 +20,8 @@ export const PillTabs = <T extends string>({
   pillHeaderComponent,
   btnTitle,
   onBtnPress,
-  openBottomSheet,
-  closeBottomSheet,
-  onSearchSubmit,
+  ...props
 }: PillTabProps<T>) => {
-  const filterProps = {
-    openBottomSheet,
-    closeBottomSheet,
-    onSearchSubmit,
-  };
   return (
     <AppColumn columnStyle={styles.columnStyle}>
       <BlurView
@@ -67,7 +60,7 @@ export const PillTabs = <T extends string>({
           />
         )}
       </AppRow>
-      <Filters {...filterProps} />
+      <Filters {...props} />
     </AppColumn>
   );
 };

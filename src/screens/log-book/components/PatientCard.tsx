@@ -1,21 +1,15 @@
-import {
-  AppBadge,
-  AppColumn,
-  AppDivider,
-  AppIconButton,
-  AppRow,
-  AppText,
-} from '@/components/atoms';
+import { AppBadge, AppDivider, AppRow, AppText } from '@/components/atoms';
 import { Colors, moderateScale, Sizes } from '@/theme';
 import { appendOpacity, getFirstLetter } from '@/utils/utils';
 import { StyleSheet, View } from 'react-native';
 import { mock_data } from './mockData';
 import { PropertyMappedCard } from './ProprtyMappedCard';
 import { Card } from '@/components/molecules/common';
+import { PatientCardProps } from './types';
 
-export const PatientCard = () => {
+export const PatientCard = ({ onPress }: PatientCardProps) => {
   return (
-    <Card>
+    <Card btnConfig={{ onPress }}>
       <AppRow justifyContent="space-between" rowStyle={styles.fullWidth}>
         {/*badge and details */}
         <View style={styles.nameBadge}>
@@ -25,39 +19,19 @@ export const PatientCard = () => {
         </View>
 
         <AppText.LargeHeading>{mock_data.patient.name}</AppText.LargeHeading>
-        {/*Edit icon */}
-        <AppIconButton
-          iconName="Edit"
-          onPress={() => {}}
-          borderless
-          containerStyle={styles.editIcon}
-        />
+        <AppBadge
+          color={appendOpacity(Colors.status.error, 0.1)}
+          textColor={Colors.status.error}
+        >
+          {mock_data.patient.bloodGroup}
+        </AppBadge>
+        <AppBadge color={Colors.text.disabled} textColor={Colors.text.primary}>
+          {mock_data.patient.age} yrs
+        </AppBadge>
       </AppRow>
-
-      <AppRow justifyContent="space-between">
-        <AppRow>
-          <AppColumn>
-            {/* patient details */}
-            <AppRow>
-              <AppBadge
-                color={appendOpacity(Colors.status.error, 0.1)}
-                textColor={Colors.status.error}
-              >
-                {mock_data.patient.bloodGroup}
-              </AppBadge>
-              <AppBadge
-                color={Colors.text.disabled}
-                textColor={Colors.text.primary}
-              >
-                {mock_data.patient.age} yrs
-              </AppBadge>
-            </AppRow>
-            <AppText.Caption numberOfLines={2}>
-              {mock_data.patient.disease}
-            </AppText.Caption>
-          </AppColumn>
-        </AppRow>
-      </AppRow>
+      <AppText.Caption numberOfLines={2}>
+        {mock_data.patient.disease}
+      </AppText.Caption>
 
       <AppDivider />
 
@@ -97,10 +71,5 @@ const styles = StyleSheet.create({
   },
   abreviatedName: {
     color: Colors.status.success,
-  },
-  editIcon: {
-    backgroundColor: Colors.text.disabled,
-    borderRadius: moderateScale(Sizes.sm),
-    padding: moderateScale(Sizes._2xs),
   },
 });

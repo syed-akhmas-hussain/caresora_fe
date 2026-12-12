@@ -28,7 +28,7 @@ export const FilterBottomSheet = <T extends FieldValues>({
           fields={fields}
           onSubmit={onSubmit}
           submitBtn={{ title: 'Apply Filters' }}
-          clearBtn={{ title: 'Reset Filters' }}
+          clearBtn={{ title: 'Clear' }}
         />
       </HandleLayoutProvider>
     </ScrollProvider>

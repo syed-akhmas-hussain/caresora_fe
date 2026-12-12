@@ -61,3 +61,18 @@ export const getFirstLetter = (name: string) => {
     .join('');
   return `${abriviated[0]}${abriviated[1]}`;
 };
+
+export const rangeChecker = (
+  val: number | undefined,
+  min: number,
+  max: number,
+) => {
+  if (!val) return;
+  return val >= min && val <= max;
+};
+
+export const generateRangeErrorMsg = (
+  field: string,
+  min: number,
+  max: number,
+) => `Enter a valid ${field} number from ${min} to ${max}`;

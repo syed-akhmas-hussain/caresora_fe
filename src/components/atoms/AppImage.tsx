@@ -67,12 +67,6 @@ export const AppImage = forwardRef<Image, AppImageProps>(
       },
       [propsOnError],
     );
-    console.log('IMAGE DEBUG', {
-      radius,
-      style,
-      hasSource,
-      displaySource,
-    });
 
     const resolvedRadius =
       typeof radius === 'number' ? radius : moderateScale(Sizes[radius]);

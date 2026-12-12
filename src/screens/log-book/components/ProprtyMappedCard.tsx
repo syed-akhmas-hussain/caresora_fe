@@ -7,7 +7,7 @@ import { Card } from '@/components/molecules/common';
 export const PropertyMappedCard = ({
   name,
   properties,
-  fullWidth = false,
+  ..._
 }: PropertyMappedCardType) => {
   const itemsCount =
     properties.length > 1 ? `+${properties.length - 1} more` : '';

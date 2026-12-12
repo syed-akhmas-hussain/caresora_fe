@@ -40,7 +40,8 @@ export const ScrollableContent = ({
         <View
           ref={contentRef}
           style={[
-            styles.contentContainer,
+            styles.innerContent,
+            containerStyle,
             gap !== undefined && { gap: verticalScale(gap) },
             {
               paddingTop: verticalScale(paddingTop),
@@ -65,6 +66,11 @@ const styles = StyleSheet.create({
     paddingHorizontal: moderateScale(Sizes._2xs),
     paddingVertical: verticalScale(Sizes.sm),
     //if u add padding , then it will effect other screens
+  },
+  innerContent: {
+    gap: verticalScale(Sizes.lg),
+    paddingHorizontal: moderateScale(Sizes._2xs),
+    paddingVertical: verticalScale(Sizes.sm),
   },
   overflow: {
     overflow: 'hidden',

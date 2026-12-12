@@ -1,4 +1,8 @@
-import { AppColumn, AppPressable, AppPressableProps } from '@/components/atoms';
+import {
+  AppColumn,
+  AppIconButton,
+  AppIconButtonProps,
+} from '@/components/atoms';
 import { Colors, moderateScale, Sizes } from '@/theme';
 import { ReactNode } from 'react';
 import { StyleSheet, ViewProps } from 'react-native';
@@ -6,21 +10,24 @@ import { StyleSheet, ViewProps } from 'react-native';
 type CardProps = {
   children: ReactNode;
   style?: ViewProps['style'];
-  onPress?: AppPressableProps['onPress'];
+  btnConfig?: AppIconButtonProps;
 };
-export const Card = ({ children, style, onPress, ...props }: CardProps) => {
-  const Wrapper = onPress ? AppPressable : AppColumn;
-  const styleProp = onPress
-    ? {
-        style: [styles.columnStyle, style],
-      }
-    : {
-        columnStyle: [styles.columnStyle, style],
-      };
+export const Card = ({ children, style, btnConfig }: CardProps) => {
   return (
-    <Wrapper {...styleProp} {...props}>
+    <AppColumn columnStyle={[styles.columnStyle, style]}>
+      {btnConfig?.onPress && (
+        <AppIconButton
+          iconName="ChevronRight"
+          iconSize={20}
+          borderless
+          iconColor={Colors.badge.neutral.text}
+          {...btnConfig}
+          onPress={btnConfig?.onPress}
+          containerStyle={[styles.btn, btnConfig?.containerStyle]}
+        />
+      )}
       {children}
-    </Wrapper>
+    </AppColumn>
   );
 };
 
@@ -32,5 +39,8 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.surface,
     padding: moderateScale(Sizes.sm),
     flexGrow: 1,
+  },
+  btn: {
+    alignSelf: 'flex-end',
   },
 });

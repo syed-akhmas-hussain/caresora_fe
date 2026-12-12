@@ -62,5 +62,11 @@ export type APhoneInputProps = Omit<
     value?: PhoneNumber;
   } & FieldContainerRef;
 export type APasswordInputProps = Omit<ATextInputProps, 'keyboardType'>;
-export type ANumberInputProps = APasswordInputProps;
+export type ANumberInputProps = Omit<
+  APasswordInputProps,
+  'value' | 'onChange'
+> & {
+  value?: number;
+  onChange?: (val: number | undefined) => void;
+};
 export type AEmailInputProps = APasswordInputProps;

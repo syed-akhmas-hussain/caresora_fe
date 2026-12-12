@@ -26,7 +26,7 @@ export const ATextInput = forwardRef<TextInput, ATextInputProps>(
         helperText={helperText}
         containerStyles={[styles.container, styles.fullWidth, containerStyle]}
       >
-        <AppTextField {...rest} />
+        <AppTextField ref={_ref} {...rest} />
       </FeildWrapper>
     );
   },

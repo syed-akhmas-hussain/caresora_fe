@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { LayoutChangeEvent, SectionList } from 'react-native';
 import { PatientLog, patientLogs } from './components';
-import { BottomSheetFilter } from './LogBook';
 import { Fields } from '@/components/molecules/form';
 import { SearchText } from '@/components/molecules/common';
+import { LogBookFilterType } from './schema/logBookFilters.schema';
 
 export const TABS = ['All', 'Vitals', 'Medication'] as const;
 export type Tab = (typeof TABS)[number];
@@ -12,6 +12,7 @@ export const useLogBook = (logsData: PatientLog[] = patientLogs) => {
   const sectionListRef = useRef<SectionList<PatientLog>>(null);
   const patientCardHeight = useRef(0);
   const [tab, setTab] = useState<Tab>('All');
+  const [selectedLog, setSelectedLog] = useState<PatientLog | null>(null);
 
   useEffect(() => {
     if (!patientCardHeight.current) return;
@@ -22,6 +23,7 @@ export const useLogBook = (logsData: PatientLog[] = patientLogs) => {
     });
   }, [tab]);
 
+  //do below thing by query using react query
   const data =
     tab.toLowerCase() === 'all'
       ? logsData
@@ -38,9 +40,7 @@ export const useLogBook = (logsData: PatientLog[] = patientLogs) => {
     },
   ];
 
-  const onBtnPress = () => {};
-
-  const logBookFilterDefaultValues: BottomSheetFilter = {
+  const logBookFilterDefaultValues: LogBookFilterType = {
     startDate: undefined,
     endDate: undefined,
   };
@@ -61,20 +61,18 @@ export const useLogBook = (logsData: PatientLog[] = patientLogs) => {
         },
       ],
     },
-  ] satisfies Fields<BottomSheetFilter>[];
+  ] satisfies Fields<LogBookFilterType>[];
 
-  const onFilterSubmit = (data: BottomSheetFilter) => {
-    console.log(data.startDate instanceof Date); // true?
-    console.log(data.endDate instanceof Date); // true?
+  const onFilterSubmit = (d: LogBookFilterType) => {
     const payload = {
-      startDate: data.startDate?.toISOString(),
-      endDate: data.endDate?.toISOString(),
+      startDate: d.startDate?.toISOString(),
+      endDate: d.endDate?.toISOString(),
     };
     console.log('PAYLOAD: ', payload);
   };
 
-  const onSearchSubmit = (data: SearchText) => {
-    console.log(data);
+  const onSearchSubmit = (searchTxt: SearchText) => {
+    console.log(searchTxt);
   };
 
   return {
@@ -83,10 +81,11 @@ export const useLogBook = (logsData: PatientLog[] = patientLogs) => {
     sectionListRef,
     sections,
     onLayout,
-    onBtnPress,
     logBookFilterDefaultValues,
     logBookFilterFields,
     onFilterSubmit,
     onSearchSubmit,
+    selectedLog,
+    setSelectedLog,
   };
 };

@@ -1,3 +1,5 @@
+import { AppPressableProps } from '@/components/atoms';
+
 export type personContact = {
   name: string;
   contact: string;
@@ -6,12 +8,13 @@ export type emergencyContacts = personContact & {
   relation: string;
 };
 export type patientData = {
+  id: string | number;
   name: string;
   bloodGroup: string;
   age: number;
   disease: string;
 };
-export type PatientMockData = {
+export type PatientData = {
   patient: patientData;
   allergies: string[];
   physician: personContact[];
@@ -22,10 +25,30 @@ export type PropertyMappedCardType = {
   properties: string[] | personContact[] | emergencyContacts[];
   fullWidth?: boolean;
 };
+
+export enum VITAL_LABELS {
+  SYSTOLIC = 'Systolic',
+  DIASTOLIC = 'Diastolic',
+  TEMP = 'Temp',
+  SPO2 = 'SpO2',
+  PULSE = 'Pulse',
+}
+
+export type VitalLabel = `${VITAL_LABELS}`;
+
+export type Vital = {
+  label: VitalLabel;
+  value: number;
+};
 export type LogCardProps = Record<
   'author' | 'timestamp' | 'description',
   string
 > & {
   type: 'Vitals' | 'Medication';
-  vitals?: Record<'label' | 'value', string>[];
+  vitals?: Vital[];
+  onPress?: AppPressableProps['onPress'];
+};
+
+export type PatientCardProps = {
+  onPress: () => void;
 };

@@ -7,6 +7,7 @@ import { StyleSheet } from 'react-native';
 import { onErrorGeneral } from '@/utils/utils';
 import { useHandleLayout } from '@/hooks/useHandleLayout';
 import { useScroll } from '@/hooks/useScroll';
+import { useEffect, useMemo } from 'react';
 
 export const DynamicForm = <
   TFieldValues extends FieldValues,
@@ -28,6 +29,18 @@ export const DynamicForm = <
     mode: 'onChange',
   });
 
+  useEffect(() => {
+    methods.reset(defaultValues);
+  }, [defaultValues, methods]);
+
+  const values = methods.watch();
+
+  const resolvedFields = useMemo(
+    () =>
+      typeof fields === 'function' ? fields(values as TFieldValues) : fields,
+    [fields, values],
+  );
+
   const onPressOfSubmit = methods.handleSubmit(onSubmit, errors => {
     onErrorGeneral(errors, fieldPositions, scrollRef);
     onError?.(errors);
@@ -44,7 +57,7 @@ export const DynamicForm = <
   );
   return (
     <FormProvider {...methods}>
-      {fields.map((field, index) => {
+      {resolvedFields.map((field, index) => {
         if ('layout' in field) {
           return (
             <AppRow key={index} rowStyle={styles.rowStyle}>

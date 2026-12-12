@@ -50,7 +50,9 @@ export type FormConfig<
   TOutput extends FieldValues,
 > = {
   schema: z.ZodType<TOutput, TFieldValues>;
-  fields: Fields<TFieldValues>[];
+  fields:
+    | Fields<TFieldValues>[]
+    | ((values: TFieldValues) => Fields<TFieldValues>[]);
   defaultValues: DefaultValues<TFieldValues>;
   onSubmit: (data: TOutput) => void;
   onError?: (errors?: FieldErrors<TFieldValues>) => void;

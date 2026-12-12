@@ -32,6 +32,7 @@ import PlusSvg from './plus.svg';
 import SearchSvg from './search.svg';
 import SettingsSvg from './settings.svg';
 import StaffSvg from './staff.svg';
+import TrashSvg from './trash.svg';
 import WarningSvg from './warning.svg';
 import XSvg from './x.svg';
 
@@ -62,6 +63,7 @@ const Plus = createIcon(PlusSvg);
 const Search = createIcon(SearchSvg);
 const Settings = createIcon(SettingsSvg);
 const Staff = createIcon(StaffSvg);
+const Trash = createIcon(TrashSvg);
 const Warning = createIcon(WarningSvg);
 const X = createIcon(XSvg);
 
@@ -93,6 +95,7 @@ export const Icons = {
   Search,
   Settings,
   Staff,
+  Trash,
   Warning,
   X,
 } as const;
@@ -125,5 +128,6 @@ export type IconName =
   | 'Search'
   | 'Settings'
   | 'Staff'
+  | 'Trash'
   | 'Warning'
   | 'X';

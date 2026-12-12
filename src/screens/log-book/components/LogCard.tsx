@@ -1,7 +1,12 @@
 import { StyleSheet } from 'react-native';
-import { AppBadge, AppRow, AppText } from '@/components/atoms';
+import {
+  AppBadge,
+  AppIconButtonProps,
+  AppRow,
+  AppText,
+} from '@/components/atoms';
 import { Colors, moderateScale, Sizes } from '@/theme';
-import { LogCardProps } from './types';
+import { LogCardProps, VITAL_LABELS } from './types';
 import { Card } from '@/components/molecules/common';
 
 const badgeColorMap = {
@@ -15,16 +20,38 @@ const badgeColorMap = {
   },
 } as const;
 
+export const getVitalSuffix = (label: string) => {
+  switch (label) {
+    case VITAL_LABELS.SYSTOLIC:
+    case VITAL_LABELS.DIASTOLIC:
+      return ' mmHg';
+    case VITAL_LABELS.TEMP:
+      return ' °F';
+    case VITAL_LABELS.SPO2:
+      return ' %';
+    case VITAL_LABELS.PULSE:
+      return ' bpm';
+    default:
+      return '';
+  }
+};
+
 export const LogCard = ({
   type,
   author,
   timestamp,
   description,
   vitals = [],
+  onPress,
 }: LogCardProps) => {
-  console.log(vitals);
+  const btnConfig: AppIconButtonProps = {
+    onPress,
+    iconName: 'Edit',
+    iconSize: 20,
+    iconShape: 'circle',
+  };
   return (
-    <Card>
+    <Card btnConfig={btnConfig}>
       <AppRow justifyContent="space-between" rowStyle={styles.header}>
         <AppRow>
           <AppBadge
@@ -50,7 +77,7 @@ export const LogCard = ({
             style={styles.vitalBadge}
             key={label}
           >
-            {`${label}: ${value}`}
+            {`${label}: ${value}${getVitalSuffix(label)}`}
           </AppBadge>
         ))}
       </AppRow>

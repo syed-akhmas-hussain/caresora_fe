@@ -1,24 +1,37 @@
-import { AppColumn, AppRow, AppText } from '@/components/atoms';
+import {
+  AppColumn,
+  AppIconButtonProps,
+  AppRow,
+  AppText,
+} from '@/components/atoms';
 import { Colors, Sizes, verticalScale } from '@/theme';
 import { StyleSheet } from 'react-native';
 import { FinanceLogCardProps } from './types';
 import { Card } from '@/components/molecules/common';
+import { formatDateTime } from '@/utils/utils';
 
 export const FinanceLogCard = ({
   logType,
   logDetails,
   date,
   amount,
+  onPress,
 }: FinanceLogCardProps) => {
   const isMoneyOut = amount < 0;
   const modifiedAmount = isMoneyOut ? amount * -1 : amount;
+  const btnConfig: AppIconButtonProps = {
+    onPress,
+    iconName: 'Edit',
+    iconSize: 16,
+    iconShape: 'circle',
+  };
   return (
-    <Card>
+    <Card btnConfig={btnConfig}>
       <AppRow rowStyle={styles.container} justifyContent="space-between">
         <AppColumn columnStyle={styles.textContainer}>
           <AppText.Title style={styles.typeText}>{logType}</AppText.Title>
           <AppText.Caption style={styles.detailText}>
-            {logDetails} . {date}
+            {logDetails} .{formatDateTime('date', date)}
           </AppText.Caption>
         </AppColumn>
         <AppText.Label

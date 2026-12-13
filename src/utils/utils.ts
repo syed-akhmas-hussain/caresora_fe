@@ -11,6 +11,9 @@ export const formatDateTime = (
   mode: 'date' | 'time' | 'datetime',
   date: Date,
 ) => {
+  if (!(date instanceof Date) || Number.isNaN(date.getTime())) {
+    return '';
+  }
   return mode === 'date'
     ? date.toLocaleDateString()
     : mode === 'time'

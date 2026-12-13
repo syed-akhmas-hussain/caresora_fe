@@ -10,7 +10,10 @@ import { PillTabs } from '@/navigation/navigators/components';
 import { useAppBottomSheet } from '@/hooks';
 import { TABS, useLogBook } from './useLogBook';
 import { FilterBottomSheet } from '@/components/molecules/common';
-import { logBookFilterSchema } from './schema/logBookFilters.schema';
+import {
+  logBookFilterSchema,
+  LogBookFilterType,
+} from './schema/logBookFilters.schema';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import {
   LOG_BOOK_STACK_SCREENS,
@@ -38,10 +41,14 @@ export const LogBook = ({ navigation }: LogBookProps) => {
     setSelectedLog,
   } = useLogBook();
 
-  const { BottomSheet, openBottomSheet } = useAppBottomSheet({
+  const onSubmit = (data: LogBookFilterType) => {
+    onFilterSubmit(data);
+    closeBottomSheet?.();
+  };
+  const { BottomSheet, openBottomSheet, closeBottomSheet } = useAppBottomSheet({
     children: (
       <FilterBottomSheet
-        onSubmit={onFilterSubmit}
+        onSubmit={onSubmit}
         schema={logBookFilterSchema}
         defaultValues={logBookFilterDefaultValues}
         fields={logBookFilterFields}
@@ -50,11 +57,15 @@ export const LogBook = ({ navigation }: LogBookProps) => {
   });
 
   //create same sheet for edit and update, if logData is null the its add else delete
-  const { BottomSheet: LogCardEditSheet, openBottomSheet: openLogCardSheet } =
-    useAppBottomSheet({
-      children: <LogCardEdit logData={selectedLog} />,
-      scrollable: true,
-    });
+  const closeSheeet = () => closeLogCardSheet();
+  const {
+    BottomSheet: LogCardEditSheet,
+    openBottomSheet: openLogCardSheet,
+    closeBottomSheet: closeLogCardSheet,
+  } = useAppBottomSheet({
+    children: <LogCardEdit logData={selectedLog} closeSheeet={closeSheeet} />,
+    scrollable: true,
+  });
 
   const onOpenLogCardSheet = (log: PatientLog | null = null) => {
     setSelectedLog(log);
@@ -70,13 +81,14 @@ export const LogBook = ({ navigation }: LogBookProps) => {
       ...mock_data,
     });
 
+  const onBtnPress = () => onOpenLogCardSheet();
   const renderSectionHeader = () => (
     <PillTabs
       tabs={TABS}
       value={tab}
       onChange={setTab}
       btnTitle="Add Entry"
-      onBtnPress={onOpenLogCardSheet}
+      onBtnPress={onBtnPress}
       openBottomSheet={openBottomSheet}
       // onSearchSubmit={onSearchSubmit} ---> use this to have search bar,
       // and bottomsheet for other filters

@@ -25,7 +25,7 @@ export const AppBottomSheet = forwardRef<BottomSheet, AppBottomSheetProps>(
       enablePanDownToClose = true,
       keyboardBehavior = 'interactive',
       keyboardBlurBehavior = 'restore',
-      android_keyboardInputMode = 'adjustPan',
+      android_keyboardInputMode = 'adjustResize',
       ...bottomSheetProps
     },
     ref,
@@ -57,6 +57,7 @@ export const AppBottomSheet = forwardRef<BottomSheet, AppBottomSheetProps>(
       <BottomSheetScrollView
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
+        keyboardDismissMode={'interactive'}
         contentContainerStyle={containerStyle}
       >
         {children}

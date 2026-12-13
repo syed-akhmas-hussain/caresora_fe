@@ -32,12 +32,7 @@ export const StaffCard = ({
       };
 
   return (
-    <Card
-      btnConfig={{
-        onPress: () => {},
-      }}
-      style={styles.card}
-    >
+    <Card style={styles.card}>
       <AppRow justifyContent="space-between" rowStyle={styles.fullWidth}>
         <View
           style={[

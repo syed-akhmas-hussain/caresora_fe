@@ -5,47 +5,24 @@ import { Colors, moderateScale, Sizes, verticalScale } from '@/theme';
 import { StaffHeader } from './components/StaffHeader';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 import { FilterSchema, FilterSchemaForm } from './schema/filterSchema.schema';
-import { Fields } from '@/components/molecules/form';
 import { useAppBottomSheet } from '@/hooks';
 import { FilterBottomSheet } from '@/components/molecules/common';
+import { useStaff } from './useStaff';
+import { InviteStaff } from './BottomSheets/InviteStaff';
 export type StaffParams = {};
 
 export const Staff = (_: StaffParams) => {
-  const filterDefaultValues: FilterSchemaForm = {
-    startDate: undefined,
-    endDate: undefined,
+  const { headerProps, FilterFields, onFilterSubmit, filterDefaultValues } =
+    useStaff();
+
+  const onSubmitPress = (data: FilterSchemaForm) => {
+    closeBottomSheet?.();
+    onFilterSubmit(data);
   };
-
-  const onFilterSubmit = (data: FilterSchemaForm) => {
-    const payload = {
-      startDate: data.startDate?.toISOString(),
-      endDate: data.endDate?.toISOString(),
-    };
-    console.log('PAYLOAD: ', payload);
-  };
-
-  const FilterFields = [
-    {
-      layout: 'row',
-      fields: [
-        {
-          name: 'startDate',
-          fieldType: 'DATE',
-          required: false,
-        },
-        {
-          name: 'endDate',
-          fieldType: 'DATE',
-          required: false,
-        },
-      ],
-    },
-  ] satisfies Fields<FilterSchemaForm>[];
-
-  const { BottomSheet } = useAppBottomSheet({
+  const { BottomSheet, openBottomSheet, closeBottomSheet } = useAppBottomSheet({
     children: (
       <FilterBottomSheet
-        onSubmit={onFilterSubmit}
+        onSubmit={onSubmitPress}
         schema={FilterSchema}
         defaultValues={filterDefaultValues}
         fields={FilterFields}
@@ -53,19 +30,34 @@ export const Staff = (_: StaffParams) => {
     ),
   });
 
-  const headerProps = {
-    onDutyCount: mockData.filter(staff => staff.status.isClockedIn).length,
-    total: mockData.length,
-  };
+  const closeSheet = () => closeInviteStaff?.();
+  const {
+    BottomSheet: InviteStaffSheet,
+    openBottomSheet: openInviteStaff,
+    closeBottomSheet: closeInviteStaff,
+  } = useAppBottomSheet({
+    children: <InviteStaff closeSheet={closeSheet} />,
+  });
+
   const renderItem = ({ item }: ListRenderItemInfo<StaffData>) => (
     <StaffCard key={item?.id} {...item} />
   );
+
+  const ListHeaderComponent = (
+    <StaffHeader
+      {...headerProps}
+      onPress={openInviteStaff}
+      openBottomSheet={openBottomSheet}
+    />
+  );
+
   return (
     <>
       <FlatList
         data={mockData}
         keyExtractor={item => String(item?.id)}
-        ListHeaderComponent={<StaffHeader {...headerProps} />}
+        ListHeaderComponent={ListHeaderComponent}
+        stickyHeaderIndices={[0]}
         renderScrollComponent={props => <KeyboardAwareScrollView {...props} />}
         renderItem={renderItem}
         showsVerticalScrollIndicator={false}
@@ -76,6 +68,7 @@ export const Staff = (_: StaffParams) => {
         removeClippedSubviews
       />
       {BottomSheet}
+      {InviteStaffSheet}
     </>
   );
 };

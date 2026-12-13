@@ -1,4 +1,4 @@
-import { AppIconButton, AppRow } from '@/components/atoms';
+import { AppIconButton, AppRow, AppSearchBarProps } from '@/components/atoms';
 import { Colors, moderateScale, Sizes, verticalScale } from '@/theme';
 import { StyleSheet, View } from 'react-native';
 import { SearchBar, SearchText } from './SearchBar';
@@ -7,12 +7,22 @@ export type FilterProps = {
   openBottomSheet?: () => void;
   closeBottomSheet?: () => void;
   onSearchSubmit?: (s: SearchText) => void;
+  searchbarPlaceholder?: AppSearchBarProps['placeholder'];
 };
 
-export const Filters = ({ openBottomSheet, onSearchSubmit }: FilterProps) => {
+export const Filters = ({
+  openBottomSheet,
+  onSearchSubmit,
+  searchbarPlaceholder,
+}: FilterProps) => {
   return (
     <AppRow rowStyle={styles.container} justifyContent="flex-end">
-      {onSearchSubmit && <SearchBar onSearchSubmit={onSearchSubmit} />}
+      {onSearchSubmit && (
+        <SearchBar
+          onSearchSubmit={onSearchSubmit}
+          placeholder={searchbarPlaceholder}
+        />
+      )}
       <View style={styles.filterButton}>
         <AppIconButton
           iconName="Funnel"

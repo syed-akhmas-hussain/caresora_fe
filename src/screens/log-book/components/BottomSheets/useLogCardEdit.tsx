@@ -18,7 +18,7 @@ export const useLogCardEdit = (logData: PatientLog | null) => {
     };
 
     return {
-      vitals: isEdit ? [logData.type.toLowerCase()] : ['vitals'],
+      vitals: isEdit ? [logData?.type?.toLowerCase()] : [],
       systolic: getDefaultVital(VITAL_LABELS.SYSTOLIC),
       diastolic: getDefaultVital(VITAL_LABELS.DIASTOLIC),
       temp: getDefaultVital(VITAL_LABELS.TEMP),
@@ -64,11 +64,21 @@ export const useLogCardEdit = (logData: PatientLog | null) => {
 
       return [
         baseFields[0],
-        { name: 'systolic', fieldType: 'NUMBER' },
-        { name: 'diastolic', fieldType: 'NUMBER' },
         { name: 'temp', fieldType: 'NUMBER' },
-        { name: 'spo2', fieldType: 'NUMBER' },
-        { name: 'pulse', fieldType: 'NUMBER' },
+        {
+          layout: 'row',
+          fields: [
+            { name: 'systolic', fieldType: 'NUMBER' },
+            { name: 'diastolic', fieldType: 'NUMBER' },
+          ],
+        },
+        {
+          layout: 'row',
+          fields: [
+            { name: 'spo2', fieldType: 'NUMBER' },
+            { name: 'pulse', fieldType: 'NUMBER' },
+          ],
+        },
         baseFields[1],
       ] satisfies Fields<LogCardFormValues>[];
     },

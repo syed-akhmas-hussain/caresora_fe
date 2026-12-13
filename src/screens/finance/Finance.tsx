@@ -1,76 +1,41 @@
 import {
-  LayoutChangeEvent,
   SectionList,
   SectionListRenderItemInfo,
   StyleSheet,
 } from 'react-native';
-import {
-  financeLogs,
-  FinanceHeader,
-  FinanceLogCard,
-  FinanceLogCardProps,
-} from './components';
+import { FinanceHeader, FinanceLog, FinanceLogCard } from './components';
 import { Colors, moderateScale, Sizes, verticalScale } from '@/theme';
 import { PillTabs } from '@/navigation/navigators/components';
-import { useEffect, useRef, useState } from 'react';
 import { FilterSchema, FilterSchemaForm } from './schema';
-import { Fields } from '@/components/molecules/form';
 import { useAppBottomSheet } from '@/hooks';
 import { FilterBottomSheet } from '@/components/molecules/common';
+import { TABS, useFinance } from './useFinance';
+import { FinanceCard } from './BottomSheets/FinanceCard';
 
 export type FinanceParams = {};
 
-const TABS = ['All', 'Money In', 'Money Out'] as const;
-type Tab = (typeof TABS)[number];
-
 export const Finance = (_: FinanceParams) => {
-  const [tab, setTab] = useState<Tab>('All');
-  const sectionListRef = useRef<SectionList<FinanceLogCardProps>>(null);
-  const headerHeightRef = useRef(0);
+  const {
+    onFilterSubmit,
+    filterDefaultValues,
+    FilterFields,
+    tab,
+    setTab,
+    sectionListRef,
+    sections,
+    onLayout,
+    selectedLog,
+    setSelectedLog,
+  } = useFinance();
 
-  useEffect(() => {
-    if (!headerHeightRef.current) return;
-    sectionListRef.current?.getScrollResponder()?.scrollTo({
-      y: headerHeightRef.current + 10,
-      animated: false,
-    });
-  }, [tab]);
-
-  const filterDefaultValues: FilterSchemaForm = {
-    startDate: undefined,
-    endDate: undefined,
+  const onSubmit = (data: FilterSchemaForm) => {
+    onFilterSubmit(data);
+    closeBottomSheet?.();
   };
-
-  const onFilterSubmit = (data: FilterSchemaForm) => {
-    const payload = {
-      startDate: data.startDate?.toISOString(),
-      endDate: data.endDate?.toISOString(),
-    };
-    console.log('PAYLOAD: ', payload);
-  };
-
-  const FilterFields = [
-    {
-      layout: 'row',
-      fields: [
-        {
-          name: 'startDate',
-          fieldType: 'DATE',
-          required: false,
-        },
-        {
-          name: 'endDate',
-          fieldType: 'DATE',
-          required: false,
-        },
-      ],
-    },
-  ] satisfies Fields<FilterSchemaForm>[];
-
-  const { BottomSheet, openBottomSheet } = useAppBottomSheet({
+  const { BottomSheet, openBottomSheet, closeBottomSheet } = useAppBottomSheet({
     children: (
       <FilterBottomSheet
-        onSubmit={onFilterSubmit}
+        onSubmit={onSubmit}
         schema={FilterSchema}
         defaultValues={filterDefaultValues}
         fields={FilterFields}
@@ -78,47 +43,48 @@ export const Finance = (_: FinanceParams) => {
     ),
   });
 
-  const data =
-    tab.toLowerCase() === 'all'
-      ? financeLogs
-      : financeLogs.filter(i =>
-          tab.toLowerCase() === 'money in' ? i?.amount > 0 : i?.amount < 0,
-        );
+  const closeSheet = () => closeFinanceLog?.();
+  const {
+    BottomSheet: FinanceLogSheet,
+    openBottomSheet: openFinanceLog,
+    closeBottomSheet: closeFinanceLog,
+  } = useAppBottomSheet({
+    children: <FinanceCard log={selectedLog} closeSheet={closeSheet} />,
+    scrollable: true,
+  });
 
-  const onLayout = (e: LayoutChangeEvent) =>
-    (headerHeightRef.current = e.nativeEvent.layout.height);
+  const onOpenFinanceSheet = (log: FinanceLog | null = null) => {
+    setSelectedLog(log);
+    openFinanceLog?.();
+  };
 
-  const renderItem = ({
-    item,
-  }: SectionListRenderItemInfo<FinanceLogCardProps>) => (
-    <FinanceLogCard {...item} />
-  );
+  const renderItem = ({ item }: SectionListRenderItemInfo<FinanceLog>) => {
+    console.log('ITEM-->, ', item);
+    return (
+      <FinanceLogCard {...item} onPress={() => onOpenFinanceSheet(item)} />
+    );
+  };
 
-  const sections = [
-    {
-      title: 'logs',
-      data,
-    },
-  ];
-
+  const onBtnPress = () => onOpenFinanceSheet();
   const renderSectionHeader = () => (
     <PillTabs
       tabs={TABS}
       value={tab}
       onChange={setTab}
       btnTitle="Entry"
-      onBtnPress={() => {}}
+      onBtnPress={onBtnPress}
       openBottomSheet={openBottomSheet}
     />
   );
 
+  const ListHeaderComponent = <FinanceHeader onLayout={onLayout} />;
   return (
     <>
       <SectionList
         ref={sectionListRef}
         sections={sections}
         keyExtractor={(item, index) => item.logType + index}
-        ListHeaderComponent={<FinanceHeader onLayout={onLayout} />}
+        ListHeaderComponent={ListHeaderComponent}
         renderItem={renderItem}
         stickySectionHeadersEnabled
         renderSectionHeader={renderSectionHeader}
@@ -126,6 +92,7 @@ export const Finance = (_: FinanceParams) => {
         contentContainerStyle={styles.contentContainer}
       />
       {BottomSheet}
+      {FinanceLogSheet}
     </>
   );
 };

@@ -1,4 +1,9 @@
-import { FieldValues, FormProvider, useForm } from 'react-hook-form';
+import {
+  FieldErrors,
+  FieldValues,
+  FormProvider,
+  useForm,
+} from 'react-hook-form';
 import { FormConfig } from './types';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { FField } from './FField';
@@ -28,11 +33,12 @@ export const DynamicForm = <
     defaultValues,
     mode: 'onChange',
   });
-
+  const title = submitBtn?.title ?? 'Submit';
   useEffect(() => {
     methods.reset(defaultValues);
   }, [defaultValues, methods]);
 
+  console.log('DEF val', defaultValues);
   const values = methods.watch();
 
   const resolvedFields = useMemo(
@@ -41,15 +47,23 @@ export const DynamicForm = <
     [fields, values],
   );
 
-  const onPressOfSubmit = methods.handleSubmit(onSubmit, errors => {
+  const onValid = (data: TOutput) => {
+    onSubmit(data);
+    methods.reset(defaultValues);
+  };
+
+  const onInvalid = (errors: FieldErrors<TFieldValues>) => {
     onErrorGeneral(errors, fieldPositions, scrollRef);
     onError?.(errors);
-  });
+  };
+
+  const onPressOfSubmit = methods.handleSubmit(onValid, onInvalid);
 
   const onPressOfClear = () => methods.reset();
 
   const SubmitBtn = (
     <AppButton
+      title={title}
       {...submitBtn}
       onPress={onPressOfSubmit}
       containerStyle={clearBtn ? styles.commonBtnStyles : undefined}
@@ -75,7 +89,7 @@ export const DynamicForm = <
         return <FField<TFieldValues> key={field.name} {...field} />;
       })}
 
-      {submitBtn && !clearBtn ? (
+      {title && !clearBtn ? (
         <>{SubmitBtn}</>
       ) : (
         <AppRow>

@@ -3,6 +3,7 @@ import {
   AppColumn,
   AppDivider,
   AppIconButton,
+  AppIconButtonProps,
   AppRow,
   AppText,
 } from '@/components/atoms';
@@ -32,10 +33,17 @@ export const InventoryCard = ({
   minThreshold,
   quantity,
   unit,
+  onPress,
 }: InventoryCardProps) => {
+  const btnConfig: AppIconButtonProps = {
+    onPress,
+    iconName: 'Edit',
+    iconSize: 16,
+    iconShape: 'circle',
+  };
   const stockText = quantity < minThreshold ? 'Low Stock' : 'In Stock';
   return (
-    <Card>
+    <Card btnConfig={btnConfig}>
       <AppColumn columnStyle={[styles.fullWidth, styles.aboveDivider]}>
         <AppBadge
           color={badgeColorMap[category]?.backgroundColor}

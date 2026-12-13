@@ -3,4 +3,4 @@ import z from 'zod';
 
 export const FilterSchema = logBookFilterSchema;
 
-export type FilterSchemaForm = z.infer<typeof FilterSchema>;
+export type InventoryFilterSchemaForm = z.infer<typeof FilterSchema>;

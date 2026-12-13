@@ -22,7 +22,6 @@ export const AppSearchBar = forwardRef<TextInput, AppSearchBarProps>(
         rightIcon={'X'}
         onRightIconPress={handleClear}
         leftIcon={'Search'}
-        onLeftIconPress={() => {}}
       />
     );
   },

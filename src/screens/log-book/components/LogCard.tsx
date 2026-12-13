@@ -47,7 +47,7 @@ export const LogCard = ({
   const btnConfig: AppIconButtonProps = {
     onPress,
     iconName: 'Edit',
-    iconSize: 20,
+    iconSize: 16,
     iconShape: 'circle',
   };
   return (

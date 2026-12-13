@@ -1,25 +1,41 @@
-import { AppButton, AppColumn, AppRow, AppText } from '@/components/atoms';
+import {
+  AppButton,
+  AppColumn,
+  AppPressableProps,
+  AppRow,
+  AppText,
+} from '@/components/atoms';
+import { FilterProps } from '@/components/molecules/common';
+import { FilterHeader } from '@/navigation/navigators/components';
 import { Colors } from '@/theme';
 import { StyleSheet } from 'react-native';
 
 export type StaffHeaderProps = {
   onDutyCount: number;
   total: number;
-};
+  onPress: AppPressableProps['onPress'];
+} & FilterProps;
 
-export const StaffHeader = ({ onDutyCount, total }: StaffHeaderProps) => {
+export const StaffHeader = ({
+  onDutyCount,
+  total,
+  onPress,
+  ...filterProps
+}: StaffHeaderProps) => {
   return (
-    <AppRow justifyContent="space-between">
-      <AppColumn gap={2} columnStyle={styles.titleContainer}>
-        <AppText.LargeHeading>Staff Shifts & Attendance</AppText.LargeHeading>
+    <FilterHeader {...filterProps}>
+      <AppRow justifyContent="space-between">
+        <AppColumn gap={2} columnStyle={styles.titleContainer}>
+          <AppText.LargeHeading>Staff Shifts & Attendance</AppText.LargeHeading>
 
-        <AppText.Body style={styles.subtitle}>
-          {`${onDutyCount} of ${total} staff currently on duty`}
-        </AppText.Body>
-      </AppColumn>
+          <AppText.Body style={styles.subtitle}>
+            {`${onDutyCount} of ${total} staff currently on duty`}
+          </AppText.Body>
+        </AppColumn>
 
-      <AppButton title="+ Add Staff" />
-    </AppRow>
+        <AppButton title="+ Add Staff" onPress={onPress} />
+      </AppRow>
+    </FilterHeader>
   );
 };
 

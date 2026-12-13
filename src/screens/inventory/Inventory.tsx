@@ -1,91 +1,85 @@
 import { PillTabs } from '@/navigation/navigators/components/PillsTopTabs';
-import { useEffect, useRef, useState } from 'react';
-import { FlatList, ListRenderItemInfo, StyleSheet, View } from 'react-native';
+import { FlatList, ListRenderItemInfo, StyleSheet } from 'react-native';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 import { Colors, moderateScale, Sizes, verticalScale } from '@/theme';
 import { InventoryPillHeader } from './components/InventoryPillHeader';
 import { InventoryCard } from '@/screens/inventory/components/InventoryCard';
-import { inventoryData, InventoryItem } from './components/inventoryMockData';
+import { InventoryItem } from './components/inventoryMockData';
 import { useAppBottomSheet } from '@/hooks';
-import { FilterSchema, FilterSchemaForm } from './schema/filterSchema.schema';
-import { Fields } from '@/components/molecules/form';
+import {
+  FilterSchema,
+  InventoryFilterSchemaForm,
+} from './schema/filterSchema.schema';
 import { FilterBottomSheet } from '@/components/molecules/common';
+import { TABS, TABS_ROW_INDEX, useInventory } from './useInventory';
+import { InventoryCardEdit } from './BottomSheets/InventoryCardEdit';
 
 export type InventoryParams = {};
 
-const TABS = ['All', 'Medical', 'Kitchen', 'Misc'] as const;
-type Tab = (typeof TABS)[number];
-
-const TABS_ROW_INDEX = 0;
-
 export const Inventory = (_: InventoryParams) => {
-  const flatListRef = useRef<FlatList<InventoryItem>>(null);
-  const [tab, setTab] = useState<Tab>('All'); //onTabChange
-  //use onTabChange to set current active tab index
-  //make flat list dynamic to accept url so that tab index is used as cache and query refetches onTabChange
-  useEffect(() => {
-    flatListRef.current?.scrollToOffset({
-      offset: 0,
-      animated: false,
-    });
-  }, [tab]);
-  //temporary data fix
-  const currTabData =
-    tab.toLowerCase() === 'all'
-      ? inventoryData
-      : inventoryData.filter(
-          i => i.category.toLowerCase() === tab.toLowerCase(),
-        );
+  const {
+    onFilterSubmit,
+    filterDefaultValues,
+    FilterFields,
+    flatListRef,
+    currTabData,
+    tab,
+    setTab,
+    selectedLog,
+    setSelectedLog,
+    onSearchSubmit,
+  } = useInventory();
 
-  const filterDefaultValues: FilterSchemaForm = {
-    startDate: undefined,
-    endDate: undefined,
+  const onSubmit = (data: InventoryFilterSchemaForm) => {
+    closeBottomSheet?.();
+    onFilterSubmit(data);
   };
-
-  const onFilterSubmit = (data: FilterSchemaForm) => {
-    const payload = {
-      startDate: data.startDate?.toISOString(),
-      endDate: data.endDate?.toISOString(),
-    };
-    console.log('PAYLOAD: ', payload);
-  };
-
-  const FilterFields = [
-    {
-      layout: 'row',
-      fields: [
-        {
-          name: 'startDate',
-          fieldType: 'DATE',
-          required: false,
-        },
-        {
-          name: 'endDate',
-          fieldType: 'DATE',
-          required: false,
-        },
-      ],
-    },
-  ] satisfies Fields<FilterSchemaForm>[];
-
-  const renderItem = ({ item }: ListRenderItemInfo<InventoryItem>) => {
-    return (
-      <View style={styles.logWrap}>
-        <InventoryCard {...item} />
-      </View>
-    );
-  };
-
-  const { BottomSheet, openBottomSheet } = useAppBottomSheet({
+  const { BottomSheet, openBottomSheet, closeBottomSheet } = useAppBottomSheet({
     children: (
       <FilterBottomSheet
-        onSubmit={onFilterSubmit}
+        onSubmit={onSubmit}
         schema={FilterSchema}
         defaultValues={filterDefaultValues}
         fields={FilterFields}
       />
     ),
   });
+
+  const closeSheet = () => closeInventoryLogSheet?.();
+  const {
+    BottomSheet: InvemtoryLogEditSheet,
+    openBottomSheet: openInventoryLogSheet,
+    closeBottomSheet: closeInventoryLogSheet,
+  } = useAppBottomSheet({
+    children: (
+      <InventoryCardEdit currentLog={selectedLog} closeSheet={closeSheet} />
+    ),
+    scrollable: true,
+  });
+
+  const renderItem = ({ item }: ListRenderItemInfo<InventoryItem>) => (
+    <InventoryCard {...item} onPress={() => onOpenEditBottomSheet(item)} />
+  );
+
+  const onOpenEditBottomSheet = (data: InventoryItem | null = null) => {
+    setSelectedLog(data);
+    openInventoryLogSheet();
+  };
+
+  const onBtnPress = () => onOpenEditBottomSheet();
+  const ListHeaderComponent = (
+    <PillTabs
+      pillHeaderComponent={<InventoryPillHeader />}
+      tabs={TABS}
+      value={tab}
+      onChange={setTab}
+      btnTitle="Item"
+      onBtnPress={onBtnPress}
+      openBottomSheet={openBottomSheet}
+      onSearchSubmit={onSearchSubmit}
+      searchbarPlaceholder="Search Inventory items..."
+    />
+  );
   return (
     <>
       <FlatList
@@ -95,17 +89,7 @@ export const Inventory = (_: InventoryParams) => {
         stickyHeaderIndices={[TABS_ROW_INDEX]}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.contentContainer}
-        ListHeaderComponent={
-          <PillTabs
-            pillHeaderComponent={<InventoryPillHeader />}
-            tabs={TABS}
-            value={tab}
-            onChange={setTab}
-            btnTitle="Item"
-            onBtnPress={() => {}}
-            openBottomSheet={openBottomSheet}
-          />
-        }
+        ListHeaderComponent={ListHeaderComponent}
         renderScrollComponent={props => <KeyboardAwareScrollView {...props} />}
         renderItem={renderItem}
         initialNumToRender={10}
@@ -114,12 +98,12 @@ export const Inventory = (_: InventoryParams) => {
         removeClippedSubviews
       />
       {BottomSheet}
+      {InvemtoryLogEditSheet}
     </>
   );
 };
 
 const styles = StyleSheet.create({
-  logWrap: { marginBottom: moderateScale(Sizes.sm) },
   contentContainer: {
     gap: verticalScale(Sizes.lg),
     backgroundColor: Colors.background,

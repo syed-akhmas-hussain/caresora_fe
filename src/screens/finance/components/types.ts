@@ -1,3 +1,4 @@
+import { AppPressableProps } from '@/components/atoms';
 import { ViewProps } from 'react-native';
 
 export type FinancialSummaryCardProps = {
@@ -5,7 +6,7 @@ export type FinancialSummaryCardProps = {
   amount: number;
 };
 
-export type FinanceLogCardProps = {
+export type FinanceLog = {
   logType:
     | 'Family Contribution'
     | 'medical Supplies'
@@ -13,8 +14,11 @@ export type FinanceLogCardProps = {
     | 'Misc'
     | 'Staff Salary';
   logDetails?: string;
-  date: string;
+  date: Date;
   amount: number;
+};
+export type FinanceLogCardProps = FinanceLog & {
+  onPress?: AppPressableProps['onPress'];
 };
 
 export type FinanceHeaderProp = {

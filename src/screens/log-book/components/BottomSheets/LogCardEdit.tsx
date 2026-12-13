@@ -6,10 +6,15 @@ import { LogCardFormValues, LogCardSchema } from '../../schema';
 
 export type LogCardEditProps = {
   logData: PatientLog | null;
+  closeSheeet?: () => void | undefined;
 };
 
-export const LogCardEdit = ({ logData }: LogCardEditProps) => {
+export const LogCardEdit = ({ logData, closeSheeet }: LogCardEditProps) => {
   const { defaultValues, fields } = useLogCardEdit(logData);
+  const onSubmit = (data: LogCardFormValues) => {
+    closeSheeet?.();
+    console.log(data);
+  };
   return (
     <ScrollProvider>
       <HandleLayoutProvider>
@@ -17,10 +22,7 @@ export const LogCardEdit = ({ logData }: LogCardEditProps) => {
           defaultValues={defaultValues}
           fields={fields}
           schema={LogCardSchema}
-          onSubmit={(data: LogCardFormValues) => console.log(data)}
-          submitBtn={{
-            title: 'Submit',
-          }}
+          onSubmit={onSubmit}
           clearBtn={{
             title: 'Clear',
           }}

@@ -4,7 +4,7 @@ import { Text, PlatformPressable } from '@react-navigation/elements';
 import { BottomTabBarProps } from '@react-navigation/bottom-tabs';
 import { IconName } from '@/assets/Icons/svg';
 import { AppIcon } from '@/components/atoms';
-import { Sizes } from '@/theme';
+import { Sizes, verticalScale } from '@/theme';
 import { Colors, moderateScale } from '@/theme';
 import { appendOpacity } from '@/utils/utils';
 import { BlurView } from '@react-native-community/blur';
@@ -107,6 +107,7 @@ const styles = StyleSheet.create({
     backgroundColor: appendOpacity(Colors.primary, 0.45),
     padding: moderateScale(Sizes.sm),
     borderRadius: moderateScale(Sizes._3xl),
+    minHeight: verticalScale(Sizes._7xl),
   },
   tabView: {
     flex: 1,

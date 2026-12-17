@@ -9,8 +9,11 @@ import { PatientCardProps } from './types';
 
 export const PatientCard = ({ onPress }: PatientCardProps) => {
   return (
-    <Card btnConfig={{ onPress }}>
-      <AppRow justifyContent="space-between" rowStyle={styles.fullWidth}>
+    <Card btnConfig={{ onPress, iconName: 'Edit' }}>
+      <AppRow
+        justifyContent="space-between"
+        rowStyle={[styles.fullWidth, styles.propertyRowStyle]}
+      >
         {/*badge and details */}
         <View style={styles.nameBadge}>
           <AppText.SectionHeading style={styles.abreviatedName}>
@@ -18,7 +21,9 @@ export const PatientCard = ({ onPress }: PatientCardProps) => {
           </AppText.SectionHeading>
         </View>
 
-        <AppText.LargeHeading>{mock_data.patient.name}</AppText.LargeHeading>
+        <AppText.SecondaryTitle>
+          {mock_data.patient.name}
+        </AppText.SecondaryTitle>
         <AppBadge
           color={appendOpacity(Colors.status.error, 0.1)}
           textColor={Colors.status.error}

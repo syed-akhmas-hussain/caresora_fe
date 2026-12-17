@@ -11,7 +11,8 @@ type AppTextVariantName =
   | 'Title'
   | 'SectionHeading'
   | 'Label'
-  | 'Caption';
+  | 'Caption'
+  | 'SecondaryTitle';
 
 const createTextComponent = (name: AppTextVariantName, preset: TextStyle) => {
   const Component = forwardRef<Text, TextProps>(({ style, ...props }, ref) => (
@@ -52,6 +53,10 @@ const styles = StyleSheet.create({
   },
   largeHeading: {
     ...baseStyle,
+    ...Typography.display,
+  },
+  secondaryTitle: {
+    ...baseStyle,
     ...Typography.screenTitle,
   },
 });
@@ -63,4 +68,5 @@ export const AppText = Object.freeze({
   Label: createTextComponent('Label', styles.label),
   Caption: createTextComponent('Caption', styles.caption),
   Error: createTextComponent('Error', styles.caption),
+  SecondaryTitle: createTextComponent('SecondaryTitle', styles.secondaryTitle),
 }) satisfies Record<AppTextVariantName, AppTextVariant>;

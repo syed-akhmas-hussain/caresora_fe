@@ -3,6 +3,7 @@ import { FinanceLog, financeLogs } from './components';
 import { FilterSchemaForm } from './schema';
 import { Fields } from '@/components/molecules/form';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { useTabBarHeight } from '@/hooks/useTabBarHeight';
 
 export const TABS = ['All', 'Money In', 'Money Out'] as const;
 
@@ -13,6 +14,7 @@ export const useFinance = () => {
   const sectionListRef = useRef<SectionList<FinanceLog>>(null);
   const [selectedLog, setSelectedLog] = useState<FinanceLog | null>(null);
   const headerHeightRef = useRef(0);
+  const tabBarHeight = useTabBarHeight();
 
   useEffect(() => {
     if (!headerHeightRef.current) return;
@@ -88,5 +90,6 @@ export const useFinance = () => {
     onLayout,
     selectedLog,
     setSelectedLog,
+    tabBarHeight,
   };
 };

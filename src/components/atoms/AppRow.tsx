@@ -10,6 +10,7 @@ import {
 
 type AppRowProps = {
   children: ReactNode;
+  fullWidth?: boolean;
   gap?: number;
   justifyContent?:
     | 'flex-start'
@@ -26,6 +27,7 @@ export const AppRow = ({
   gap = 12,
   justifyContent,
   rowStyle,
+  fullWidth,
   ...rest
 }: AppRowProps) => {
   return (
@@ -35,6 +37,7 @@ export const AppRow = ({
         styles.row,
         !justifyContent ? { gap: scale(gap) } : { justifyContent },
         rowStyle,
+        fullWidth && styles.fullWidth,
       ]}
     >
       {children}
@@ -46,5 +49,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: scale(Sizes.sm),
+  },
+  fullWidth: {
+    width: '100%',
   },
 });

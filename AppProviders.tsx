@@ -4,6 +4,8 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
 import { NavigationContainer } from '@react-navigation/native';
 import { navigationRef } from '@/services/navigation/navigator';
+import { TabBarHeightProvider } from '@/hooks/useTabBarHeight';
+
 type AppProvidersProps = {
   children: React.JSX.Element;
 };
@@ -16,7 +18,7 @@ export const AppProviders = ({ children }: AppProvidersProps) => {
       <QueryClientProvider client={queryClient}>
         <KeyboardProvider>
           <NavigationContainer ref={navigationRef}>
-            {children}
+            <TabBarHeightProvider>{children}</TabBarHeightProvider>
           </NavigationContainer>
         </KeyboardProvider>
       </QueryClientProvider>

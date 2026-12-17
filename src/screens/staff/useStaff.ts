@@ -2,8 +2,11 @@ import { Fields } from '@/components/molecules/form';
 import { FilterSchemaForm } from './schema';
 import { mockData } from './components';
 import { useMemo } from 'react';
+import { useTabBarHeight } from '@/hooks/useTabBarHeight';
 
 export const useStaff = () => {
+  const tabBarHeight = useTabBarHeight();
+
   const filterDefaultValues: FilterSchemaForm = useMemo(
     () => ({
       startDate: undefined,
@@ -52,5 +55,6 @@ export const useStaff = () => {
     FilterFields,
     onFilterSubmit,
     filterDefaultValues,
+    tabBarHeight,
   };
 };

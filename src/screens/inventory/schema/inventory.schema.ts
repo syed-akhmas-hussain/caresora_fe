@@ -7,7 +7,10 @@ export const InvnetoryCardSchema = z.object({
   name: z
     .string()
     .optional()
-    .refine(val => val?.length, 'Name must be atleast of two characters'),
+    .refine(
+      val => val?.length && val?.length > 2,
+      'Name must be atleast of two characters',
+    ),
   minTreshold: z
     .int()
     .optional()

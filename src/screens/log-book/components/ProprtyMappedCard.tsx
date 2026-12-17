@@ -29,7 +29,7 @@ export const PropertyMappedCard = ({
         ) : item && 'relation' in item ? (
           <>
             <AppText.Caption>
-              {`${item.name} (${item.relation})`}: {item.contact}
+              {`${item.name} (${item.relation})`}: {item?.contact?.phoneNumber}
             </AppText.Caption>
             <AppText.Caption>{`${
               itemsCount ? `, ${itemsCount}` : ''
@@ -38,7 +38,7 @@ export const PropertyMappedCard = ({
         ) : item ? (
           <>
             <AppText.Caption>
-              {item.name}: {item.contact}
+              {item.name}: {item?.contact?.phoneNumber}
             </AppText.Caption>
             <AppText.Caption>{`${
               itemsCount ? `, ${itemsCount}` : ''

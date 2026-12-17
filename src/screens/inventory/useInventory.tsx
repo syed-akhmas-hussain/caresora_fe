@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { inventoryData, InventoryItem } from './components';
 import { FilterSchemaForm } from '../staff/schema';
 import { SearchText } from '@/components/molecules/common';
+import { useTabBarHeight } from '@/hooks/useTabBarHeight';
 
 export const TABS = ['All', 'Medical', 'Kitchen', 'Misc'] as const;
 export type Tab = (typeof TABS)[number];
@@ -26,6 +27,7 @@ export const useInventory = () => {
     endDate: '',
     search: '',
   });
+  const tabBarHeight = useTabBarHeight();
   //use onTabChange to set current active tab index
   //make flat list dynamic to accept url so that tab index is used as cache and query refetches onTabChange
   useEffect(() => {
@@ -100,5 +102,6 @@ export const useInventory = () => {
     selectedLog,
     setSelectedLog,
     onSearchSubmit,
+    tabBarHeight,
   };
 };

@@ -48,5 +48,6 @@ const styles = StyleSheet.create({
     flexDirection: 'column',
     alignItems: 'center',
     gap: scale(Sizes.sm),
+    // flexWrap: 'wrap'
   },
 });

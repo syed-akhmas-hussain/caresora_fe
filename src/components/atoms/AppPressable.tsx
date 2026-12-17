@@ -1,13 +1,8 @@
 import { Colors } from '@/theme';
 import { isIos } from '@/utils/utils';
 import React, { forwardRef } from 'react';
-import {
-  Pressable,
-  PressableProps,
-  StyleProp,
-  View,
-  ViewStyle,
-} from 'react-native';
+import { StyleProp, View, ViewStyle } from 'react-native';
+import { Pressable, PressableProps } from 'react-native-gesture-handler';
 
 export type AppPressableProps = PressableProps & {
   pressedOpacity?: number;

@@ -1,8 +1,13 @@
 import { AppPressableProps } from '@/components/atoms';
 
 export type personContact = {
+  id: number;
   name: string;
-  contact: string;
+  contact: {
+    phoneNumber: string;
+    countryCode: string;
+    callingCode: string;
+  };
 };
 export type emergencyContacts = personContact & {
   relation: string;

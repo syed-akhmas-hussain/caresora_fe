@@ -14,7 +14,11 @@ export const ANumberInput = forwardRef<TextInput, ANumberInputProps>(
         inputMode="numeric"
         value={rest?.value == null ? '' : String(rest?.value)}
         onChange={text => {
-          onChange?.(text === '' ? undefined : Number(text));
+          onChange?.(
+            text === '' || Number.isNaN(Number(text))
+              ? undefined
+              : Number(text),
+          );
         }}
       />
     );

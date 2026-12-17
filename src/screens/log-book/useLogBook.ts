@@ -4,6 +4,7 @@ import { PatientLog, patientLogs } from './components';
 import { Fields } from '@/components/molecules/form';
 import { SearchText } from '@/components/molecules/common';
 import { LogBookFilterType } from './schema/logBookFilters.schema';
+import { useTabBarHeight } from '@/hooks/useTabBarHeight';
 
 export const TABS = ['All', 'Vitals', 'Medication'] as const;
 export type Tab = (typeof TABS)[number];
@@ -13,6 +14,7 @@ export const useLogBook = (logsData: PatientLog[] = patientLogs) => {
   const patientCardHeight = useRef(0);
   const [tab, setTab] = useState<Tab>('All');
   const [selectedLog, setSelectedLog] = useState<PatientLog | null>(null);
+  const tabBarHeight = useTabBarHeight();
 
   useEffect(() => {
     if (!patientCardHeight.current) return;
@@ -87,5 +89,6 @@ export const useLogBook = (logsData: PatientLog[] = patientLogs) => {
     onSearchSubmit,
     selectedLog,
     setSelectedLog,
+    tabBarHeight,
   };
 };

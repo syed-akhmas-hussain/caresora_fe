@@ -24,9 +24,11 @@ export const StaffHeader = ({
 }: StaffHeaderProps) => {
   return (
     <FilterHeader {...filterProps}>
-      <AppRow justifyContent="space-between">
+      <AppRow justifyContent="space-between" rowStyle={styles.row}>
         <AppColumn gap={2} columnStyle={styles.titleContainer}>
-          <AppText.LargeHeading>Staff Shifts & Attendance</AppText.LargeHeading>
+          <AppText.SectionHeading>
+            Staff Shifts & Attendance
+          </AppText.SectionHeading>
 
           <AppText.Body style={styles.subtitle}>
             {`${onDutyCount} of ${total} staff currently on duty`}
@@ -46,4 +48,5 @@ const styles = StyleSheet.create({
   subtitle: {
     color: Colors.text.secondary,
   },
+  row: { width: '100%' },
 });

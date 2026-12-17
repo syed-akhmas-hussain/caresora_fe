@@ -12,8 +12,13 @@ import { InviteStaff } from './BottomSheets/InviteStaff';
 export type StaffParams = {};
 
 export const Staff = (_: StaffParams) => {
-  const { headerProps, FilterFields, onFilterSubmit, filterDefaultValues } =
-    useStaff();
+  const {
+    headerProps,
+    FilterFields,
+    onFilterSubmit,
+    filterDefaultValues,
+    tabBarHeight,
+  } = useStaff();
 
   const onSubmitPress = (data: FilterSchemaForm) => {
     closeBottomSheet?.();
@@ -61,7 +66,10 @@ export const Staff = (_: StaffParams) => {
         renderScrollComponent={props => <KeyboardAwareScrollView {...props} />}
         renderItem={renderItem}
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={styles.contentContainer}
+        contentContainerStyle={[
+          styles.contentContainer,
+          { paddingBottom: tabBarHeight },
+        ]}
         initialNumToRender={10}
         maxToRenderPerBatch={10}
         windowSize={10}

@@ -8,14 +8,68 @@ export const mock_data: PatientData = {
     age: 74,
     disease: 'Post-stroke recovery & hypertension management',
   },
-  allergies: ['Penicillin', 'Sulfa drugs'],
+  allergies: ['Penicillin', 'Peanuts', 'Dust', 'Shellfish'],
   physician: [
-    { name: 'Dr. Ayesha Khan', contact: '+923005550192' },
-    { name: 'Dr. Ayesha Khan', contact: '+923005550192' },
+    {
+      id: 1,
+      name: 'Dr. Sarah Ahmed',
+      contact: {
+        phoneNumber: '+923001234567',
+        countryCode: 'PK',
+        callingCode: '+92',
+      },
+    },
+    {
+      id: 2,
+      name: 'Dr. Usman Ali',
+      contact: {
+        phoneNumber: '+923011234567',
+        countryCode: 'PK',
+        callingCode: '+92',
+      },
+    },
+    {
+      id: 3,
+      name: 'Dr. Ayesha Malik',
+      contact: {
+        phoneNumber: '+923021234567',
+        countryCode: 'PK',
+        callingCode: '+92',
+      },
+    },
   ],
+
   emergencyContacts: [
-    { name: 'Ali Khan', relation: 'Son', contact: '+923001234567' },
-    { name: 'Samina Mahmood', relation: 'Daughter', contact: '+923009876543' },
+    {
+      id: 1,
+      name: 'Fatima Ahmed',
+      contact: {
+        phoneNumber: '+923031234567',
+        countryCode: 'PK',
+        callingCode: '+92',
+      },
+      relation: 'Daughter',
+    },
+    {
+      id: 2,
+      name: 'Hassan Ahmed',
+      contact: {
+        phoneNumber: '+923041234567',
+        countryCode: 'PK',
+        callingCode: '+92',
+      },
+      relation: 'Son',
+    },
+    {
+      id: 3,
+      name: 'Khalid Ahmed',
+      contact: {
+        phoneNumber: '+923051234567',
+        countryCode: 'PK',
+        callingCode: '+92',
+      },
+      relation: 'Brother',
+    },
   ],
 };
 

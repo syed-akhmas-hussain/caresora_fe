@@ -1,6 +1,6 @@
 import { RefObject } from 'react';
 import { FieldErrors, FieldValues } from 'react-hook-form';
-import { Platform } from 'react-native';
+import { Linking, Platform } from 'react-native';
 import { KeyboardAwareScrollViewRef } from 'react-native-keyboard-controller';
 
 export const isIos = Platform.OS === 'ios';
@@ -79,3 +79,21 @@ export const generateRangeErrorMsg = (
   min: number,
   max: number,
 ) => `Enter a valid ${field} number from ${min} to ${max}`;
+
+export const getCapitalLetter = (word: string) =>
+  word.replace(word[0], word[0].toUpperCase());
+
+export const openDialer = async (phoneNumber: string | number) => {
+  const url = `tel:${String(phoneNumber)}`;
+
+  try {
+    const supported = await Linking.canOpenURL(url);
+    if (supported) {
+      await Linking.openURL(url);
+    } else {
+      console.log('Error', 'Phone dialer is not supported on this device');
+    }
+  } catch (error) {
+    console.log('Error', 'Failed to open phone dialer', error);
+  }
+};

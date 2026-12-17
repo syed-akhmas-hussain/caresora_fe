@@ -32,7 +32,8 @@ export const ScrollableContent = ({
     >
       <KeyboardAwareScrollView
         ref={scrollRef}
-        style={[styles.flex1, contentContainerStyle]}
+        style={[styles.flex1]}
+        contentContainerStyle={contentContainerStyle}
         bottomOffset={KEYBOARD_CONFIG.bottomOffset}
         extraKeyboardSpace={KEYBOARD_CONFIG.extraKeyboardSpace}
         showsVerticalScrollIndicator={false}
@@ -41,7 +42,6 @@ export const ScrollableContent = ({
           ref={contentRef}
           style={[
             styles.innerContent,
-            containerStyle,
             gap !== undefined && { gap: verticalScale(gap) },
             {
               paddingTop: verticalScale(paddingTop),

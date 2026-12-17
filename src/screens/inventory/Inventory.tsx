@@ -28,6 +28,7 @@ export const Inventory = (_: InventoryParams) => {
     selectedLog,
     setSelectedLog,
     onSearchSubmit,
+    tabBarHeight,
   } = useInventory();
 
   const onSubmit = (data: InventoryFilterSchemaForm) => {
@@ -88,7 +89,10 @@ export const Inventory = (_: InventoryParams) => {
         keyExtractor={r => String(r.id)}
         stickyHeaderIndices={[TABS_ROW_INDEX]}
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={styles.contentContainer}
+        contentContainerStyle={[
+          styles.contentContainer,
+          { paddingBottom: tabBarHeight + Sizes._2xs },
+        ]}
         ListHeaderComponent={ListHeaderComponent}
         renderScrollComponent={props => <KeyboardAwareScrollView {...props} />}
         renderItem={renderItem}
@@ -109,6 +113,5 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.background,
     paddingHorizontal: moderateScale(Sizes._2xs),
     paddingTop: moderateScale(Sizes.sm),
-    flexGrow: 1,
   },
 });

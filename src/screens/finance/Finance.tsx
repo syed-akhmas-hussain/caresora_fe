@@ -26,6 +26,7 @@ export const Finance = (_: FinanceParams) => {
     onLayout,
     selectedLog,
     setSelectedLog,
+    tabBarHeight,
   } = useFinance();
 
   const onSubmit = (data: FilterSchemaForm) => {
@@ -89,7 +90,10 @@ export const Finance = (_: FinanceParams) => {
         stickySectionHeadersEnabled
         renderSectionHeader={renderSectionHeader}
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={styles.contentContainer}
+        contentContainerStyle={[
+          styles.contentContainer,
+          { paddingBottom: tabBarHeight },
+        ]}
       />
       {BottomSheet}
       {FinanceLogSheet}

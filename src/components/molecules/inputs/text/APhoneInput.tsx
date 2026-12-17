@@ -27,6 +27,7 @@ export const APhoneInput = ({
   ...rest
 }: APhoneInputProps) => {
   const currentValue = value ?? defaultValues ?? defaultPhoneNumber;
+
   return (
     <FeildWrapper
       required={required}
@@ -41,18 +42,17 @@ export const APhoneInput = ({
         isCallingCodeEditable={false}
         {...rest}
         defaultValues={currentValue}
-        value={value?.phoneNumber}
         onChangeText={text => {
           onChange?.({
-            ...(value ?? currentValue),
+            ...currentValue,
             phoneNumber: text,
           });
         }}
         onChangeCountry={country => {
           onChange?.({
-            ...(value ?? currentValue),
-            callingCode: country?.callingCode[0],
-            countryCode: country?.cca2,
+            ...currentValue,
+            callingCode: country.callingCode[0],
+            countryCode: country.cca2,
           });
         }}
         countryPickerProps={{

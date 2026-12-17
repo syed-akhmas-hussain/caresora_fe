@@ -39,6 +39,7 @@ export const LogBook = ({ navigation }: LogBookProps) => {
     // onSearchSubmit,
     selectedLog,
     setSelectedLog,
+    tabBarHeight,
   } = useLogBook();
 
   const onSubmit = (data: LogBookFilterType) => {
@@ -55,7 +56,6 @@ export const LogBook = ({ navigation }: LogBookProps) => {
       />
     ),
   });
-
   //create same sheet for edit and update, if logData is null the its add else delete
   const closeSheeet = () => closeLogCardSheet();
   const {
@@ -78,7 +78,7 @@ export const LogBook = ({ navigation }: LogBookProps) => {
 
   const onPatientCardPress = () =>
     navigation.navigate(LOG_BOOK_STACK_SCREENS.PATIENT_PROFILE, {
-      ...mock_data,
+      ...mock_data?.patient,
     });
 
   const onBtnPress = () => onOpenLogCardSheet();
@@ -112,7 +112,10 @@ export const LogBook = ({ navigation }: LogBookProps) => {
         stickySectionHeadersEnabled
         renderItem={renderItem}
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={styles.contentContainer}
+        contentContainerStyle={[
+          styles.contentContainer,
+          { paddingBottom: tabBarHeight + Sizes._2xs },
+        ]}
       />
       {BottomSheet}
       {LogCardEditSheet}
@@ -126,5 +129,6 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.background,
     paddingHorizontal: moderateScale(Sizes._2xs),
     paddingTop: moderateScale(Sizes.sm),
+    // flex: 1
   },
 });

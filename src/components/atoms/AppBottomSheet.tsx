@@ -89,7 +89,7 @@ const styles = StyleSheet.create({
   bottomSheet: {
     borderTopRightRadius: Radius.md,
     borderTopLeftRadius: Radius.md,
-    borderTopWidth: 1,
+    // borderTopWidth: 1,
   },
   contentContainer: {
     gap: verticalScale(Sizes.lg),

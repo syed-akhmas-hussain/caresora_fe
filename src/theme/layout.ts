@@ -4,7 +4,7 @@ import { Sizes } from './sizes';
 export const layout = {
   screenPaddingHorizontal: scale(Sizes.md),
   headerHeight: verticalScale(Sizes._6xl + 8),
-  tabBarHeight: verticalScale(Sizes._6xl + 8),
+  tabBarHeight: verticalScale(Sizes._7xl),
   inputHeight: verticalScale(Sizes._6xl),
   buttonHeight: verticalScale(Sizes._6xl),
   avatarSizes: {

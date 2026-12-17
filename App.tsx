@@ -14,6 +14,7 @@ import Toast from 'react-native-toast-message';
 import { AppProviders } from './AppProviders';
 import { RootStackNavigator } from '@/navigation';
 import reactotron from 'reactotron-react-native';
+import { Colors } from '@/theme';
 function App() {
   const isDarkMode = useColorScheme() === 'dark';
   if (__DEV__) {
@@ -22,7 +23,10 @@ function App() {
   return (
     <AppProviders>
       <GestureHandlerRootView style={styles.container}>
-        <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
+        <StatusBar
+          barStyle={isDarkMode ? 'light-content' : 'dark-content'}
+          backgroundColor={Colors.surface}
+        />
         <RootStackNavigator />
         <Toast config={toastConfig} />
       </GestureHandlerRootView>

@@ -65,7 +65,7 @@ export const DynamicForm = <
     <AppButton
       title={title}
       {...submitBtn}
-      onPress={onPressOfSubmit}
+      onPress={() => onPressOfSubmit()}
       containerStyle={clearBtn ? styles.commonBtnStyles : undefined}
     />
   );

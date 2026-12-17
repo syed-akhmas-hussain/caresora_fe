@@ -74,7 +74,7 @@ export const Typography = {
 
   sectionHeading: {
     fontFamily: 'Inter-SemiBold',
-    fontSize: moderateScale(17),
+    fontSize: moderateScale(20),
     lineHeight: verticalScale(24),
     fontWeight: '600',
     letterSpacing: scale(0),

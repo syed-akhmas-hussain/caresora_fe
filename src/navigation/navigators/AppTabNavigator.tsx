@@ -9,6 +9,7 @@ import { Staff } from '@/screens/staff';
 import { Finance } from '@/screens/finance';
 import { Settings } from '@/screens/settings';
 import { LOG_BOOK_STACK_SCREENS, LogBookStack } from './LogBookStack';
+import { TabAppHeader } from '@/components/layout';
 
 const AppBottomTab = createBottomTabNavigator<AppTabParamList>();
 
@@ -18,10 +19,16 @@ export const AppTabNavigator = () => {
     <AppBottomTab.Navigator
       initialRouteName={LOG_BOOK_STACK_SCREENS.LOG_BOOK}
       tabBar={renderTabBar}
+      screenOptions={{
+        header: props => <TabAppHeader {...props} />,
+      }}
     >
       <AppBottomTab.Screen
         name={LOG_BOOK_STACK_SCREENS.LOG_BOOK}
         component={LogBookStack}
+        options={{
+          headerShown: false,
+        }}
       />
 
       <AppBottomTab.Screen

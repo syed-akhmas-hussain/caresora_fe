@@ -2,6 +2,7 @@ import { OtpInputProps } from 'react-native-otp-entry';
 import { FieldContainerRef, InputLabelAndErrors } from '../text/types';
 import { StyleProp, TextStyle, ViewStyle } from 'react-native';
 import { Media } from '@/types/types';
+import { AppAvatarProps } from '@/components/atoms';
 
 export type AOtpInputProps = Omit<OtpInputProps, 'theme' | 'onTextChange'> &
   InputLabelAndErrors & {
@@ -41,3 +42,10 @@ export type FileValidationResult =
       valid: false;
       error: string;
     };
+
+export type AppAvatarUploaderProps = AppAvatarProps & {
+  containerStyles?: StyleProp<ViewStyle>;
+  fileConfig?: FileConfig;
+  value?: Media;
+} & FieldContainerRef &
+  Omit<AFileInputProps, 'value'>;

@@ -1,10 +1,10 @@
 import { AppColumn } from '@/components/atoms';
-import { FilterProps, Filters } from '@/components/molecules/common';
+import { FiltersProps, Filters } from '@/components/molecules/common';
 import { BlurView } from '@react-native-community/blur';
 import { ReactNode } from 'react';
 import { StyleSheet } from 'react-native';
 
-export type FilterHeaderProps = FilterProps & {
+export type FilterHeaderProps = FiltersProps & {
   children?: ReactNode;
 };
 

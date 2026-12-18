@@ -1,19 +1,13 @@
-import { AppSearchBar, AppSearchBarProps } from '@/components/atoms';
+import { AppSearchBar } from '@/components/atoms';
 import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { StyleSheet } from 'react-native';
 import { z } from 'zod';
+import { SearchBarProps, SearchText } from './types';
 
 export const SearchBarSchema = z.object({
   search: z.string().optional(),
 });
-
-export type SearchText = z.infer<typeof SearchBarSchema>;
-
-export type SearchBarProps = {
-  onSearchSubmit: (s: SearchText) => void;
-  placeholder?: AppSearchBarProps['placeholder'];
-};
 
 export const SearchBar = ({ onSearchSubmit, placeholder }: SearchBarProps) => {
   const defaultSearchText: SearchText = {
@@ -26,6 +20,7 @@ export const SearchBar = ({ onSearchSubmit, placeholder }: SearchBarProps) => {
     mode: 'onChange',
   });
 
+  const onLeftIconPress = () => handleSubmit(onSearchSubmit);
   return (
     <Controller
       control={control}
@@ -37,7 +32,7 @@ export const SearchBar = ({ onSearchSubmit, placeholder }: SearchBarProps) => {
           onChange={onChange}
           onBlur={onBlur}
           onSubmitEditing={handleSubmit(onSearchSubmit)}
-          onLeftIconPress={handleSubmit(onSearchSubmit)}
+          onLeftIconPress={onLeftIconPress}
           containerStyle={styles.searchBar}
           fullWidth={false}
         />

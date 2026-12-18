@@ -1,4 +1,6 @@
-import { AppPressableProps } from '@/components/atoms';
+import { IconName } from '@/assets/Icons/svg';
+import { AppIconButtonProps, AppPressableProps } from '@/components/atoms';
+import { ReactNode } from 'react';
 
 export type personContact = {
   id: number;
@@ -56,4 +58,13 @@ export type LogCardProps = Record<
 
 export type PatientCardProps = {
   onPress: () => void;
+};
+
+export type PatientDetailCardProps = {
+  btnConfig?: AppIconButtonProps;
+  itemName: string;
+  itemDescriptiveChild?: ReactNode;
+  rightIcon?: IconName;
+  leftIcon?: IconName;
+  onPressOfRightIcon?: AppPressableProps['onPress'];
 };

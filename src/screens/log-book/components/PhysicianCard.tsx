@@ -6,78 +6,9 @@ import { PatientDetailCard } from './PatientDetailCard';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 import { Colors, moderateScale, Sizes, verticalScale } from '@/theme';
 import { openDialer } from '@/utils/utils';
-import {
-  HandleLayoutProvider,
-  ScrollProvider,
-  useAppBottomSheet,
-  useTabBarHeight,
-} from '@/hooks';
-import { useMemo, useState } from 'react';
-import { DynamicForm, Fields } from '@/components/molecules/form';
-import {
-  PhysicianFormValues,
-  PhysicianSchema,
-} from '../schema/physician.schema';
-
-export type PhysicianEditSheetProps = {
-  physician?: personContact;
-  closeEditSheet?: () => void;
-};
-
-export const PhysicianEditSheet = ({
-  physician,
-  closeEditSheet,
-}: PhysicianEditSheetProps) => {
-  const defaultValues: PhysicianFormValues = useMemo(() => {
-    const isEdit = !!physician;
-    return {
-      name: isEdit ? physician?.name : '',
-      phone: isEdit
-        ? { ...physician?.contact }
-        : {
-            phoneNumber: '',
-            countryCode: '',
-            callingCode: '',
-          },
-    };
-  }, [physician]);
-
-  console.log('From physician', defaultValues);
-  const fields = useMemo(
-    () =>
-      [
-        {
-          name: 'name',
-          fieldType: 'TEXT',
-        },
-        {
-          name: 'phone',
-          fieldType: 'PHONE',
-        },
-      ] as const satisfies Fields<PhysicianFormValues>[],
-    [],
-  );
-
-  const onSubmit = (data: PhysicianFormValues) => {
-    console.log(data);
-    closeEditSheet?.();
-  };
-  return (
-    <ScrollProvider>
-      <HandleLayoutProvider>
-        <DynamicForm
-          fields={fields}
-          defaultValues={defaultValues}
-          schema={PhysicianSchema}
-          onSubmit={onSubmit}
-          clearBtn={{
-            title: 'Clear',
-          }}
-        />
-      </HandleLayoutProvider>
-    </ScrollProvider>
-  );
-};
+import { useAppBottomSheet, useTabBarHeight } from '@/hooks';
+import { PhysicianEditSheet } from './BottomSheets/PhysicianEditSheet';
+import { useState } from 'react';
 
 export const PhysicianCard = ({
   data: physicians,

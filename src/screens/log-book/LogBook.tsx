@@ -14,17 +14,9 @@ import {
   logBookFilterSchema,
   LogBookFilterType,
 } from './schema/logBookFilters.schema';
-import { NativeStackScreenProps } from '@react-navigation/native-stack';
-import {
-  LOG_BOOK_STACK_SCREENS,
-  LogBookStackParamList,
-} from '@/navigation/navigators/LogBookStack';
+import { LOG_BOOK_STACK_SCREENS } from '@/navigation/navigators/LogBookStack';
 import { LogCardEdit } from './components/BottomSheets/LogCardEdit';
-
-export type LogBookProps = NativeStackScreenProps<
-  LogBookStackParamList,
-  LOG_BOOK_STACK_SCREENS.LOG_BOOK
->;
+import { LogBookProps } from './types';
 
 export const LogBook = ({ navigation }: LogBookProps) => {
   const {
@@ -67,7 +59,7 @@ export const LogBook = ({ navigation }: LogBookProps) => {
     scrollable: true,
   });
 
-  const onOpenLogCardSheet = (log: PatientLog | null = null) => {
+  const onOpenLogCardSheet = (log: PatientLog | undefined = undefined) => {
     setSelectedLog(log);
     openLogCardSheet?.();
   };

@@ -1,25 +1,9 @@
-import { IconName } from '@/assets/Icons/svg';
-import {
-  AppColumn,
-  AppIconButton,
-  AppIconButtonProps,
-  AppPressableProps,
-  AppRow,
-  AppText,
-} from '@/components/atoms';
+import { AppColumn, AppIconButton, AppRow, AppText } from '@/components/atoms';
 import { Card } from '@/components/molecules/common';
 import { Colors, moderateScale, Sizes } from '@/theme';
-import { ReactNode } from 'react';
 import { StyleSheet } from 'react-native';
+import { PatientDetailCardProps } from './types';
 
-export type PatientDetailCardProps = {
-  btnConfig?: AppIconButtonProps;
-  itemName: string;
-  itemDescriptiveChild?: ReactNode;
-  rightIcon?: IconName;
-  leftIcon?: IconName;
-  onPressOfRightIcon?: AppPressableProps['onPress'];
-};
 export const PatientDetailCard = ({
   btnConfig,
   itemName,

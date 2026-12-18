@@ -3,6 +3,7 @@ import { Colors, Radius, scale, Sizes, verticalScale } from '@/theme';
 import { forwardRef } from 'react';
 import { StyleSheet, TextInput, View } from 'react-native';
 import { AppTextFieldProps } from '../inputs/text';
+import { BottomSheetTextInput } from '@gorhom/bottom-sheet';
 
 export const AppTextField = forwardRef<TextInput, AppTextFieldProps>(
   (
@@ -16,6 +17,7 @@ export const AppTextField = forwardRef<TextInput, AppTextFieldProps>(
       leftButtonRipple,
       rightButtonRipple,
       fullWidth = true,
+      inBottomSheet = false,
       ...rest
     },
     ref,
@@ -26,6 +28,32 @@ export const AppTextField = forwardRef<TextInput, AppTextFieldProps>(
     //Calculation below is to remove all padding right when there are multiple icons on right of text input
     const right =
       rightIconsWidth - scale(Sizes.xs * 2) - scale(Sizes.sm) - scale(Sizes.xs);
+    const Input = inBottomSheet ? (
+      <BottomSheetTextInput
+        {...rest}
+        style={[
+          inputStyles,
+          styles.input,
+          rest.multiline ? styles.multilineInput : styles.singleLineInput,
+          leftIcon && styles.inputWithLeftIcon,
+          rightIcon && { paddingRight: rightIconsWidth - scale(Sizes.sm) },
+        ]}
+        onChangeText={onChange}
+      />
+    ) : (
+      <TextInput
+        ref={ref}
+        {...rest}
+        style={[
+          inputStyles,
+          styles.input,
+          rest.multiline ? styles.multilineInput : styles.singleLineInput,
+          leftIcon && styles.inputWithLeftIcon,
+          rightIcon && { paddingRight: rightIconsWidth - scale(Sizes.sm) },
+        ]}
+        onChangeText={onChange}
+      />
+    );
 
     return (
       <View
@@ -34,18 +62,7 @@ export const AppTextField = forwardRef<TextInput, AppTextFieldProps>(
           fullWidth ? styles.fullWidth : styles.flex1,
         ]}
       >
-        <TextInput
-          ref={ref}
-          {...rest}
-          style={[
-            inputStyles,
-            styles.input,
-            rest.multiline ? styles.multilineInput : styles.singleLineInput,
-            leftIcon && styles.inputWithLeftIcon,
-            rightIcon && { paddingRight: rightIconsWidth - scale(Sizes.sm) },
-          ]}
-          onChangeText={onChange}
-        />
+        {Input}
         {rightIcon &&
           (Array.isArray(rightIcon) ? (
             <AppRow

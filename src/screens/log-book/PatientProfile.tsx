@@ -2,20 +2,12 @@ import { AppIcon, AppPressable, AppText } from '@/components/atoms';
 import { AppScreen } from '@/components/layout';
 import { DynamicForm } from '@/components/molecules/form';
 import { HandleLayoutProvider, ScrollProvider } from '@/hooks';
-import {
-  LOG_BOOK_STACK_SCREENS,
-  LogBookStackParamList,
-} from '@/navigation/navigators';
+import { LOG_BOOK_STACK_SCREENS } from '@/navigation/navigators';
 import { Colors, moderateScale, scale, Sizes, verticalScale } from '@/theme';
-import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { StyleSheet } from 'react-native';
 import { PatientSchema } from './schema/patientProfileSchema';
 import { PATIENT_CARE, usePatientProfile } from './usePatientProfile';
-
-export type PatientProfileProps = NativeStackScreenProps<
-  LogBookStackParamList,
-  LOG_BOOK_STACK_SCREENS.PATIENT_PROFILE
->;
+import { PatientProfileProps } from './types';
 
 export const PatientProfile = ({
   navigation,

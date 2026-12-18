@@ -30,7 +30,7 @@ export const PillTabs = <T extends string>({
 
       <AppRow justifyContent="space-between" rowStyle={styles.pillContainer}>
         <AppRow rowStyle={styles.pillBar}>
-          {tabs?.map(t => {
+          {tabs?.map((t: T) => {
             const active = t === value;
 
             return (

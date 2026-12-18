@@ -1,17 +1,8 @@
-import {
-  AppColumn,
-  AppIconButton,
-  AppIconButtonProps,
-} from '@/components/atoms';
+import { AppColumn, AppIconButton } from '@/components/atoms';
 import { Colors, moderateScale, Sizes } from '@/theme';
-import { ReactNode } from 'react';
-import { StyleSheet, ViewProps } from 'react-native';
+import { StyleSheet } from 'react-native';
+import { CardProps } from './types';
 
-type CardProps = {
-  children: ReactNode;
-  style?: ViewProps['style'];
-  btnConfig?: AppIconButtonProps;
-};
 export const Card = ({ children, style, btnConfig }: CardProps) => {
   return (
     <AppColumn columnStyle={[styles.columnStyle, style]}>

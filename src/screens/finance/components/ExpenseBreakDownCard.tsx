@@ -12,6 +12,7 @@ const strokeMap: Record<ExpenseBreakDownCardProps['label'], string> = {
   Groceries: Colors.chart[2],
   Misc: Colors.chart[3],
 };
+
 export const ExpenseBreakDownCard = () => {
   return (
     <Card>
@@ -88,6 +89,3 @@ const styles = StyleSheet.create({
     gap: moderateScale(Sizes.xs),
   },
 });
-{
-  /*  */
-}

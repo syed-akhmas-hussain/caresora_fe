@@ -13,13 +13,9 @@ import Toast from 'react-native-toast-message';
 
 import { AppProviders } from './AppProviders';
 import { RootStackNavigator } from '@/navigation';
-import reactotron from 'reactotron-react-native';
 import { Colors } from '@/theme';
 function App() {
   const isDarkMode = useColorScheme() === 'dark';
-  if (__DEV__) {
-    reactotron.configure({});
-  }
   return (
     <AppProviders>
       <GestureHandlerRootView style={styles.container}>

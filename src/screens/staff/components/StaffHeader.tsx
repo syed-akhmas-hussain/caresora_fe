@@ -1,20 +1,8 @@
-import {
-  AppButton,
-  AppColumn,
-  AppPressableProps,
-  AppRow,
-  AppText,
-} from '@/components/atoms';
-import { FilterProps } from '@/components/molecules/common';
+import { AppButton, AppColumn, AppRow, AppText } from '@/components/atoms';
 import { FilterHeader } from '@/navigation/navigators/components';
 import { Colors } from '@/theme';
 import { StyleSheet } from 'react-native';
-
-export type StaffHeaderProps = {
-  onDutyCount: number;
-  total: number;
-  onPress: AppPressableProps['onPress'];
-} & FilterProps;
+import { StaffHeaderProps } from './types';
 
 export const StaffHeader = ({
   onDutyCount,

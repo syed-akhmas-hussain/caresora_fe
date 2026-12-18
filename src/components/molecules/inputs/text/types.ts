@@ -2,7 +2,6 @@ import { IconName } from '@/assets/Icons/svg';
 import {
   ImageStyle,
   PressableAndroidRippleConfig,
-  PressableProps,
   StyleProp,
   TextInputProps,
   TextStyle,
@@ -15,7 +14,7 @@ import { PhoneInputProps } from 'react-native-phone-entry';
 import { Ref } from 'react';
 export type FieldContainerRef = { fieldContainerRef?: Ref<View> };
 
-export type PressHandler = PressableProps['onPress'];
+export type PressHandler = AppIconButtonProps['onPress'];
 export type AppTextFieldProps = {
   onChange?: (text: string) => void;
   inputStyles?: StyleProp<TextStyle>;
@@ -28,6 +27,8 @@ export type AppTextFieldProps = {
   leftIcon?: IconName;
   onLeftIconPress?: PressHandler;
   leftButtonRipple?: PressableAndroidRippleConfig | null;
+
+  inBottomSheet?: boolean;
 } & Omit<TextInputProps, 'onChange'> &
   Pick<AppIconButtonProps, 'iconColor' | 'iconShape' | 'iconSize'>;
 
@@ -60,6 +61,7 @@ export type APhoneInputProps = Omit<
     enableDarkTheme?: boolean;
     onChange?: (value: PhoneNumber) => void;
     value?: PhoneNumber;
+    inBottomSheet?: boolean;
   } & FieldContainerRef;
 export type APasswordInputProps = Omit<ATextInputProps, 'keyboardType'>;
 export type ANumberInputProps = Omit<

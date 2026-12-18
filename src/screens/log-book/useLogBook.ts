@@ -13,7 +13,9 @@ export const useLogBook = (logsData: PatientLog[] = patientLogs) => {
   const sectionListRef = useRef<SectionList<PatientLog>>(null);
   const patientCardHeight = useRef(0);
   const [tab, setTab] = useState<Tab>('All');
-  const [selectedLog, setSelectedLog] = useState<PatientLog | null>(null);
+  const [selectedLog, setSelectedLog] = useState<PatientLog | undefined>(
+    undefined,
+  );
   const tabBarHeight = useTabBarHeight();
 
   useEffect(() => {

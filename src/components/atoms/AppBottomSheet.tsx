@@ -10,6 +10,7 @@ import { StyleProp, StyleSheet, ViewStyle } from 'react-native';
 import { moderateScale, Radius, Sizes, verticalScale } from '@/theme';
 import { TAB_BAR_CONFIGS } from '@/configs';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useKeyboardState } from 'react-native-keyboard-controller';
 
 export type AppBottomSheetProps = BottomSheetProps & {
   bottomSheetContainerStyle?: StyleProp<ViewStyle>;
@@ -25,12 +26,13 @@ export const AppBottomSheet = forwardRef<BottomSheet, AppBottomSheetProps>(
       enablePanDownToClose = true,
       keyboardBehavior = 'interactive',
       keyboardBlurBehavior = 'restore',
-      android_keyboardInputMode = 'adjustResize',
+      android_keyboardInputMode = 'adjustPan',
       ...bottomSheetProps
     },
     ref,
   ) => {
     const { bottom } = useSafeAreaInsets();
+    const { isVisible } = useKeyboardState();
     const bottomInset =
       bottom + TAB_BAR_CONFIGS.height + moderateScale(Sizes._2xs);
 
@@ -49,7 +51,9 @@ export const AppBottomSheet = forwardRef<BottomSheet, AppBottomSheetProps>(
 
     const containerStyle = [
       styles.contentContainer,
-      { paddingBottom: bottomInset },
+      {
+        paddingBottom: isVisible ? 0 : bottomInset,
+      },
       bottomSheetContainerStyle,
     ];
 
@@ -57,7 +61,7 @@ export const AppBottomSheet = forwardRef<BottomSheet, AppBottomSheetProps>(
       <BottomSheetScrollView
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
-        keyboardDismissMode={'interactive'}
+        keyboardDismissMode="interactive"
         contentContainerStyle={containerStyle}
       >
         {children}

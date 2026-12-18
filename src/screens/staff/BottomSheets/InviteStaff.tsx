@@ -1,34 +1,18 @@
-import { DynamicForm, Fields } from '@/components/molecules/form';
+import { DynamicForm } from '@/components/molecules/form';
 import { HandleLayoutProvider, ScrollProvider } from '@/hooks';
-import { useMemo } from 'react';
-import z from 'zod';
-
-const InviteStaffSchema = z.object({
-  email: z.email('Invalid Email address'),
-});
-
-export type InviteStaffFormValues = z.infer<typeof InviteStaffSchema>;
+import {
+  InviteStaffFormValues,
+  InviteStaffSchema,
+} from '../schema/inviteStaff.schema';
+import { useInviteStaff } from './useInviteStaff';
 
 export type InviteStaffProps = {
   closeSheet?: () => void;
 };
+
 export const InviteStaff = ({ closeSheet }: InviteStaffProps) => {
-  const defaultValues = useMemo(
-    () => ({
-      email: '',
-    }),
-    [],
-  );
-  const fields = useMemo(
-    () =>
-      [
-        {
-          name: 'email',
-          fieldType: 'EMAIL',
-        },
-      ] as const satisfies Fields<InviteStaffFormValues>[],
-    [],
-  );
+  const { fields, defaultValues } = useInviteStaff();
+
   const onSubmit = (data: InviteStaffFormValues) => {
     closeSheet?.();
     console.log(data);

@@ -46,6 +46,7 @@ export const useInventoryCard = (currentLog: InventoryItem | null) => {
         {
           name: 'name',
           fieldType: 'TEXT',
+          inBottomSheet: true,
         },
         {
           layout: 'row',
@@ -53,16 +54,19 @@ export const useInventoryCard = (currentLog: InventoryItem | null) => {
             {
               name: 'minTreshold',
               fieldType: 'NUMBER',
+              inBottomSheet: true,
             },
             {
               name: 'qty',
               fieldType: 'NUMBER',
+              inBottomSheet: true,
             },
           ],
         },
         {
           name: 'unit',
           fieldType: 'TEXT',
+          inBottomSheet: true,
         },
       ] as const satisfies Fields<InventoryCardFormValues>[],
     [inventoryOptions],

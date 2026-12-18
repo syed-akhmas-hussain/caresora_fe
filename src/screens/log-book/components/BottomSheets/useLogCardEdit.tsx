@@ -5,7 +5,7 @@ import { VITAL_LABELS } from '../types';
 import { InputOptions } from '@/components/molecules/inputs/choice';
 import { LogCardFormValues } from '../../schema';
 
-export const useLogCardEdit = (logData: PatientLog | null) => {
+export const useLogCardEdit = (logData: PatientLog | undefined) => {
   const defaultValues: LogCardFormValues = useMemo(() => {
     const isEdit = !!logData;
     const vitals = logData?.vitals ?? [];
@@ -55,6 +55,7 @@ export const useLogCardEdit = (logData: PatientLog | null) => {
           name: 'note',
           fieldType: 'MULTILINE',
           required: false,
+          inBottomSheet: true,
         },
       ] as const satisfies Fields<LogCardFormValues>[];
 
@@ -68,15 +69,15 @@ export const useLogCardEdit = (logData: PatientLog | null) => {
         {
           layout: 'row',
           fields: [
-            { name: 'systolic', fieldType: 'NUMBER' },
-            { name: 'diastolic', fieldType: 'NUMBER' },
+            { name: 'systolic', fieldType: 'NUMBER', inBottomSheet: true },
+            { name: 'diastolic', fieldType: 'NUMBER', inBottomSheet: true },
           ],
         },
         {
           layout: 'row',
           fields: [
-            { name: 'spo2', fieldType: 'NUMBER' },
-            { name: 'pulse', fieldType: 'NUMBER' },
+            { name: 'spo2', fieldType: 'NUMBER', inBottomSheet: true },
+            { name: 'pulse', fieldType: 'NUMBER', inBottomSheet: true },
           ],
         },
         baseFields[1],

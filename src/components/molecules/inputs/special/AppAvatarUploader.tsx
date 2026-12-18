@@ -1,20 +1,13 @@
-import { AppAvatar, AppAvatarProps } from '@/components/atoms';
+import { AppAvatar } from '@/components/atoms';
 import { forwardRef, useMemo } from 'react';
-import { Image, StyleProp, ViewStyle } from 'react-native';
-import { FieldContainerRef } from '../text/types';
+import { Image } from 'react-native';
 import { FeildWrapper } from '../components';
-import { AFileInputProps, FileConfig } from './types';
+import { AppAvatarUploaderProps } from './types';
 import { onPressInput, onRemoveFile } from '@/utils/utils.file';
 import { useField } from '@/hooks';
 import { Media } from '@/types/types';
 import { useFormContext } from 'react-hook-form';
 
-type AppAvatarUploaderProps = AppAvatarProps & {
-  containerStyles?: StyleProp<ViewStyle>;
-  fileConfig?: FileConfig;
-  value?: Media;
-} & FieldContainerRef &
-  Omit<AFileInputProps, 'value'>;
 export const AppAvatarUploader = forwardRef<Image, AppAvatarUploaderProps>(
   (
     {
@@ -65,11 +58,11 @@ export const AppAvatarUploader = forwardRef<Image, AppAvatarUploaderProps>(
         clearErrors,
       });
 
-    const onRemoveImage = (file: Media) => {
+    const onRemoveImage = (_file: Media) => {
       onRemoveFile(
-        file,
+        _file,
         currentConfig,
-        Array.isArray(file) ? file : [file],
+        Array.isArray(_file) ? _file : [_file],
         { setValue, setError, clearErrors },
         name,
       );

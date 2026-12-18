@@ -4,6 +4,7 @@ import { patientData } from '@/screens/log-book/components';
 import { PatientCareAndContacts } from '@/screens/log-book/PatientCareAndContacts';
 import { PatientProfile } from '@/screens/log-book/PatientProfile';
 import { PATIENT_CARE } from '@/screens/log-book/usePatientProfile';
+import { Colors } from '@/theme';
 import {
   createNativeStackNavigator,
   NativeStackNavigationOptions,
@@ -31,6 +32,9 @@ export const LogBookStack = () => {
     // headerShown: false,
     header: props => <StackAppHeader {...props} />,
     animation: 'slide_from_right',
+    contentStyle: {
+      backgroundColor: Colors.background,
+    },
   };
   return (
     <LogBookStackNavigator.Navigator

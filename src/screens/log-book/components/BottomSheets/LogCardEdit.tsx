@@ -1,13 +1,8 @@
-import { PatientLog } from '../mockData';
 import { DynamicForm } from '@/components/molecules/form';
 import { HandleLayoutProvider, ScrollProvider } from '@/hooks';
 import { useLogCardEdit } from './useLogCardEdit';
 import { LogCardFormValues, LogCardSchema } from '../../schema';
-
-export type LogCardEditProps = {
-  logData: PatientLog | null;
-  closeSheeet?: () => void | undefined;
-};
+import { LogCardEditProps } from './types';
 
 export const LogCardEdit = ({ logData, closeSheeet }: LogCardEditProps) => {
   const { defaultValues, fields } = useLogCardEdit(logData);

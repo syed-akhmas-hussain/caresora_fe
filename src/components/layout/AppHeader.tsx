@@ -5,7 +5,6 @@ import {
   AppImage,
   AppPressableProps,
   AppRow,
-  AppText,
 } from '../atoms';
 import { Colors, moderateScale, scale, Sizes, verticalScale } from '@/theme';
 import { StyleSheet } from 'react-native';
@@ -37,7 +36,6 @@ const AppHeader = ({
             />
           )}
           <AppImage source={CareSora} style={styles.appIcon} />
-          <AppText.LargeHeading>Care Sora</AppText.LargeHeading>
         </AppRow>
         {/* righticon */}
         <AppRow>{headerRight}</AppRow>
@@ -69,11 +67,11 @@ const styles = StyleSheet.create({
     alignItems: 'flex-start',
     paddingHorizontal: scale(Sizes._2xs),
     paddingVertical: verticalScale(Sizes.sm),
-    borderBottomLeftRadius: moderateScale(Sizes.lg),
-    borderBottomRightRadius: moderateScale(Sizes.lg),
+    borderBottomLeftRadius: moderateScale(Sizes.xs),
+    borderBottomRightRadius: moderateScale(Sizes.xs),
   },
   appIcon: {
-    height: 56,
-    width: 56,
+    height: 80,
+    width: 80,
   },
 });

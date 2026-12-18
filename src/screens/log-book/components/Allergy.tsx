@@ -2,62 +2,11 @@ import { AppIconButtonProps } from '@/components/atoms';
 import { Colors, moderateScale, Sizes, verticalScale } from '@/theme';
 import { FlatList, ListRenderItemInfo, StyleSheet } from 'react-native';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
-import z from 'zod';
 import { PatientCareProps } from '../PatientCareAndContacts';
-import { useMemo } from 'react';
-import {
-  HandleLayoutProvider,
-  ScrollProvider,
-  useAppBottomSheet,
-} from '@/hooks';
-import { DynamicForm } from '@/components/molecules/form';
+import { useAppBottomSheet } from '@/hooks';
 import { PatientDetailCard } from './PatientDetailCard';
 import { useAllergy } from './useAllergy';
-
-export const PatientAllergySchema = z.object({
-  allergy: z.string().refine(Boolean, 'Please enter a valid value'),
-});
-
-export type PatientAllergyFromValues = z.infer<typeof PatientAllergySchema>;
-
-export type AllergyEditSheetProps = {
-  allergy?: string;
-  closeEditSheet?: () => void;
-};
-
-export const AllergyEditSheet = ({
-  allergy,
-  closeEditSheet,
-}: AllergyEditSheetProps) => {
-  const { fields } = useAllergy();
-
-  const defaultValues: PatientAllergyFromValues = useMemo(() => {
-    const isEdit = !!allergy;
-    return {
-      allergy: isEdit ? allergy : '',
-    };
-  }, [allergy]);
-
-  const onSubmit = (data: PatientAllergyFromValues) => {
-    console.log(data);
-    closeEditSheet?.();
-  };
-  return (
-    <ScrollProvider>
-      <HandleLayoutProvider>
-        <DynamicForm
-          fields={fields}
-          defaultValues={defaultValues}
-          schema={PatientAllergySchema}
-          onSubmit={onSubmit}
-          clearBtn={{
-            title: 'Clear',
-          }}
-        />
-      </HandleLayoutProvider>
-    </ScrollProvider>
-  );
-};
+import { AllergyEditSheet } from './BottomSheets/AllergyEditSheet';
 
 export const Allergy = ({ data }: PatientCareProps<string>) => {
   //later pass id in params and make api call

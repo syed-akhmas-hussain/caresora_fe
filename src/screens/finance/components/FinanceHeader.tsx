@@ -9,7 +9,7 @@ import { FinanceHeaderProp } from './types';
 export const FinanceHeader = ({ onLayout }: FinanceHeaderProp) => {
   return (
     <AppColumn columnStyle={styles.contentContainer} onLayout={onLayout}>
-      <AppRow>
+      <AppRow rowStyle={styles.rowStyle}>
         {summary_Mock.map((item, index) => (
           <FinancialSummaryCard
             key={index + String(Math.floor(item.amount))}
@@ -30,5 +30,8 @@ const styles = StyleSheet.create({
     paddingTop: moderateScale(Sizes.sm),
     alignItems: 'flex-start',
     backgroundColor: Colors.background,
+  },
+  rowStyle: {
+    flexWrap: 'wrap',
   },
 });

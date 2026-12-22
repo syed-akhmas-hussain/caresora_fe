@@ -51,6 +51,6 @@ const styles = StyleSheet.create({
     gap: scale(Sizes.sm),
   },
   fullWidth: {
-    width: '100%',
+    alignSelf: 'stretch',
   },
 });

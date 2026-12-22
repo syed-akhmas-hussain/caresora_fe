@@ -2,11 +2,11 @@ import { AppIconButtonProps } from '@/components/atoms';
 import { Colors, moderateScale, Sizes, verticalScale } from '@/theme';
 import { FlatList, ListRenderItemInfo, StyleSheet } from 'react-native';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
-import { PatientCareProps } from '../PatientCareAndContacts';
 import { useAppBottomSheet } from '@/hooks';
 import { PatientDetailCard } from './PatientDetailCard';
 import { useAllergy } from './useAllergy';
 import { AllergyEditSheet } from './BottomSheets/AllergyEditSheet';
+import { PatientCareProps } from '../types';
 
 export const Allergy = ({ data }: PatientCareProps<string>) => {
   //later pass id in params and make api call
@@ -41,7 +41,7 @@ export const Allergy = ({ data }: PatientCareProps<string>) => {
         showsVerticalScrollIndicator={false}
         contentContainerStyle={[
           styles.contentContainer,
-          { paddingBottom: tabBarHeight + Sizes._2xs },
+          { paddingBottom: tabBarHeight + Sizes.xs },
         ]}
         renderScrollComponent={props => <KeyboardAwareScrollView {...props} />}
         renderItem={renderItem}

@@ -8,9 +8,8 @@ import BottomSheet, {
 import { forwardRef, useCallback } from 'react';
 import { StyleProp, StyleSheet, ViewStyle } from 'react-native';
 import { moderateScale, Radius, Sizes, verticalScale } from '@/theme';
-import { TAB_BAR_CONFIGS } from '@/configs';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useKeyboardState } from 'react-native-keyboard-controller';
+import { useTabBarHeight } from '@/hooks';
 
 export type AppBottomSheetProps = BottomSheetProps & {
   bottomSheetContainerStyle?: StyleProp<ViewStyle>;
@@ -32,9 +31,7 @@ export const AppBottomSheet = forwardRef<BottomSheet, AppBottomSheetProps>(
     ref,
   ) => {
     const { bottom } = useSafeAreaInsets();
-    const { isVisible } = useKeyboardState();
-    const bottomInset =
-      bottom + TAB_BAR_CONFIGS.height + moderateScale(Sizes._2xs);
+    const tabBarHeight = useTabBarHeight();
 
     const renderBackdrop = useCallback(
       (props: BottomSheetBackdropProps) => (
@@ -48,11 +45,12 @@ export const AppBottomSheet = forwardRef<BottomSheet, AppBottomSheetProps>(
       ),
       [],
     );
+    const sheetBottomInset = bottom + tabBarHeight + moderateScale(Sizes._2xs);
 
     const containerStyle = [
       styles.contentContainer,
       {
-        paddingBottom: isVisible ? 0 : bottomInset,
+        paddingBottom: moderateScale(Sizes.sm),
       },
       bottomSheetContainerStyle,
     ];
@@ -74,6 +72,7 @@ export const AppBottomSheet = forwardRef<BottomSheet, AppBottomSheetProps>(
       <BottomSheet
         ref={ref}
         index={index}
+        bottomInset={sheetBottomInset}
         enablePanDownToClose={enablePanDownToClose}
         keyboardBehavior={keyboardBehavior}
         keyboardBlurBehavior={keyboardBlurBehavior}
@@ -97,7 +96,7 @@ const styles = StyleSheet.create({
   },
   contentContainer: {
     gap: verticalScale(Sizes.lg),
-    paddingHorizontal: moderateScale(Sizes._2xs),
+    paddingHorizontal: moderateScale(Sizes.sm),
     paddingTop: moderateScale(Sizes.sm),
     //if u add padding , then it will effect other screens
   },

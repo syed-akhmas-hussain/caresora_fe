@@ -52,8 +52,11 @@ export const LogCard = ({
   };
   return (
     <Card btnConfig={btnConfig}>
-      <AppRow justifyContent="space-between" rowStyle={styles.header}>
-        <AppRow>
+      <AppRow
+        justifyContent="space-between"
+        rowStyle={[styles.header, styles.vitals]}
+      >
+        <AppRow rowStyle={styles.vitals}>
           <AppBadge
             color={badgeColorMap[type]?.backgroundColor}
             textColor={badgeColorMap[type]?.color}
@@ -97,6 +100,7 @@ const styles = StyleSheet.create({
   },
   vitals: {
     flexWrap: 'wrap',
+    flexShrink: 1,
   },
   vitalBadge: {
     borderRadius: moderateScale(Sizes.xs),

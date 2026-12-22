@@ -39,7 +39,7 @@ export const ExpenseBreakDownCard = () => {
           {mock_data.map(item => (
             <AppRow
               key={item.label}
-              rowStyle={styles.fullWidth}
+              rowStyle={[styles.fullWidth, styles.alignOnend]}
               justifyContent="space-between"
             >
               <AppRow rowStyle={styles.breakDownLabelGap}>
@@ -61,7 +61,7 @@ export const ExpenseBreakDownCard = () => {
 
 const styles = StyleSheet.create({
   fullWidth: {
-    width: '100%',
+    alignItems: 'stretch',
   },
   headingContainer: {
     alignSelf: 'flex-start',
@@ -87,5 +87,8 @@ const styles = StyleSheet.create({
   },
   breakDownLabelGap: {
     gap: moderateScale(Sizes.xs),
+  },
+  alignOnend: {
+    alignSelf: 'flex-end',
   },
 });

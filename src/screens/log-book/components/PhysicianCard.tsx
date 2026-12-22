@@ -1,5 +1,4 @@
 import { personContact } from './types';
-import { PatientCareProps } from '../PatientCareAndContacts';
 import { FlatList, ListRenderItemInfo, StyleSheet } from 'react-native';
 import { AppIconButtonProps, AppText } from '@/components/atoms';
 import { PatientDetailCard } from './PatientDetailCard';
@@ -9,6 +8,7 @@ import { openDialer } from '@/utils/utils';
 import { useAppBottomSheet, useTabBarHeight } from '@/hooks';
 import { PhysicianEditSheet } from './BottomSheets/PhysicianEditSheet';
 import { useState } from 'react';
+import { PatientCareProps } from '../types';
 
 export const PhysicianCard = ({
   data: physicians,
@@ -62,7 +62,7 @@ export const PhysicianCard = ({
         showsVerticalScrollIndicator={false}
         contentContainerStyle={[
           styles.contentContainer,
-          { paddingBottom: tabBarHeight + Sizes._2xs },
+          { paddingBottom: tabBarHeight + Sizes.xs },
         ]}
         renderScrollComponent={props => <KeyboardAwareScrollView {...props} />}
         renderItem={renderItem}

@@ -32,8 +32,11 @@ export const StaffCard = ({
       };
 
   return (
-    <Card style={styles.card}>
-      <AppRow justifyContent="space-between" rowStyle={styles.fullWidth}>
+    <Card style={[styles.card, styles.stretch]}>
+      <AppRow
+        justifyContent="space-between"
+        rowStyle={[styles.fullWidth, styles.stretch]}
+      >
         <View
           style={[
             styles.nameBadge,
@@ -50,8 +53,8 @@ export const StaffCard = ({
           </AppText.SectionHeading>
         </View>
 
-        <AppColumn columnStyle={styles.detailsContainer}>
-          <AppRow justifyContent="space-evenly">
+        <AppColumn columnStyle={[styles.detailsContainer, styles.stretch]}>
+          <AppRow rowStyle={styles.stretch} justifyContent="space-between">
             <AppText.SectionHeading style={styles.nameText}>
               {name}
             </AppText.SectionHeading>
@@ -69,25 +72,27 @@ export const StaffCard = ({
             </AppBadge>
           </AppRow>
 
-          <AppRow gap={4} justifyContent="space-evenly">
-            <AppIcon
-              name="BriefcaseMedical"
-              color={styles.attendanceText.color}
-            />
-            <AppText.Caption style={styles.shiftText}>
-              {`${shift} ${personType}`}
-            </AppText.Caption>
-            <AppDivider orientation="vertical" />
-
-            <AppIcon name="Clock" color={styles.attendanceText.color} />
-            <AppText.Caption style={styles.shiftText}>
-              {shiftTime}
-            </AppText.Caption>
+          <AppRow rowStyle={styles.metaRow}>
+            <AppRow rowStyle={styles.metaItem}>
+              <AppIcon
+                name="BriefcaseMedical"
+                color={styles.attendanceText.color}
+              />
+              <AppText.Caption style={styles.shiftText}>
+                {`${shift} ${personType}`}
+              </AppText.Caption>
+            </AppRow>
+            <AppRow gap={4} rowStyle={styles.metaItem}>
+              <AppIcon name="Clock" color={styles.attendanceText.color} />
+              <AppText.Caption style={styles.shiftText}>
+                {shiftTime}
+              </AppText.Caption>
+            </AppRow>
           </AppRow>
 
           <AppDivider />
 
-          <AppRow justifyContent="space-evenly">
+          <AppRow justifyContent="space-evenly" rowStyle={styles.rowStart}>
             <AppIcon name="CalendarDays" color={styles.attendanceText.color} />
             <AppText.Caption style={styles.shiftText}>
               {`${isClockedIn ? 'Clocked In' : 'Last Out'} ${attendanceTime}`}
@@ -102,15 +107,15 @@ export const StaffCard = ({
 const styles = StyleSheet.create({
   card: {
     gap: 1,
+    flexWrap: 'wrap',
   },
   fullWidth: {
-    width: '100%',
     justifyContent: 'space-evenly',
   },
   nameBadge: {
     padding: moderateScale(Sizes.sm),
     borderRadius: 999,
-    flexShrink: 0,
+    flexShrink: 1,
   },
   abbreviatedName: {
     color: Colors.status.success,
@@ -118,6 +123,7 @@ const styles = StyleSheet.create({
   detailsContainer: {
     gap: verticalScale(Sizes._2xs),
     flex: 1,
+    flexWrap: 'wrap',
   },
   nameText: {
     fontWeight: 'bold',
@@ -141,5 +147,13 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.text.disabled,
     borderRadius: 999,
     padding: moderateScale(Sizes._2xs),
+  },
+  stretch: {
+    alignSelf: 'stretch',
+  },
+  metaRow: { flexWrap: 'wrap', gap: verticalScale(Sizes._2xs) },
+  metaItem: { flexShrink: 1 },
+  rowStart: {
+    alignSelf: 'flex-start',
   },
 });

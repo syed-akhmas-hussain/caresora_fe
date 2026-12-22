@@ -15,7 +15,7 @@ export const PatientDetailCard = ({
   return (
     <Card btnConfig={btnConfig}>
       <AppRow justifyContent="space-between" fullWidth>
-        <AppRow justifyContent="flex-start">
+        <AppRow justifyContent="flex-start" rowStyle={styles.rowStyle}>
           <AppIconButton
             iconName={leftIcon}
             style={styles.leftIcon}
@@ -48,5 +48,8 @@ const styles = StyleSheet.create({
   columnStyle: {
     gap: Sizes._2xs,
     alignItems: 'flex-start',
+  },
+  rowStyle: {
+    flexWrap: 'wrap',
   },
 });

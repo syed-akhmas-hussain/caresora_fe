@@ -42,9 +42,10 @@ export const PillTabs = <T extends string>({
                   active ? styles.pillActive : styles.pillUnactive,
                 ]}
                 title={t}
-                textStyle={
-                  active ? styles.pillTextActive : styles.pillTextUnactive
-                }
+                textStyle={[
+                  active ? styles.pillTextActive : styles.pillTextUnactive,
+                  styles.textSize,
+                ]}
               />
             );
           })}
@@ -55,7 +56,7 @@ export const PillTabs = <T extends string>({
             title={`+ ${btnTitle}`}
             onPress={onBtnPress}
             style={styles.pill}
-            textStyle={styles.btnText}
+            textStyle={[styles.btnText, styles.textSize]}
           />
         )}
       </AppRow>
@@ -66,6 +67,8 @@ export const PillTabs = <T extends string>({
 const styles = StyleSheet.create({
   pillContainer: {
     width: '100%',
+    flexWrap: 'wrap',
+    gap: 'auto',
   },
   pillBar: {
     flexDirection: 'row',
@@ -78,6 +81,7 @@ const styles = StyleSheet.create({
     borderRadius: 999,
     borderWidth: 1,
     borderColor: Colors.border.strong,
+    alignSelf: 'flex-end',
   },
   pillActive: {
     backgroundColor: Colors.badge.primary.background,
@@ -93,5 +97,8 @@ const styles = StyleSheet.create({
   },
   btnText: {
     fontWeight: 'bold',
+  },
+  textSize: {
+    fontSize: moderateScale(Sizes.sm),
   },
 });

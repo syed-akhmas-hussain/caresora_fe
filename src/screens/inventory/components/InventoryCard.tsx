@@ -77,7 +77,7 @@ export const InventoryCard = ({
 };
 const styles = StyleSheet.create({
   fullWidth: {
-    width: '100%',
+    alignSelf: 'stretch',
   },
   aboveDivider: {
     alignItems: 'flex-start',

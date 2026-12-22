@@ -44,9 +44,8 @@ export const PatientCard = ({ onPress }: PatientCardProps) => {
         <PropertyMappedCard
           name="Emergency Contacts"
           properties={mock_data.emergencyContacts}
-          fullWidth
         />
-        <AppRow>
+        <AppRow rowStyle={styles.propertyRowStyle}>
           <PropertyMappedCard
             name="Allergies"
             properties={mock_data.allergies}
@@ -66,7 +65,7 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
   },
   fullWidth: {
-    width: '100%',
+    flexGrow: 1,
   },
   nameBadge: {
     padding: moderateScale(Sizes.sm),

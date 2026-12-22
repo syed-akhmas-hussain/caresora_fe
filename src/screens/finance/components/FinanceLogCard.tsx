@@ -50,7 +50,7 @@ export const FinanceLogCard = ({
 
 const styles = StyleSheet.create({
   container: {
-    width: '100%',
+    alignItems: 'stretch',
   },
   typeText: {
     fontWeight: 'bold',
@@ -61,6 +61,8 @@ const styles = StyleSheet.create({
   },
   textContainer: {
     gap: verticalScale(Sizes.xs),
+    flexShrink: 1,
+    flexWrap: 'wrap',
   },
   amountText: {
     alignSelf: 'center',

@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { PatientCareProps } from '../PatientCareAndContacts';
 import { emergencyContacts } from './types';
 import { useAppBottomSheet, useTabBarHeight } from '@/hooks';
 import { FlatList, ListRenderItemInfo, StyleSheet } from 'react-native';
@@ -9,6 +8,7 @@ import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 import { Colors, moderateScale, Sizes, verticalScale } from '@/theme';
 import { PatientDetailCard } from './PatientDetailCard';
 import { EmergencyEditSheet } from './BottomSheets/EmergencyEditSheet';
+import { PatientCareProps } from '../types';
 
 export const EmergencyContact = ({
   data: emergencyContactsList,
@@ -65,7 +65,7 @@ export const EmergencyContact = ({
         showsVerticalScrollIndicator={false}
         contentContainerStyle={[
           styles.contentContainer,
-          { paddingBottom: tabBarHeight + Sizes._2xs },
+          { paddingBottom: tabBarHeight + Sizes.xs },
         ]}
         renderScrollComponent={props => <KeyboardAwareScrollView {...props} />}
         renderItem={renderItem}

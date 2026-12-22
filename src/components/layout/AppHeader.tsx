@@ -6,7 +6,7 @@ import {
   AppPressableProps,
   AppRow,
 } from '../atoms';
-import { Colors, moderateScale, scale, Sizes, verticalScale } from '@/theme';
+import { Colors, moderateScale, scale, Sizes } from '@/theme';
 import { StyleSheet } from 'react-native';
 import { CareSora } from '@/assets/Icons/images';
 import { ReactNode } from 'react';
@@ -65,10 +65,9 @@ const styles = StyleSheet.create({
   container: {
     backgroundColor: Colors.surface,
     alignItems: 'flex-start',
-    paddingHorizontal: scale(Sizes._2xs),
-    paddingVertical: verticalScale(Sizes.sm),
     borderBottomLeftRadius: moderateScale(Sizes.xs),
     borderBottomRightRadius: moderateScale(Sizes.xs),
+    paddingHorizontal: scale(Sizes.sm),
   },
   appIcon: {
     height: 80,

@@ -119,7 +119,7 @@ const styles = StyleSheet.create({
   contentContainer: {
     gap: verticalScale(Sizes.lg),
     backgroundColor: Colors.background,
-    paddingHorizontal: moderateScale(Sizes._2xs),
+    paddingHorizontal: moderateScale(Sizes.sm),
     paddingTop: moderateScale(Sizes.sm),
     // flex: 1
   },

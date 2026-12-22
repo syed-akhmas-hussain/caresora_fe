@@ -27,6 +27,7 @@ export type FiltersProps = {
   closeBottomSheet?: () => void;
   onSearchSubmit?: (s: SearchText) => void;
   searchbarPlaceholder?: AppSearchBarProps['placeholder'];
+  withBlur?: boolean;
 };
 
 export type SearchText = z.infer<typeof SearchBarSchema>;

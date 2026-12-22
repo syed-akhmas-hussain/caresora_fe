@@ -11,6 +11,7 @@ import { Colors, moderateScale, Sizes } from '@/theme';
 import { StyleSheet } from 'react-native';
 import { InventoryCardProps } from './types';
 import { Card } from '@/components/molecules/common';
+import { memo } from 'react';
 
 const badgeColorMap = {
   Medical: {
@@ -27,20 +28,14 @@ const badgeColorMap = {
   },
 } as const;
 
-export const InventoryCard = ({
-  category,
-  name,
-  minThreshold,
-  quantity,
-  unit,
-  onPress,
-}: InventoryCardProps) => {
+export const InventoryCard = memo(({ item, onPress }: InventoryCardProps) => {
   const btnConfig: AppIconButtonProps = {
-    onPress,
+    onPress: () => onPress({ ...item }),
     iconName: 'Edit',
     iconSize: 16,
     iconShape: 'circle',
   };
+  const { category, name, minThreshold, quantity, unit } = item;
   const stockText = quantity < minThreshold ? 'Low Stock' : 'In Stock';
   return (
     <Card btnConfig={btnConfig}>
@@ -74,7 +69,7 @@ export const InventoryCard = ({
       </AppRow>
     </Card>
   );
-};
+});
 const styles = StyleSheet.create({
   fullWidth: {
     alignSelf: 'stretch',

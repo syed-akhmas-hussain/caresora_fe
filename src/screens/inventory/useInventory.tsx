@@ -1,12 +1,11 @@
 import { Fields } from '@/components/molecules/form';
 import { InventoryFilterSchemaForm } from './schema/filterSchema.schema';
-import { FlatList } from 'react-native';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { inventoryData, InventoryItem } from './components';
 import { FilterSchemaForm } from '../staff/schema';
 import { SearchText } from '@/components/molecules/common';
 import { useTabBarHeight } from '@/hooks/useTabBarHeight';
-
+import { LegendListRef } from '@legendapp/list/react-native';
 export const TABS = ['All', 'Medical', 'Kitchen', 'Misc'] as const;
 export type Tab = (typeof TABS)[number];
 
@@ -19,9 +18,9 @@ export type Filters = {
 
 export const useInventory = () => {
   const [selectedLog, setSelectedLog] = useState<InventoryItem | null>(null);
-  const flatListRef = useRef<FlatList<InventoryItem> | null>(null);
+  const legendListRef = useRef<LegendListRef>(null);
   const [tab, setTab] = useState<Tab>('All'); //onTabChange
-  const [filters, setFilters] = useState<Filters>({
+  const [_filters, setFilters] = useState<Filters>({
     tab,
     startDate: '',
     endDate: '',
@@ -31,7 +30,7 @@ export const useInventory = () => {
   //use onTabChange to set current active tab index
   //make flat list dynamic to accept url so that tab index is used as cache and query refetches onTabChange
   useEffect(() => {
-    flatListRef.current?.scrollToOffset({
+    legendListRef.current?.scrollToOffset({
       offset: 0,
       animated: false,
     });
@@ -95,7 +94,7 @@ export const useInventory = () => {
     onFilterSubmit,
     filterDefaultValues,
     FilterFields,
-    flatListRef,
+    legendListRef,
     currTabData,
     tab,
     setTab,

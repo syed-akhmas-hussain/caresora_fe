@@ -9,22 +9,21 @@ import { StyleSheet } from 'react-native';
 import { FinanceLogCardProps } from './types';
 import { Card } from '@/components/molecules/common';
 import { formatDateTime } from '@/utils/utils';
+import { memo } from 'react';
 
-export const FinanceLogCard = ({
-  logType,
-  logDetails,
-  date,
-  amount,
-  onPress,
-}: FinanceLogCardProps) => {
+export const FinanceLogCard = memo(({ item, onPress }: FinanceLogCardProps) => {
+  const { logType, logDetails, date, amount } = item;
+
   const isMoneyOut = amount < 0;
   const modifiedAmount = isMoneyOut ? amount * -1 : amount;
+
   const btnConfig: AppIconButtonProps = {
-    onPress,
+    onPress: () => onPress(item),
     iconName: 'Edit',
     iconSize: 16,
     iconShape: 'circle',
   };
+
   return (
     <Card btnConfig={btnConfig}>
       <AppRow rowStyle={styles.container} justifyContent="space-between">
@@ -46,7 +45,7 @@ export const FinanceLogCard = ({
       </AppRow>
     </Card>
   );
-};
+});
 
 const styles = StyleSheet.create({
   container: {

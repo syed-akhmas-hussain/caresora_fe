@@ -1,4 +1,4 @@
-import { LogCardProps, PatientData } from './types';
+import { PatientData, Vital } from './types';
 
 export const mock_data: PatientData = {
   patient: {
@@ -75,7 +75,10 @@ export const mock_data: PatientData = {
 
 export type PatientLog = {
   id: number;
-} & LogCardProps;
+} & Record<'author' | 'timestamp' | 'description', string> & {
+    type: 'Vitals' | 'Medication';
+    vitals?: Vital[];
+  };
 
 export const patientLogs: PatientLog[] = [
   {

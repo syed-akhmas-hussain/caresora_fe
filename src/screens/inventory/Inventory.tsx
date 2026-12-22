@@ -1,5 +1,5 @@
 import { PillTabs } from '@/navigation/navigators/components/PillsTopTabs';
-import { FlatList, ListRenderItemInfo, StyleSheet } from 'react-native';
+import { ScrollViewProps, StyleSheet } from 'react-native';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 import { Colors, moderateScale, Sizes, verticalScale } from '@/theme';
 import { InventoryPillHeader } from './components/InventoryPillHeader';
@@ -10,9 +10,14 @@ import {
   FilterSchema,
   InventoryFilterSchemaForm,
 } from './schema/filterSchema.schema';
-import { FilterBottomSheet } from '@/components/molecules/common';
+import {
+  FilterBottomSheet,
+  VirtualizedList,
+} from '@/components/molecules/common';
 import { TABS, TABS_ROW_INDEX, useInventory } from './useInventory';
 import { InventoryCardEdit } from './BottomSheets/InventoryCardEdit';
+import { LegendListRenderItemProps } from '@legendapp/list/react-native';
+import { useCallback, useMemo } from 'react';
 
 export type InventoryParams = {};
 
@@ -21,7 +26,7 @@ export const Inventory = (_: InventoryParams) => {
     onFilterSubmit,
     filterDefaultValues,
     FilterFields,
-    flatListRef,
+    legendListRef,
     currTabData,
     tab,
     setTab,
@@ -57,49 +62,60 @@ export const Inventory = (_: InventoryParams) => {
     ),
     scrollable: true,
   });
-
-  const renderItem = ({ item }: ListRenderItemInfo<InventoryItem>) => (
-    <InventoryCard {...item} onPress={() => onOpenEditBottomSheet(item)} />
+  const onOpenEditBottomSheet = useCallback(
+    (data: InventoryItem | null = null) => {
+      setSelectedLog(data);
+      openInventoryLogSheet();
+    },
+    [openInventoryLogSheet, setSelectedLog],
   );
 
-  const onOpenEditBottomSheet = (data: InventoryItem | null = null) => {
-    setSelectedLog(data);
-    openInventoryLogSheet();
-  };
+  const onBtnPress = useCallback(
+    () => onOpenEditBottomSheet(),
+    [onOpenEditBottomSheet],
+  );
 
-  const onBtnPress = () => onOpenEditBottomSheet();
-  const ListHeaderComponent = (
-    <PillTabs
-      pillHeaderComponent={<InventoryPillHeader />}
-      tabs={TABS}
-      value={tab}
-      onChange={setTab}
-      btnTitle="Item"
-      onBtnPress={onBtnPress}
-      openBottomSheet={openBottomSheet}
-      onSearchSubmit={onSearchSubmit}
-      searchbarPlaceholder="Search Inventory items..."
-    />
+  const renderItem = useCallback(
+    ({ item }: LegendListRenderItemProps<InventoryItem>) => (
+      <InventoryCard item={item} onPress={onOpenEditBottomSheet} />
+    ),
+    [onOpenEditBottomSheet],
+  );
+  const ListHeaderComponent = useMemo(
+    () => (
+      <PillTabs
+        pillHeaderComponent={<InventoryPillHeader />}
+        tabs={TABS}
+        value={tab}
+        onChange={setTab}
+        btnTitle="Item"
+        onBtnPress={onBtnPress}
+        openBottomSheet={openBottomSheet}
+        onSearchSubmit={onSearchSubmit}
+        searchbarPlaceholder="Search Inventory items..."
+      />
+    ),
+    [tab, setTab, onBtnPress, openBottomSheet, onSearchSubmit],
+  );
+  const renderScroll = useCallback(
+    (props: ScrollViewProps) => <KeyboardAwareScrollView {...props} />,
+    [],
   );
   return (
     <>
-      <FlatList
-        ref={flatListRef}
+      <VirtualizedList<InventoryItem>
+        ref={legendListRef}
         data={currTabData}
         keyExtractor={r => String(r.id)}
+        renderItem={renderItem}
         stickyHeaderIndices={[TABS_ROW_INDEX]}
+        ListHeaderComponent={ListHeaderComponent}
+        renderScrollComponent={renderScroll}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={[
           styles.contentContainer,
           { paddingBottom: tabBarHeight + Sizes._2xs },
         ]}
-        ListHeaderComponent={ListHeaderComponent}
-        renderScrollComponent={props => <KeyboardAwareScrollView {...props} />}
-        renderItem={renderItem}
-        initialNumToRender={10}
-        maxToRenderPerBatch={10}
-        windowSize={10}
-        removeClippedSubviews
       />
       {BottomSheet}
       {InvemtoryLogEditSheet}

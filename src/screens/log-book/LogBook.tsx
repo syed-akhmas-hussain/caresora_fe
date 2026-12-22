@@ -1,9 +1,4 @@
-import {
-  SectionList,
-  SectionListRenderItemInfo,
-  StyleSheet,
-  View,
-} from 'react-native';
+import { SectionListRenderItemInfo, StyleSheet, View } from 'react-native';
 import { Colors, moderateScale, Sizes, verticalScale } from '@/theme';
 import { LogCard, mock_data, PatientCard, PatientLog } from './components';
 import { PillTabs } from '@/navigation/navigators/components';
@@ -17,6 +12,8 @@ import {
 import { LOG_BOOK_STACK_SCREENS } from '@/navigation/navigators/LogBookStack';
 import { LogCardEdit } from './components/BottomSheets/LogCardEdit';
 import { LogBookProps } from './types';
+import { SectionList } from '@legendapp/list/section-list';
+import { useCallback, useMemo } from 'react';
 
 export const LogBook = ({ navigation }: LogBookProps) => {
   const {
@@ -59,38 +56,56 @@ export const LogBook = ({ navigation }: LogBookProps) => {
     scrollable: true,
   });
 
-  const onOpenLogCardSheet = (log: PatientLog | undefined = undefined) => {
-    setSelectedLog(log);
-    openLogCardSheet?.();
-  };
-
-  const renderItem = ({ item }: SectionListRenderItemInfo<PatientLog>) => (
-    <LogCard {...item} onPress={() => onOpenLogCardSheet(item)} />
+  const onOpenLogCardSheet = useCallback(
+    (log: PatientLog | undefined = undefined) => {
+      setSelectedLog(log);
+      openLogCardSheet?.();
+    },
+    [setSelectedLog, openLogCardSheet],
   );
 
-  const onPatientCardPress = () =>
-    navigation.navigate(LOG_BOOK_STACK_SCREENS.PATIENT_PROFILE, {
-      ...mock_data?.patient,
-    });
-
-  const onBtnPress = () => onOpenLogCardSheet();
-  const renderSectionHeader = () => (
-    <PillTabs
-      tabs={TABS}
-      value={tab}
-      onChange={setTab}
-      btnTitle="Add Entry"
-      onBtnPress={onBtnPress}
-      openBottomSheet={openBottomSheet}
-      // onSearchSubmit={onSearchSubmit} ---> use this to have search bar,
-      // and bottomsheet for other filters
-    />
+  const renderItem = useCallback(
+    ({ item }: SectionListRenderItemInfo<PatientLog>) => (
+      <LogCard item={item} onPress={onOpenLogCardSheet} />
+    ),
+    [onOpenLogCardSheet],
   );
 
-  const ListHeaderComponent = (
-    <View onLayout={onLayout}>
-      <PatientCard onPress={onPatientCardPress} />
-    </View>
+  const onPatientCardPress = useCallback(
+    () =>
+      navigation.navigate(LOG_BOOK_STACK_SCREENS.PATIENT_PROFILE, {
+        ...mock_data?.patient,
+      }),
+    [navigation],
+  );
+
+  const onBtnPress = useCallback(
+    () => onOpenLogCardSheet(),
+    [onOpenLogCardSheet],
+  );
+  const renderSectionHeader = useCallback(
+    () => (
+      <PillTabs
+        tabs={TABS}
+        value={tab}
+        onChange={setTab}
+        btnTitle="Add Entry"
+        onBtnPress={onBtnPress}
+        openBottomSheet={openBottomSheet}
+        // onSearchSubmit={onSearchSubmit} ---> use this to have search bar,
+        // and bottomsheet for other filters
+      />
+    ),
+    [tab, setTab, onBtnPress, openBottomSheet],
+  );
+
+  const ListHeaderComponent = useMemo(
+    () => (
+      <View onLayout={onLayout}>
+        <PatientCard onPress={onPatientCardPress} />
+      </View>
+    ),
+    [onLayout, onPatientCardPress],
   );
 
   return (

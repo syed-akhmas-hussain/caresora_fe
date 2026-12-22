@@ -1,9 +1,11 @@
 import {} from './InventoryCard';
-import { InventoryCardProps } from './types';
 
 export type InventoryItem = {
   id: number | string;
-} & InventoryCardProps;
+} & {
+  category: 'Medical' | 'Kitchen' | 'Misc';
+} & Record<'name' | 'unit', string> &
+  Record<'minThreshold' | 'quantity', number>;
 
 export const inventoryData: InventoryItem[] = [
   {

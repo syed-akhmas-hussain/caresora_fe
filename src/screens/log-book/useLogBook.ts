@@ -1,16 +1,17 @@
 import { useEffect, useRef, useState } from 'react';
-import { LayoutChangeEvent, SectionList } from 'react-native';
+import { LayoutChangeEvent } from 'react-native';
 import { PatientLog, patientLogs } from './components';
 import { Fields } from '@/components/molecules/form';
 import { SearchText } from '@/components/molecules/common';
 import { LogBookFilterType } from './schema/logBookFilters.schema';
 import { useTabBarHeight } from '@/hooks/useTabBarHeight';
+import { SectionListRef } from '@legendapp/list/section-list';
 
 export const TABS = ['All', 'Vitals', 'Medication'] as const;
 export type Tab = (typeof TABS)[number];
 
 export const useLogBook = (logsData: PatientLog[] = patientLogs) => {
-  const sectionListRef = useRef<SectionList<PatientLog>>(null);
+  const sectionListRef = useRef<SectionListRef>(null);
   const patientCardHeight = useRef(0);
   const [tab, setTab] = useState<Tab>('All');
   const [selectedLog, setSelectedLog] = useState<PatientLog | undefined>(
@@ -21,7 +22,7 @@ export const useLogBook = (logsData: PatientLog[] = patientLogs) => {
   useEffect(() => {
     if (!patientCardHeight.current) return;
 
-    sectionListRef.current?.getScrollResponder()?.scrollTo({
+    sectionListRef.current?.getScrollResponder()?.scrollResponderScrollTo({
       animated: false,
       y: patientCardHeight.current + 50,
     });

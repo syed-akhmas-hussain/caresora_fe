@@ -1,6 +1,7 @@
 import { IconName } from '@/assets/Icons/svg';
 import { AppIconButtonProps, AppPressableProps } from '@/components/atoms';
 import { ReactNode } from 'react';
+import { PatientLog } from './mockData';
 
 export type personContact = {
   id: number;
@@ -47,13 +48,9 @@ export type Vital = {
   label: VitalLabel;
   value: number;
 };
-export type LogCardProps = Record<
-  'author' | 'timestamp' | 'description',
-  string
-> & {
-  type: 'Vitals' | 'Medication';
-  vitals?: Vital[];
-  onPress?: AppPressableProps['onPress'];
+export type LogCardProps = {
+  item: PatientLog;
+  onPress: (item: PatientLog) => void;
 };
 
 export type PatientCardProps = {

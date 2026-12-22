@@ -1,8 +1,4 @@
-import {
-  SectionList,
-  SectionListRenderItemInfo,
-  StyleSheet,
-} from 'react-native';
+import { SectionListRenderItemInfo, StyleSheet } from 'react-native';
 import { FinanceHeader, FinanceLog, FinanceLogCard } from './components';
 import { Colors, moderateScale, Sizes, verticalScale } from '@/theme';
 import { PillTabs } from '@/navigation/navigators/components';
@@ -11,6 +7,8 @@ import { useAppBottomSheet } from '@/hooks';
 import { FilterBottomSheet } from '@/components/molecules/common';
 import { TABS, useFinance } from './useFinance';
 import { FinanceCard } from './BottomSheets/FinanceCard';
+import { SectionList } from '@legendapp/list/section-list';
+import { useCallback, useMemo } from 'react';
 
 export type FinanceParams = {};
 
@@ -54,31 +52,44 @@ export const Finance = (_: FinanceParams) => {
     scrollable: true,
   });
 
-  const onOpenFinanceSheet = (log: FinanceLog | null = null) => {
-    setSelectedLog(log);
-    openFinanceLog?.();
-  };
-
-  const renderItem = ({ item }: SectionListRenderItemInfo<FinanceLog>) => {
-    console.log('ITEM-->, ', item);
-    return (
-      <FinanceLogCard {...item} onPress={() => onOpenFinanceSheet(item)} />
-    );
-  };
-
-  const onBtnPress = () => onOpenFinanceSheet();
-  const renderSectionHeader = () => (
-    <PillTabs
-      tabs={TABS}
-      value={tab}
-      onChange={setTab}
-      btnTitle="Entry"
-      onBtnPress={onBtnPress}
-      openBottomSheet={openBottomSheet}
-    />
+  const onOpenFinanceSheet = useCallback(
+    (log: FinanceLog | null = null) => {
+      setSelectedLog(log);
+      openFinanceLog?.();
+    },
+    [openFinanceLog, setSelectedLog],
   );
 
-  const ListHeaderComponent = <FinanceHeader onLayout={onLayout} />;
+  const renderItem = useCallback(
+    ({ item }: SectionListRenderItemInfo<FinanceLog>) => (
+      <FinanceLogCard item={item} onPress={onOpenFinanceSheet} />
+    ),
+    [onOpenFinanceSheet],
+  );
+
+  const onBtnPress = useCallback(
+    () => onOpenFinanceSheet(),
+    [onOpenFinanceSheet],
+  );
+  const renderSectionHeader = useCallback(
+    () => (
+      <PillTabs
+        tabs={TABS}
+        value={tab}
+        onChange={setTab}
+        btnTitle="Entry"
+        onBtnPress={onBtnPress}
+        openBottomSheet={openBottomSheet}
+      />
+    ),
+    [tab, setTab, onBtnPress, openBottomSheet],
+  );
+
+  const ListHeaderComponent = useMemo(
+    () => <FinanceHeader onLayout={onLayout} />,
+    [onLayout],
+  );
+
   return (
     <>
       <SectionList

@@ -8,6 +8,7 @@ import {
 import { Colors, moderateScale, Sizes } from '@/theme';
 import { LogCardProps, VITAL_LABELS } from './types';
 import { Card } from '@/components/molecules/common';
+import { memo } from 'react';
 
 const badgeColorMap = {
   Vitals: {
@@ -36,20 +37,16 @@ export const getVitalSuffix = (label: string) => {
   }
 };
 
-export const LogCard = ({
-  type,
-  author,
-  timestamp,
-  description,
-  vitals = [],
-  onPress,
-}: LogCardProps) => {
+export const LogCard = memo(({ item, onPress }: LogCardProps) => {
   const btnConfig: AppIconButtonProps = {
-    onPress,
+    onPress: () => onPress(item),
     iconName: 'Edit',
     iconSize: 16,
     iconShape: 'circle',
   };
+
+  const { type, author, timestamp, description, vitals = [] } = item;
+
   return (
     <Card btnConfig={btnConfig}>
       <AppRow
@@ -92,7 +89,7 @@ export const LogCard = ({
       )}
     </Card>
   );
-};
+});
 
 const styles = StyleSheet.create({
   header: {

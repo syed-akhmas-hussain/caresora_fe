@@ -1,9 +1,10 @@
-import { LayoutChangeEvent, SectionList } from 'react-native';
+import { LayoutChangeEvent } from 'react-native';
 import { FinanceLog, financeLogs } from './components';
 import { FilterSchemaForm } from './schema';
 import { Fields } from '@/components/molecules/form';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTabBarHeight } from '@/hooks/useTabBarHeight';
+import { SectionListRef } from '@legendapp/list/section-list';
 
 export const TABS = ['All', 'Money In', 'Money Out'] as const;
 
@@ -11,14 +12,14 @@ export type Tab = (typeof TABS)[number];
 
 export const useFinance = () => {
   const [tab, setTab] = useState<Tab>('All');
-  const sectionListRef = useRef<SectionList<FinanceLog>>(null);
+  const sectionListRef = useRef<SectionListRef>(null);
   const [selectedLog, setSelectedLog] = useState<FinanceLog | null>(null);
   const headerHeightRef = useRef(0);
   const tabBarHeight = useTabBarHeight();
 
   useEffect(() => {
     if (!headerHeightRef.current) return;
-    sectionListRef.current?.getScrollResponder()?.scrollTo({
+    sectionListRef.current?.getScrollResponder()?.scrollResponderScrollTo({
       y: headerHeightRef.current + 10,
       animated: false,
     });

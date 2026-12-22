@@ -1,7 +1,6 @@
-import { AppPressableProps } from '@/components/atoms';
+import { InventoryItem } from './inventoryMockData';
 
 export type InventoryCardProps = {
-  category: 'Medical' | 'Kitchen' | 'Misc';
-  onPress?: AppPressableProps['onPress'];
-} & Record<'name' | 'unit', string> &
-  Record<'minThreshold' | 'quantity', number>;
+  item: InventoryItem;
+  onPress: (item: InventoryItem) => void;
+};

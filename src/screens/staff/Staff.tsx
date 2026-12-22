@@ -1,4 +1,4 @@
-import { FlatList, ListRenderItemInfo, StyleSheet } from 'react-native';
+import { ScrollViewProps, StyleSheet } from 'react-native';
 import { StaffCard } from './components/StaffCard';
 import { mockData, StaffData } from './components';
 import { Colors, moderateScale, Sizes, verticalScale } from '@/theme';
@@ -9,6 +9,12 @@ import { useAppBottomSheet } from '@/hooks';
 import { FilterBottomSheet } from '@/components/molecules/common';
 import { useStaff } from './useStaff';
 import { InviteStaff } from './BottomSheets/InviteStaff';
+import {
+  LegendList,
+  LegendListRenderItemProps,
+} from '@legendapp/list/react-native';
+import { useCallback } from 'react';
+
 export type StaffParams = {};
 
 export const Staff = (_: StaffParams) => {
@@ -44,36 +50,41 @@ export const Staff = (_: StaffParams) => {
     children: <InviteStaff closeSheet={closeSheet} />,
   });
 
-  const renderItem = ({ item }: ListRenderItemInfo<StaffData>) => (
-    <StaffCard key={item?.id} {...item} />
+  const renderItem = useCallback(
+    ({ item }: LegendListRenderItemProps<StaffData>) => <StaffCard {...item} />,
+    [],
   );
 
-  const ListHeaderComponent = (
-    <StaffHeader
-      {...headerProps}
-      onPress={openInviteStaff}
-      openBottomSheet={openBottomSheet}
-    />
+  const ListHeaderComponent = useCallback(
+    () => (
+      <StaffHeader
+        {...headerProps}
+        onPress={openInviteStaff}
+        openBottomSheet={openBottomSheet}
+      />
+    ),
+    [openInviteStaff, openBottomSheet, headerProps],
+  );
+
+  const renderScrollcomponent = useCallback(
+    (props: ScrollViewProps) => <KeyboardAwareScrollView {...props} />,
+    [],
   );
 
   return (
     <>
-      <FlatList
+      <LegendList
         data={mockData}
         keyExtractor={item => String(item?.id)}
         ListHeaderComponent={ListHeaderComponent}
         stickyHeaderIndices={[0]}
-        renderScrollComponent={props => <KeyboardAwareScrollView {...props} />}
+        renderScrollComponent={renderScrollcomponent}
         renderItem={renderItem}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={[
           styles.contentContainer,
           { paddingBottom: tabBarHeight },
         ]}
-        initialNumToRender={10}
-        maxToRenderPerBatch={10}
-        windowSize={10}
-        removeClippedSubviews
       />
       {BottomSheet}
       {InviteStaffSheet}
